@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-11-27T18:26:46.311Z",
+  "repository": "AmmarAikan/burhan-app",
+  "throughCommit": "2bb376186c5ff9ed96b807549994b8edffe44e1c",
+  "refs": "all local and fetched remote refs",
+  "commitsAudited": 6,
+  "uniqueBlobsAudited": 87,
+  "exactEnvironmentKeyChecked": true,
+  "forbiddenPaths": [],
+  "credentialMatches": [],
+  "ok": true
+}

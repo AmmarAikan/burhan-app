@@ -45,7 +45,7 @@
 | الأرقام والسقوف والطول والتخزين والأدلة وأعطال المزود | `npm test`                                                           | 32 اختبارًا ناجحًا؛ أعطال المزود وحدات مزيفة معلنة                      |
 | سطح المكتب والجوال والتقرير والفشل والوصول            | `npm run test:e2e`                                                   | 16 اختبارًا ناجحًا؛ تشمل الفيديو؛ اختبار Gemini الحي منفصل              |
 | Gemini حي عبر Backend                                 | `RUN_LIVE_GEMINI=true` ثم اختبار `tests/live-gemini.spec.ts` للحاسوب | اختبار ناجح لحالتين مختلفتين؛ تجربة سابقة فعّلت البديل عند مهلة المزود |
-| Lint وTypeScript وBuild                               | أوامر npm المقابلة                                                   | نجحت محليًا؛ يعاد البناء قبل الإنتاج                                   |
+| Lint وTypeScript وBuild                               | أوامر npm المقابلة                                                   | نجحت محليًا وعلى GitHub Actions؛ نشر Production بحالة READY            |
 | سرية الملفات وحزمة العميل                             | `node --env-file=.env.local scripts/check-secrets.mjs`               | لا مادة اعتماد مكتشفة؛ `.env.local` وnode_modules مستبعدان            |
 | Production وGit push deploy                           | اختبار جلسة متصفح جديدة                                              | نجح النشر التلقائي؛ الرابط والفيديو يعملان دون تسجيل دخول             |
 
