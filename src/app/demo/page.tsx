@@ -16,12 +16,12 @@ export default function DemoPage() {
         controls
         preload="metadata"
         playsInline
+        poster="/burhan-demo-poster.jpg"
         aria-label="فيديو تشغيل محاكاة بُرهان"
         className="demo-video"
       >
-        <source src="/burhan-demo.webm" type="video/webm" />
-        متصفحك لا يدعم الفيديو. <a href="/burhan-demo.webm">افتح ملف التسجيل</a>
-        .
+        <source src="/burhan-demo.mp4" type="video/mp4" />
+        متصفحك لا يدعم الفيديو. <a href="/burhan-demo.mp4">افتح ملف التسجيل</a>.
       </video>
       <p className="footnote">
         التسجيل دون تعليق صوتي. يعرض تجربة غير مراقبة؛ لا يثبت هوية أو كفاءة
@@ -42,7 +42,7 @@ export default function DemoPage() {
           جرّب المحاكاة بنفسك
           <ArrowLeft size={18} aria-hidden />
         </Link>
-        <a href="/burhan-demo.webm" className="button">
+        <a href="/burhan-demo.mp4" className="button">
           افتح ملف الفيديو
         </a>
       </div>

@@ -95,13 +95,13 @@ try {
   await pause(6500);
   const video = page.video();
   await context.close();
-  await mkdir("public", { recursive: true });
-  await video.saveAs(path.resolve("public/burhan-demo.webm"));
-  const bytes = await readFile("public/burhan-demo.webm");
+  await mkdir("deliverables", { recursive: true });
+  await video.saveAs(path.resolve("deliverables/burhan-demo-original.webm"));
+  const bytes = await readFile("deliverables/burhan-demo-original.webm");
   const evidence = {
     recordedAt: new Date().toISOString(),
     sourceURL: base,
-    output: "public/burhan-demo.webm",
+    output: "deliverables/burhan-demo-original.webm",
     source: "live browser recording; no simulated model output",
     question: result,
     objectiveChecksPassed: checks,

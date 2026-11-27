@@ -16,7 +16,7 @@ async function main() {
     { question: text, evidence_ids, question_type },
     { first: sampleReport.first, second: sampleReport.second },
   );
-  const bytes = await readFile("public/burhan-demo.webm");
+  const bytes = await readFile("public/burhan-demo.mp4");
   const hash = createHash("sha256").update(bytes).digest("hex");
   if (
     question.source !== "gemini" ||

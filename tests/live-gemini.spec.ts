@@ -31,7 +31,10 @@ test("Gemini الحقيقي: مخرج عربي منظم مرتبط بقراري�
     });
     expect(response.status()).toBe(200);
     const result = interviewQuestionSchema.parse(await response.json());
-    expect(result.source).toBe("gemini");
+    expect(
+      result.source,
+      `Live Gemini expected; fallback reason: ${result.reason}`,
+    ).toBe("gemini");
     const { question, evidence_ids, question_type } = result;
     validateModelQuestion({ question, evidence_ids, question_type }, input);
     questions.push(question);

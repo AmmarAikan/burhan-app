@@ -1,7 +1,7 @@
 {
   "recordedAt": "2026-11-27T18:02:57.994Z",
   "sourceURL": "https://burhan-app-jade.vercel.app",
-  "output": "public/burhan-demo.webm",
+  "output": "public/burhan-demo.mp4",
   "source": "live browser recording; no simulated model output",
   "question": {
     "question": "قمت بخفض ميزانية البريد الإلكتروني من 200 إلى 100 دولار، كيف ستستخدم بيانات تكلفة الشراء التاريخية لقياس أداء القناة في الحملة الجديدة؟",
@@ -16,7 +16,13 @@
   },
   "objectiveChecksPassed": 10,
   "runtimeErrors": 0,
-  "bytes": 8189945,
-  "sha256": "a56cf02066a212e8518400690a6feb1ae8acf5a87a7b56e35ca95013d1be5ef0",
-  "narration": "silent; Arabic narration script available separately"
+  "bytes": 881549,
+  "sha256": "c7f3d5ea32abfdb3c527f755c25fed3555aec8c112f429cf4443bbd81575f12e",
+  "narration": "silent; Arabic narration script available separately",
+  "originalOutput": "deliverables/burhan-demo-original.webm",
+  "originalSha256": "a56cf02066a212e8518400690a6feb1ae8acf5a87a7b56e35ca95013d1be5ef0",
+  "encoding": "H.264, yuv420p, 15 fps, faststart; silent",
+  "durationSeconds": 88.06,
+  "frames": 1321,
+  "poster": "public/burhan-demo-poster.jpg"
 }

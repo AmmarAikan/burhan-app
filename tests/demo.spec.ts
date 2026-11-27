@@ -9,9 +9,9 @@ test("الفيديو العام الحقيقي يحمّل ويعمل دون تس
   await expect(
     page.getByRole("heading", { name: "من أول قرار إلى تقرير الأدلة." }),
   ).toBeVisible();
-  const response = await request.head("/burhan-demo.webm");
+  const response = await request.head("/burhan-demo.mp4");
   expect(response.status()).toBe(200);
-  expect(response.headers()["content-type"]).toContain("video/webm");
+  expect(response.headers()["content-type"]).toContain("video/mp4");
   const video = page.locator("video");
   await video.evaluate((element: HTMLVideoElement) => element.play());
   await expect
