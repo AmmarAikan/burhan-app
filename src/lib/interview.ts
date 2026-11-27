@@ -117,6 +117,13 @@ export function validateModelQuestion(output: unknown, input: InterviewInput) {
     .replace(/[\u064b-\u065f]/g, "")
     .replace(/,(?=\d{3})/g, "");
   const amounts = new Set(plainQuestion.match(/\d+(?:\.\d+)?/g) ?? []);
+  // A new allocation cannot change a measurement from a past campaign.
+  if (
+    /(?:كيف|ما).{0,90}(?:سيؤثر|ستؤثر|ستغير|سيغير|تؤثر).{0,90}(?:التاريخية|السابقة|الماضية)/.test(
+      plainQuestion,
+    )
+  )
+    throw new Error("Unanchored question");
   const context = buildInterviewContext(input);
   const anchored = CHANNELS.some((channel) => {
     const mentioned =
