@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-11-27T18:02:57.994Z",
+  "sourceURL": "https://burhan-app-jade.vercel.app",
+  "output": "public/burhan-demo.webm",
+  "source": "live browser recording; no simulated model output",
+  "question": {
+    "question": "قمت بخفض ميزانية البريد الإلكتروني من 200 إلى 100 دولار، كيف ستستخدم بيانات تكلفة الشراء التاريخية لقياس أداء القناة في الحملة الجديدة؟",
+    "evidence_ids": [
+      "change.email",
+      "constraint.email"
+    ],
+    "question_type": "evidence_request",
+    "source": "gemini",
+    "reason": null,
+    "generatedAt": "2026-11-27T18:02:13.303Z"
+  },
+  "objectiveChecksPassed": 10,
+  "runtimeErrors": 0,
+  "bytes": 8189945,
+  "sha256": "a56cf02066a212e8518400690a6feb1ae8acf5a87a7b56e35ca95013d1be5ef0",
+  "narration": "silent; Arabic narration script available separately"
+}
