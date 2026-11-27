@@ -1,0 +1,76 @@
+{
+  "verifiedAt": "2026-11-27T17:37:34.168Z",
+  "model": "gemini-3.1-flash-lite",
+  "transport": "@google/genai models.generateContent on Node backend",
+  "listedForKey": true,
+  "results": [
+    {
+      "case": "normal",
+      "input": {
+        "first": {
+          "allocation": {
+            "search": 450,
+            "social": 350,
+            "email": 200
+          },
+          "rationale": "اخترت البحث لاستهداف نية شراء واضحة، وأبقيت البريد لأنه أقل تكلفة شراء تاريخية مع تنويع القنوات."
+        },
+        "second": {
+          "allocation": {
+            "search": 400,
+            "social": 200,
+            "email": 100
+          },
+          "rationale": "التزمت بسقف البريد الجديد وقللت إنفاق التواصل، مع الحفاظ على البحث وسأتابع تكلفة الشراء قبل التوسع."
+        }
+      },
+      "question": {
+        "question": "قمت بتخفيض ميزانية التواصل الاجتماعي من 350 إلى 200 دولار، ما هي المعايير التي اعتمدت عليها للمفاضلة بين هذه القناة وقناة البحث في ظل الميزانية المحدودة؟",
+        "evidence_ids": [
+          "change.social",
+          "rationale.revised"
+        ],
+        "question_type": "budget_tradeoff",
+        "source": "gemini",
+        "reason": null,
+        "generatedAt": "2026-11-27T17:37:32.940Z"
+      },
+      "elapsedMs": 1681,
+      "structuredOutputValid": true
+    },
+    {
+      "case": "boundary",
+      "input": {
+        "first": {
+          "allocation": {
+            "search": 500,
+            "social": 250,
+            "email": 250
+          },
+          "rationale": "اخترت البحث لاستهداف نية شراء واضحة، وأبقيت البريد لأنه أقل تكلفة شراء تاريخية مع تنويع القنوات."
+        },
+        "second": {
+          "allocation": {
+            "search": 500,
+            "social": 200,
+            "email": 0
+          },
+          "rationale": "أوقفت البريد مؤقتًا لاختبار القنوات الأخرى، وأبقيت البحث عند سقفه وسأقارن النتائج مع محدودية العينة."
+        }
+      },
+      "question": {
+        "question": "قمت بخفض ميزانية البريد الإلكتروني من 250 إلى 0 دولار رغم كفاءته العالية؛ ما هو السبب الاستراتيجي وراء هذه المفاضلة مقابل القنوات الأخرى؟",
+        "evidence_ids": [
+          "change.email",
+          "rationale.revised"
+        ],
+        "question_type": "budget_tradeoff",
+        "source": "gemini",
+        "reason": null,
+        "generatedAt": "2026-11-27T17:37:34.155Z"
+      },
+      "elapsedMs": 1215,
+      "structuredOutputValid": true
+    }
+  ]
+}
