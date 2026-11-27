@@ -1,10 +1,15 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { fallbackQuestion } from "@/lib/interview";
 import { interviewInputSchema } from "@/lib/validation";
+import { createLimiter } from "@/lib/rate-limit";
+import { getInterviewQuestion } from "@/lib/server/gemini";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 20;
 const MAX_BODY_BYTES = 12_288;
+const allow = createLimiter();
 
 function json(body: unknown, status = 200) {
   return Response.json(body, {
@@ -56,9 +61,14 @@ export async function POST(request: Request) {
         { error: "راجع ميزانيات القرارين وحدود القنوات وطول التبرير." },
         400,
       );
-    // Phase B deliberately exercises deterministic fallback only.
-    // Live @google/genai integration follows local acceptance and user key setup.
-    return json(fallbackQuestion(parsed.data, "not_connected"));
+    const address =
+      request.headers.get("x-vercel-forwarded-for") ??
+      request.headers.get("x-forwarded-for") ??
+      "local";
+    const client = createHash("sha256").update(address).digest("hex");
+    if (!allow(client))
+      return json(fallbackQuestion(parsed.data, "rate_limited"));
+    return json(await getInterviewQuestion(parsed.data));
   } catch {
     return json({ error: "تعذر قراءة المدخلات. أرسل طلبًا صالحًا." }, 400);
   } finally {

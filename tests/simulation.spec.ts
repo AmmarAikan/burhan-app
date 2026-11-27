@@ -43,7 +43,7 @@ async function complete(
   await expect(page.getByText("رسالة من المدير الافتراضي")).toBeVisible();
   await fillBudget(page, "revised", second, revisedReason);
   await page.getByRole("button", { name: "احفظ التعديل وتابع" }).click();
-  await expect(page.locator(".source-label")).toBeVisible();
+  await expect(page.locator(".source-label")).toBeVisible({ timeout: 17_000 });
   await page.getByLabel("إجابتك على سؤال المتابعة").fill(answer);
   await page.getByRole("button", { name: "اعرض تقرير الأدلة" }).click();
   await expect(
