@@ -16,16 +16,23 @@ export default function DemoPage() {
         controls
         preload="metadata"
         playsInline
-        poster="/burhan-demo-poster.jpg"
+        poster="/burhan-demo-narrated-poster.jpg"
         aria-label="فيديو تشغيل محاكاة بُرهان"
         className="demo-video"
       >
-        <source src="/burhan-demo.mp4" type="video/mp4" />
-        متصفحك لا يدعم الفيديو. <a href="/burhan-demo.mp4">افتح ملف التسجيل</a>.
+        <source src="/burhan-demo-narrated.mp4" type="video/mp4" />
+        <track
+          kind="captions"
+          src="/burhan-demo-ar.vtt"
+          srcLang="ar"
+          label="العربية"
+          default
+        />
+        <a href="/burhan-demo-narrated.mp4">افتح ملف التسجيل</a>.
       </video>
       <p className="footnote">
-        التسجيل دون تعليق صوتي. يعرض تجربة غير مراقبة؛ لا يثبت هوية أو كفاءة
-        مهنية معتمدة.
+        بتعليق صوتي وترجمة نصية عربية. يعرض الفيديو محاكاة غير مراقبة، وهوية
+        المرشح واستخدام أدوات الذكاء الاصطناعي الخارجية خارج نطاق التحقق.
       </p>
       <details className="demo-description">
         <summary>وصف نصي لمحتوى الفيديو</summary>
@@ -42,8 +49,11 @@ export default function DemoPage() {
           جرّب المحاكاة بنفسك
           <ArrowLeft size={18} aria-hidden />
         </Link>
-        <a href="/burhan-demo.mp4" className="button">
+        <a href="/burhan-demo-narrated.mp4" className="button">
           افتح ملف الفيديو
+        </a>
+        <a href="/burhan-demo.mp4" className="button">
+          النسخة الأصلية الصامتة
         </a>
       </div>
     </main>
