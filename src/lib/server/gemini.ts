@@ -18,6 +18,23 @@ export async function generateWithGemini(
   config: { apiKey: string; model: string },
 ): Promise<InterviewQuestion> {
   const context = buildInterviewContext(interviewInputSchema.parse(input));
+  const question = validateModelQuestion(
+    await requestStructuredQuestion(context, config, INTERVIEW_INSTRUCTIONS),
+    input,
+  );
+  return {
+    ...question,
+    source: "gemini",
+    reason: null,
+    generatedAt: new Date().toISOString(),
+  };
+}
+
+export async function requestStructuredQuestion(
+  context: object,
+  config: { apiKey: string; model: string },
+  instructions: string,
+): Promise<unknown> {
   const ai = new GoogleGenAI({
     apiKey: config.apiKey,
     httpOptions: { timeout: 10_000, retryOptions: { attempts: 1 } },
@@ -29,7 +46,7 @@ export async function generateWithGemini(
       ...context,
     }),
     config: {
-      systemInstruction: INTERVIEW_INSTRUCTIONS,
+      systemInstruction: instructions,
       responseMimeType: "application/json",
       responseJsonSchema: QUESTION_JSON_SCHEMA,
       temperature: 0.3,
@@ -40,13 +57,7 @@ export async function generateWithGemini(
   const text = response.text;
   if (!text || text.length > 4000)
     throw new SyntaxError("Invalid structured output");
-  const question = validateModelQuestion(JSON.parse(text), input);
-  return {
-    ...question,
-    source: "gemini",
-    reason: null,
-    generatedAt: new Date().toISOString(),
-  };
+  return JSON.parse(text);
 }
 
 export async function getInterviewQuestion(

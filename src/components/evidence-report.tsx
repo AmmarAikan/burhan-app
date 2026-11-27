@@ -46,7 +46,10 @@ export function EvidenceReport({
           </p>
         </div>
         {!sample ? (
-          <Link className="button" href={reviewer ? "/simulation" : "/review"}>
+          <Link
+            className="button"
+            href={reviewer ? "/simulation/classic" : "/review"}
+          >
             {reviewer ? "منظور المرشح" : "معاينة مسؤول التوظيف"}
             <ArrowLeft size={17} aria-hidden />
           </Link>
