@@ -134,7 +134,9 @@ test("يبقي الإدخال المرفوض ويحفظ القرار المقب�
   await page.locator("#spend-search").fill("450");
   await page.locator("#spend-social").fill("350");
   await page.getByRole("button", { name: "احفظ الخطة الأولى" }).click();
-  await expect(page.getByRole("alert")).toContainText("تعذّر تحميل المستجد");
+  await expect(
+    page.getByRole("alert").filter({ hasText: "تعذّر تحميل المستجد" }),
+  ).toBeVisible();
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "حُفظت الخطة الأولى" }),
