@@ -2,6 +2,10 @@
 
 محاكاة عربية لأخصائي تسويق رقمي في «رِواق للتجارة» الافتراضية؛ تسجل قرار توزيع 1000 دولار وتبريره ثم تخفيض الميزانية إلى 700 وسقف البريد إلى 100، وسؤال متابعة وتقرير أدلة ومراجع تجريبي.
 
+النسخة العامة المختبرة: [افتح بُرهان](https://burhan-app-jade.vercel.app). [فيديو تشغيل فعلي](https://burhan-app-jade.vercel.app/demo) مدته 88 ثانية، دون تعليق صوتي؛ [ملف MP4 مباشر](https://burhan-app-jade.vercel.app/burhan-demo.mp4). المستودع خاص، والتطبيق والفيديو عامان.
+
+نجح `lint` و`typecheck` و`build`، و32 اختبار وحدة و16 اختبار متصفح على قياسي الحاسوب والجوال. اختبار Gemini الحي اختياري ويُشغّل منفصلًا للحفاظ على الحصة؛ نجح لحالتين مختلفتين عبر Backend الإنتاج. توجد أعطال مزود متقطعة؛ الأسئلة الاحتياطية موسومة ولا تُنسب إلى Gemini. التفاصيل في `docs/QA_RESULTS.md`.
+
 ## التشغيل المحلي
 
 يتطلب Node.js 20.19 أو أحدث. استُخدم npm وملف القفل المرفق.
@@ -33,6 +37,8 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run check:secrets
+npm run check:demo
 # بعد تشغيل الخادم المحلي؛ يستخدم Chrome الموجود على Windows:
 npm run test:e2e
 ```
@@ -53,11 +59,17 @@ npm run test:e2e
 
 - `docs/IMPLEMENTATION_LOG.md`: ما تم تشغيله وما بقي.
 - `docs/GEMINI_VERIFICATION.json`: نتيجة استدعاءين حقيقيين منقحة من الأسرار.
+- `docs/DEMO_VERIFICATION.json`: السؤال الحي المسجل وبصمة الفيديو النهائي ومدة تشغيله.
+- `docs/QA_RESULTS.md`: نتائج التحقق المحلي والإنتاج وقيودها.
 - `WORKSHOP03_EVIDENCE.md`: إجابات الورشة السبعة بعد توثيق نتائج المرحلة النهائية.
 
 ## النشر
 
 النشر المطلوب على Vercel من الفرع `main` للمستودع الخاص `AmmarAikan/burhan-app`، جذر المشروع `.` وإطار Next.js. يضبط `GEMINI_API_KEY` كمتغير سري و`GEMINI_MODEL` في Production ثم يعاد النشر. لا ترفع `.env.local`. تُختبر نسخة الإنتاج في جلسة متصفح جديدة دون اعتماد على تسجيل الدخول.
+
+## إعادة تجهيز الفيديو (اختياري للمطور)
+
+تجهيز الوسائط مستقل عن تشغيل التطبيق؛ Python وFFmpeg غير مطلوبين لـNext.js أو Vercel. لإعادة التسجيل استخدم `node scripts/record-demo.mjs https://burhan-app-jade.vercel.app`؛ يتوقف السكربت إذا لم يظهر سؤال Gemini حي أو لم تجتز فحوص التقرير. يُحفظ الأصل محليًا في `deliverables/burhan-demo-original.webm`، خارج Git. لتحويله إلى MP4 سريع البدء: ثبّت `imageio-ffmpeg` في Python ثم شغّل `python scripts/prepare-demo.py` و`npm run check:demo`. راجع السؤال بصريًا قبل النشر؛ الفحوص لا تستبدل المراجعة المهنية البشرية.
 
 ## التوثيق الرسمي
 
