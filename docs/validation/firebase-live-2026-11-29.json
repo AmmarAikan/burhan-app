@@ -1,0 +1,76 @@
+{
+  "project": "burhan-skills",
+  "origin": "https://burhan-app-git-codex-firebase-auth-persistence-ammar-aikan.vercel.app",
+  "mode": "live Firebase; two temporary synthetic identities, not Google OAuth",
+  "startedAt": "2026-11-29T10:44:18.875Z",
+  "checks": [
+    {
+      "name": "create and authenticate two synthetic test identities",
+      "passed": true
+    },
+    {
+      "name": "unauthenticated and forged token rejection",
+      "passed": true
+    },
+    {
+      "name": "profiles derive UID from verified tokens",
+      "passed": true
+    },
+    {
+      "name": "Production runtime credential can verify revocation and transact on synthetic profile",
+      "passed": true
+    },
+    {
+      "name": "preference grants no authorization and protected role fields are rejected",
+      "passed": true
+    },
+    {
+      "name": "live save and server-owned UID, timestamps and revision",
+      "passed": true
+    },
+    {
+      "name": "other user cannot read, list or delete first user's attempt",
+      "passed": true
+    },
+    {
+      "name": "repeat save is idempotent",
+      "passed": true
+    },
+    {
+      "name": "stale revision conflicts, explicit update and JSON report/restore round trip",
+      "passed": true
+    },
+    {
+      "name": "protected ownership, task schema and request size limits",
+      "passed": true
+    },
+    {
+      "name": "same attempt ID is independently namespaced by verified user",
+      "passed": true
+    },
+    {
+      "name": "live Rules allow only owner reads and private lists",
+      "passed": true
+    },
+    {
+      "name": "live Rules deny owner and other-user direct writes/deletes",
+      "passed": true
+    },
+    {
+      "name": "stale delete conflicts; owner delete removes attempt and derived report source",
+      "passed": true
+    },
+    {
+      "name": "revoked Firebase ID token rejected by hosted API",
+      "passed": true
+    },
+    {
+      "name": "disabled Firebase user rejected by hosted API",
+      "passed": true
+    }
+  ],
+  "cleanupVerified": true,
+  "passed": true,
+  "testIdentitiesCreated": 2,
+  "finishedAt": "2026-11-29T10:45:03.467Z"
+}
