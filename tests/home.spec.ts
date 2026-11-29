@@ -29,7 +29,7 @@ test("home: multi-track identity, honest availability, navigation, SEO and respo
   await expect(cards.getByText("قيد التطوير", { exact: true })).toHaveCount(3);
   await expect(
     page.getByText(
-      /لوحة الشركات والحسابات والمشاركة المصرح بها غير متاحة حاليًا/,
+      /لوحة الشركات وحسابات المؤسسات والمشاركة المصرح بها غير متاحة حاليًا/,
     ),
   ).toBeVisible();
   const nav = page.getByRole("navigation", { name: "التنقل الرئيسي" });

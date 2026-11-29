@@ -23,7 +23,11 @@ const failures = forbidden.map((file) => ({
   file,
   reason: "forbidden_tracked_path",
 }));
-const key = process.env.GEMINI_API_KEY;
+const privateValues = [
+  process.env.GEMINI_API_KEY,
+  process.env.FIREBASE_PRIVATE_KEY,
+].filter((value) => value && value.length > 12);
+const publicFirebaseKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
 const signatures = [
   /AIza[A-Za-z0-9_-]{30,}/,
   /gh[pousr]_[A-Za-z0-9]{30,}/,
@@ -32,10 +36,20 @@ const signatures = [
 let scanned = 0;
 async function check(file) {
   const data = await readFile(file);
+  const clientBundle = path
+    .resolve(file)
+    .startsWith(path.resolve(".next/static") + path.sep);
+  const text = data.toString("utf8");
+  const signatureText =
+    clientBundle &&
+    publicFirebaseKey &&
+    !privateValues.includes(publicFirebaseKey)
+      ? text.replaceAll(publicFirebaseKey, "[public-firebase-web-config]")
+      : text;
   scanned++;
   if (
-    (key && key.length > 12 && data.includes(Buffer.from(key))) ||
-    signatures.some((pattern) => pattern.test(data.toString("utf8")))
+    privateValues.some((value) => data.includes(Buffer.from(value))) ||
+    signatures.some((pattern) => pattern.test(signatureText))
   )
     failures.push({ file, reason: "credential_material_detected" });
 }

@@ -1,4 +1,5 @@
 "use client";
+import { AccountSaveLink } from "@/components/account/save-link";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 import {
@@ -189,6 +190,7 @@ export function WebWorkspace() {
 
   return (
     <main id="main" className={`page-width ${styles.page}`}>
+      <AccountSaveLink kind="web" />
       <Link href="/tracks/web-development" className={styles.back}>
         العودة إلى مسار تطوير الويب
       </Link>

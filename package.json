@@ -2,6 +2,12 @@
   "name": "burhan-app",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.7"
+  },
   "scripts": {
     "dev": "node node_modules/next/dist/bin/next dev",
     "build": "node node_modules/next/dist/bin/next build",
@@ -11,11 +17,15 @@
     "test": "node node_modules/vitest/vitest.mjs run",
     "test:e2e": "node node_modules/@playwright/test/cli.js test",
     "check:secrets": "node scripts/check-secrets.mjs",
-    "check:demo": "node --import tsx scripts/check-demo.ts"
+    "check:demo": "node --import tsx scripts/check-demo.ts",
+    "test:firebase": "node scripts/run-firebase-tests.mjs",
+    "test:firebase:live": "node --import tsx scripts/live-firebase-checks.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "@google/genai": "^2.32.0",
+    "firebase": "13.4.0",
+    "firebase-admin": "14.5.1",
     "lucide-react": "^1.82.0",
     "next": "16.4.6",
     "react": "19.3.0",
@@ -25,6 +35,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
+    "@firebase/rules-unit-testing": "6.0.0",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
@@ -32,6 +43,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "firebase-tools": "15.37.0",
     "prettier": "^3.10.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
