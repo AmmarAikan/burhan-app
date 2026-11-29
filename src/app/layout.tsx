@@ -5,6 +5,8 @@ import "@fontsource/ibm-plex-sans-arabic/500.css";
 import "@fontsource/ibm-plex-sans-arabic/600.css";
 import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "./globals.css";
+import { AuthProvider } from "@/components/account/auth-provider";
+import { AccountMenu } from "@/components/account/account-menu";
 export const metadata: Metadata = {
   metadataBase: new URL("https://burhan-app-jade.vercel.app"),
   title: {
@@ -34,33 +36,36 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <body>
-        <a className="skip-link" href="#main">
-          انتقل إلى المحتوى
-        </a>
-        <header className="site-header">
-          <div className="page-width header-inner">
-            <Link href="/" className="brand" aria-label="بُرهان — الرئيسية">
-              <span className="brand-mark" aria-hidden>
-                ب
-              </span>
-              <span className="brand-name">
-                بُرهان <small>BURHAN</small>
-              </span>
-            </Link>
-            <nav aria-label="التنقل الرئيسي">
-              <Link href="/tracks">المسارات</Link>
-              <Link href="/simulation">المحاكاة</Link>
-              <Link href="/review/sample">تقرير تجريبي</Link>
-              <Link href="/demo">الفيديو</Link>
-            </nav>
-            <span className="header-caption">مساحةٌ للأداء</span>
-          </div>
-        </header>
-        {children}
-        <footer className="site-footer page-width">
-          <p>بُرهان · فريق سَمْت | SAMT</p>
-          <p>بيانات اصطناعية · محاولات محلية · المراجعة النهائية للبشر</p>
-        </footer>
+        <AuthProvider>
+          <a className="skip-link" href="#main">
+            انتقل إلى المحتوى
+          </a>
+          <header className="site-header">
+            <div className="page-width header-inner">
+              <Link href="/" className="brand" aria-label="بُرهان — الرئيسية">
+                <span className="brand-mark" aria-hidden>
+                  ب
+                </span>
+                <span className="brand-name">
+                  بُرهان <small>BURHAN</small>
+                </span>
+              </Link>
+              <nav aria-label="التنقل الرئيسي">
+                <Link href="/tracks">المسارات</Link>
+                <Link href="/simulation">المحاكاة</Link>
+                <Link href="/review/sample">تقرير تجريبي</Link>
+                <Link href="/demo">الفيديو</Link>
+                <AccountMenu />
+              </nav>
+              <span className="header-caption">مساحةٌ للأداء</span>
+            </div>
+          </header>
+          {children}
+          <footer className="site-footer page-width">
+            <p>بُرهان · فريق سَمْت | SAMT</p>
+            <p>بيانات اصطناعية · حفظ سحابي اختياري · المراجعة النهائية للبشر</p>
+          </footer>
+        </AuthProvider>
       </body>
     </html>
   );

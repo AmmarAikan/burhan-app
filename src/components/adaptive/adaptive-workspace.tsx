@@ -1,4 +1,5 @@
 "use client";
+import { AccountSaveLink } from "@/components/account/save-link";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { CircleHelp, ClipboardList, History } from "lucide-react";
@@ -158,6 +159,7 @@ export function AdaptiveWorkspace() {
         : 1;
   return (
     <main id="main" className="page-width adaptive-workspace">
+      <AccountSaveLink kind="marketing-adaptive" />
       <header className="adaptive-header">
         <div>
           <p className="adaptive-kicker">عينة عمل · التسويق الرقمي</p>

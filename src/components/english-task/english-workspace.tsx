@@ -1,4 +1,5 @@
 "use client";
+import { AccountSaveLink } from "@/components/account/save-link";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -123,6 +124,7 @@ export function EnglishWorkspace() {
   }
   return (
     <main id="main" className={`page-width ${base.page} ${styles.page}`}>
+      <AccountSaveLink kind="english" />
       <Link className={base.back} href="/tracks/english">
         العودة إلى مسار الإنجليزية المهنية
       </Link>

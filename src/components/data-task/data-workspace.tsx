@@ -1,4 +1,5 @@
 "use client";
+import { AccountSaveLink } from "@/components/account/save-link";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -118,6 +119,7 @@ export function DataWorkspace() {
   }
   return (
     <main id="main" className={`page-width ${base.page} ${styles.page}`}>
+      <AccountSaveLink kind="data" />
       <Link className={base.back} href="/tracks/data">
         العودة إلى مسار تحليل البيانات
       </Link>

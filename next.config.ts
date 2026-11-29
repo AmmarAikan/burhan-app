@@ -2,6 +2,26 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async rewrites() {
+    const project = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+    if (
+      process.env.NEXT_PUBLIC_FIREBASE_PROXY_AUTH !== "true" ||
+      !project ||
+      !/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(project) ||
+      project.startsWith("demo-")
+    )
+      return [];
+    return [
+      {
+        source: "/__/auth/:path*",
+        destination: `https://${project}.firebaseapp.com/__/auth/:path*`,
+      },
+      {
+        source: "/__/firebase/init.json",
+        destination: `https://${project}.firebaseapp.com/__/firebase/init.json`,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -15,6 +35,10 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=()",
           },
         ],
+      },
+      {
+        source: "/__/auth/:path*",
+        headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
       },
     ];
   },

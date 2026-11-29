@@ -1,4 +1,5 @@
 "use client";
+import { AccountSaveLink } from "@/components/account/save-link";
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
@@ -180,6 +181,7 @@ export function Simulation() {
   )
     return (
       <main id="main" className="page-width report-page">
+        <AccountSaveLink kind="marketing-classic" />
         <div className="report-toolbar">
           <Link href="/" className="text-link">
             <ArrowRight size={16} aria-hidden />
@@ -204,6 +206,7 @@ export function Simulation() {
 
   return (
     <main id="main" className="page-width workspace">
+      <AccountSaveLink kind="marketing-classic" />
       <div className="workspace-topline">
         <Link href="/" className="text-link">
           <ArrowRight size={16} aria-hidden />

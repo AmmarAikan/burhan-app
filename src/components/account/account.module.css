@@ -1,0 +1,135 @@
+.page {
+  padding-block: 36px 64px;
+  overflow-wrap: anywhere;
+}
+.header {
+  display: grid;
+  gap: 14px;
+  max-width: 850px;
+  margin-block-end: 28px;
+}
+.header h1 {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+}
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-block: 22px;
+  min-width: 0;
+}
+.panel h2 {
+  font-size: 1.3rem;
+  margin-block-end: 14px;
+}
+.panel h3 {
+  margin-block: 18px 10px;
+}
+.panel ul {
+  list-style: disc;
+  padding-inline-start: 22px;
+}
+.panel p {
+  margin-block: 10px;
+}
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 18px;
+}
+.error {
+  color: var(--danger);
+  padding: 14px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+}
+.success {
+  color: var(--green);
+}
+.preview {
+  white-space: pre-wrap;
+  max-height: 320px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  background: var(--bg);
+  padding: 14px;
+  border-radius: 8px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.cards article {
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 10px;
+}
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  max-width: 100%;
+}
+.menu summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  max-width: 210px;
+}
+.menu summary span {
+  overflow-wrap: anywhere;
+}
+.menu img {
+  border-radius: 50%;
+}
+.menu details {
+  position: relative;
+}
+.menu details > div {
+  position: absolute;
+  z-index: 5;
+  background: white;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  inset-inline-end: 0;
+  min-width: 180px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  margin-block: 16px;
+}
+.field select {
+  font: inherit;
+  padding: 12px;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    padding: 18px;
+  }
+  .menu {
+    width: 100%;
+  }
+  .menu details > div {
+    position: static;
+  }
+}

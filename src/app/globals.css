@@ -102,6 +102,15 @@ svg {
   background: #fff;
   border-bottom: 1px solid var(--line);
 }
+.account-save-note {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-block: 20px;
+}
+.account-save-note small {
+  color: var(--muted);
+}
 .header-inner {
   display: flex;
   align-items: center;
