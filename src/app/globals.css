@@ -105,7 +105,8 @@ svg {
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 50px;
+  gap: 32px;
+  flex-wrap: wrap;
   min-height: 92px;
 }
 .brand {
@@ -140,6 +141,8 @@ svg {
 }
 nav {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 30px;
   font-size: 0.88rem;
   color: #475b68;
@@ -1360,10 +1363,17 @@ textarea::placeholder {
     min-height: 80px;
     justify-content: space-between;
     gap: 12px;
+    padding-block: 16px;
   }
   nav {
-    gap: 17px;
+    gap: 8px 18px;
+    width: 100%;
     font-size: 0.8rem;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .header-caption {
     display: none;

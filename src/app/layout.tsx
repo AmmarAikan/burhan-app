@@ -6,9 +6,27 @@ import "@fontsource/ibm-plex-sans-arabic/600.css";
 import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: { default: "بُرهان | قرارات تتحول إلى أدلة", template: "%s | بُرهان" },
+  metadataBase: new URL("https://burhan-app-jade.vercel.app"),
+  title: {
+    default: "بُرهان | منصة تقييم المهارات العملية",
+    template: "%s | بُرهان",
+  },
   description:
-    "محاكاة مهنية عربية تجريبية لعرض قرارات التسويق الرقمي وأدلتها، مع مراجعة بشرية.",
+    "منصة متعددة المسارات لمحاكاة مهام العمل وتوثيق المخرجات والقرارات والتعديلات في تقارير أدلة. للأفراد والمتعلمين، مع أدوات شركات قيد التطوير.",
+  openGraph: {
+    title: "بُرهان | BURHAN — Practical Skills Assessment Platform",
+    description:
+      "مهاراتك تُثبتها أعمالك. محاكاة عملية في مجالات متعددة وتقارير أدلة قابلة للمراجعة؛ أدوات الشركات قيد التطوير.",
+    siteName: "بُرهان | BURHAN",
+    locale: "ar_SA",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "بُرهان | منصة تقييم المهارات العملية",
+    description:
+      "محاكاة مهام العمل في مجالات متعددة، مع توثيق القرارات والمخرجات وتقارير الأدلة.",
+  },
 };
 export default function RootLayout({
   children,
@@ -30,8 +48,10 @@ export default function RootLayout({
               </span>
             </Link>
             <nav aria-label="التنقل الرئيسي">
+              <Link href="/tracks">المسارات</Link>
               <Link href="/simulation">المحاكاة</Link>
               <Link href="/review/sample">تقرير تجريبي</Link>
+              <Link href="/demo">الفيديو</Link>
             </nav>
             <span className="header-caption">مساحةٌ للأداء</span>
           </div>
@@ -39,7 +59,7 @@ export default function RootLayout({
         {children}
         <footer className="site-footer page-width">
           <p>بُرهان · فريق سَمْت | SAMT</p>
-          <p>نموذج شراع 2026 · بيانات اصطناعية · المراجعة النهائية للبشر</p>
+          <p>بيانات اصطناعية · محاولات محلية · المراجعة النهائية للبشر</p>
         </footer>
       </body>
     </html>

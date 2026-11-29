@@ -47,7 +47,9 @@ async function choose(
     } else await route.continue();
   });
   await page.goto("/");
-  await page.getByRole("link", { name: "ابدأ محاكاة الوظيفة" }).click();
+  await page
+    .getByRole("link", { name: "ابدأ محاكاة التسويق الرقمي", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "محاكاة العمل التكيفية" }),
   ).toBeVisible();
