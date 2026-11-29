@@ -3,13 +3,12 @@ import AxeBuilder from "@axe-core/playwright";
 
 const plannedTracks = [
   { id: "data", name: "تحليل البيانات" },
-  { id: "english", name: "اللغة الإنجليزية المهنية" },
   { id: "cyber", name: "الأمن السيبراني" },
   { id: "design", name: "التصميم وتجربة المستخدم" },
   { id: "projects", name: "إدارة المشاريع" },
 ];
 
-test("الكتالوج يعرض سبعة مسارات مع التسويق وتطوير الويب متاحين", async ({
+test("الكتالوج يعرض سبعة مسارات مع التسويق والويب والإنجليزية متاحة", async ({
   page,
 }) => {
   await page.goto("/tracks");
@@ -25,6 +24,15 @@ test("الكتالوج يعرض سبعة مسارات مع التسويق وتط
   );
   const marketing = page.getByRole("article", { name: "التسويق الرقمي" });
   const web = page.getByRole("article", { name: "تطوير الويب", exact: true });
+  const english = page.getByRole("article", {
+    name: "اللغة الإنجليزية المهنية",
+    exact: true,
+  });
+  await expect(english.getByText("متاح", { exact: true })).toBeVisible();
+  await expect(english.getByRole("link")).toHaveAttribute(
+    "href",
+    "/tracks/english",
+  );
   await expect(web.getByText("متاح", { exact: true })).toBeVisible();
   await expect(web.getByRole("link")).toHaveAttribute(
     "href",
@@ -62,7 +70,7 @@ test("الكتالوج يعرض سبعة مسارات مع التسويق وتط
   ).toBeVisible();
 });
 
-test("صفحات الخطط الخمس تعرض المتطلبات دون أدوات لتنفيذ مهمة", async ({
+test("صفحات الخطط الأربع تعرض المتطلبات دون أدوات لتنفيذ مهمة", async ({
   page,
 }) => {
   const pageErrors: string[] = [];

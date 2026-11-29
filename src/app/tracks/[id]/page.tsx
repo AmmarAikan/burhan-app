@@ -75,7 +75,9 @@ export default async function TrackPage({
             {track.ready
               ? track.id === "web"
                 ? "مهمة نموذج التسجيل متاحة باستخدام HTML/CSS فقط، مع معاينة وفحوص وتقرير أدلة. JavaScript غير مدعوم في هذه الدفعة."
-                : "محاكاة التسويق الرقمي متاحة للتجربة الآن."
+                : track.id === "english"
+                  ? "مهمة الرد على عميل متاحة بمرحلتين وتقرير أدلة. الفحوص بنيوية؛ المراجعة اللغوية الآلية غير منفذة."
+                  : "محاكاة التسويق الرقمي متاحة للتجربة الآن."
               : "هذا المسار قيد التطوير. المهمة العملية والتقييم غير متاحين حاليًا؛ تعرض هذه الصفحة الخطة الأولية فقط."}
           </p>
           {track.ready ? (
@@ -83,11 +85,17 @@ export default async function TrackPage({
               href={
                 track.id === "web"
                   ? "/tracks/web-development/tasks/registration"
-                  : track.href
+                  : track.id === "english"
+                    ? "/tracks/english/tasks/customer-email"
+                    : track.href
               }
               className="button primary"
             >
-              {track.id === "web" ? "ابدأ مهمة نموذج التسجيل" : "ابدأ المحاكاة"}{" "}
+              {track.id === "web"
+                ? "ابدأ مهمة نموذج التسجيل"
+                : track.id === "english"
+                  ? "ابدأ مهمة البريد المهني"
+                  : "ابدأ المحاكاة"}{" "}
               <ArrowLeft size={17} aria-hidden />
             </Link>
           ) : (
