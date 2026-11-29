@@ -1,0 +1,110 @@
+import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { notFound, redirect } from "next/navigation";
+import { getTrack, tracks } from "@/lib/tracks";
+import styles from "../tracks.module.css";
+
+export function generateStaticParams() {
+  return tracks.map((track) => ({
+    id: track.id === "web" ? "web-development" : track.id,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const track = getTrack(id);
+  if (!track) notFound();
+  return { title: track.name, description: track.brief };
+}
+
+export default async function TrackPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  if (id === "web") redirect("/tracks/web-development");
+  const track = getTrack(id);
+  if (!track) notFound();
+
+  return (
+    <main id="main" dir="rtl" className={`page-width ${styles.page}`}>
+      <Link href="/tracks" className={styles.back}>
+        <ArrowRight size={17} aria-hidden /> جميع المسارات
+      </Link>
+      <header className={styles.hero}>
+        <span
+          className={`${styles.badge} ${track.ready ? styles.good : styles.neutral}`}
+        >
+          {track.ready ? "متاح" : "قيد التطوير"}
+        </span>
+        <h1>{track.name}</h1>
+        <p>{track.brief}</p>
+      </header>
+      <div className={styles.detailGrid}>
+        <section
+          className={styles.requirements}
+          aria-labelledby="requirements-title"
+        >
+          <h2 id="requirements-title">
+            {track.ready
+              ? "متطلبات المهمة المتاحة"
+              : "متطلبات المهمة المخطط لها"}
+          </h2>
+          <ul>
+            {track.requirements.map((requirement) => (
+              <li key={requirement}>{requirement}</li>
+            ))}
+          </ul>
+          {!track.ready && (
+            <p className={styles.planNote}>
+              متطلبات أولية قابلة للمراجعة أثناء التطوير.
+            </p>
+          )}
+        </section>
+        <aside
+          className={styles.availability}
+          aria-labelledby="availability-title"
+        >
+          <h2 id="availability-title">حالة التوفر</h2>
+          <p>
+            {track.ready
+              ? track.id === "web"
+                ? "مهمة نموذج التسجيل متاحة باستخدام HTML/CSS فقط، مع معاينة وفحوص وتقرير أدلة. JavaScript غير مدعوم في هذه الدفعة."
+                : track.id === "english"
+                  ? "مهمة الرد على عميل متاحة بمرحلتين وتقرير أدلة. الفحوص بنيوية؛ المراجعة اللغوية الآلية غير منفذة."
+                  : "محاكاة التسويق الرقمي متاحة للتجربة الآن."
+              : "هذا المسار قيد التطوير. المهمة العملية والتقييم غير متاحين حاليًا؛ تعرض هذه الصفحة الخطة الأولية فقط."}
+          </p>
+          {track.ready ? (
+            <Link
+              href={
+                track.id === "web"
+                  ? "/tracks/web-development/tasks/registration"
+                  : track.id === "english"
+                    ? "/tracks/english/tasks/customer-email"
+                    : track.href
+              }
+              className="button primary"
+            >
+              {track.id === "web"
+                ? "ابدأ مهمة نموذج التسجيل"
+                : track.id === "english"
+                  ? "ابدأ مهمة البريد المهني"
+                  : "ابدأ المحاكاة"}{" "}
+              <ArrowLeft size={17} aria-hidden />
+            </Link>
+          ) : (
+            <Link href="/simulation" className="button">
+              جرّب محاكاة التسويق الرقمي <ArrowLeft size={17} aria-hidden />
+            </Link>
+          )}
+        </aside>
+      </div>
+    </main>
+  );
+}

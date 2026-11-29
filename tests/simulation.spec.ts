@@ -14,7 +14,7 @@ async function start(page: Page) {
   await page.goto("/");
   await expect(page).toHaveTitle(/بُرهان/);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await page.getByRole("link", { name: "ابدأ محاكاة الوظيفة" }).click();
+  await page.goto("/simulation/classic");
   await expect(
     page.getByRole("heading", { name: "لديك ميزانية. ولدينا مهمة." }),
   ).toBeVisible();

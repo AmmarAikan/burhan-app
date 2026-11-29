@@ -1,0 +1,191 @@
+.page {
+  padding-block: 32px 72px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.back:hover {
+  color: var(--green);
+}
+
+.hero {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  max-width: 760px;
+  margin-block: 30px 40px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 2;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.trackCard {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-width: 0;
+  gap: 16px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.availableCard {
+  border-color: var(--green);
+  box-shadow: 0 12px 32px -24px var(--green);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.trackNumber {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.good {
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.neutral {
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.trackCard h2,
+.detailGrid h2 {
+  font-size: 1.25rem;
+}
+
+.trackCard p,
+.detailGrid p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.cardAction {
+  margin-block-start: auto;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.requirements {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.requirements ul {
+  margin-block: 20px;
+  padding-inline-start: 22px;
+  list-style: disc;
+}
+
+.requirements li {
+  padding-inline-start: 6px;
+  margin-block: 12px;
+}
+
+.requirements li::marker {
+  color: var(--green);
+}
+
+.planNote {
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.availability {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding: 26px;
+  border-inline-start: 3px solid var(--green);
+  background: var(--green-light);
+  border-radius: 8px;
+}
+
+.availability p {
+  color: var(--ink);
+}
+
+@media (max-width: 1000px) {
+  .catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding-block: 20px 44px;
+  }
+
+  .hero {
+    margin-block: 22px 28px;
+  }
+
+  .catalog,
+  .detailGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .trackCard,
+  .requirements,
+  .availability {
+    padding: 22px;
+  }
+}

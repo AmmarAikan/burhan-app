@@ -20,7 +20,7 @@ export function LocalReview() {
           المثال الثابت ببيانات تجريبية.
         </p>
         <div className="empty-actions">
-          <Link href="/simulation" className="button primary">
+          <Link href="/simulation/classic" className="button primary">
             انتقل إلى المحاكاة
           </Link>
           <Link href="/review/sample" className="button">

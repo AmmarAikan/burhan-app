@@ -1,0 +1,134 @@
+.page {
+  overflow-wrap: anywhere;
+}
+.scenario {
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-block: 22px;
+}
+.scenario h2 {
+  font-size: 1.3rem;
+}
+.scenario h3 {
+  margin-block: 18px 10px;
+}
+.scenario blockquote {
+  margin: 12px 0;
+  padding: 20px;
+  border-inline-start: 3px solid var(--green);
+  background: var(--green-light);
+  font-size: 1rem;
+}
+.scenario dt,
+.facts dt {
+  font-weight: 600;
+  margin-block-start: 14px;
+}
+.scenario dd,
+.facts dd {
+  margin: 4px 0 14px;
+}
+.workGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.workGrid > section {
+  margin-block: 0;
+}
+.field {
+  margin-block: 18px;
+}
+.field label {
+  display: block;
+  margin-block-end: 8px;
+  font-weight: 500;
+}
+.field textarea,
+.field input,
+.field select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #9baeb6;
+  padding: 12px;
+  border-radius: 8px;
+  font: inherit;
+  background: var(--paper);
+  color: var(--ink);
+}
+.field textarea {
+  font:
+    1rem/1.8 Arial,
+    sans-serif;
+}
+.field small {
+  display: block;
+  color: var(--muted);
+  margin-block-start: 6px;
+  font-size: 0.82rem;
+}
+.options {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.options legend {
+  font-weight: 500;
+  padding-inline: 6px;
+}
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.options input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+.mail {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  margin-block: 18px;
+  font-family: Arial, sans-serif;
+  background: var(--paper);
+}
+.mail section + section {
+  margin-block-start: 18px;
+}
+.mail h4 {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-block: 0 6px;
+}
+.mail p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mailReport h3,
+.mailReport h4 {
+  margin-block: 20px 10px;
+}
+.mailReport pre,
+.mailReport pre > span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .workGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .scenario,
+  .mail {
+    padding: 18px;
+  }
+}
