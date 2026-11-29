@@ -6,7 +6,7 @@ import styles from "./tracks.module.css";
 export const metadata = {
   title: "مسارات المحاكاة",
   description:
-    "استعرض مسارات بُرهان السبعة: محاكاة التسويق الرقمي المتاحة والمسارات المخطط لها.",
+    "استعرض مسارات بُرهان السبعة: التسويق الرقمي وتطوير الويب المتاحان والمسارات المخطط لها.",
 };
 
 export default function TracksPage() {
@@ -18,8 +18,9 @@ export default function TracksPage() {
       <header className={styles.hero}>
         <h1>اختر مسار المحاكاة</h1>
         <p>
-          استعرض سبعة مسارات للمهارات العملية. محاكاة التسويق الرقمي متاحة الآن؛
-          تعرّف على خطط المسارات الأخرى ومتطلباتها قبل إتاحتها.
+          استعرض سبعة مسارات للمهارات العملية. محاكاة التسويق الرقمي ومهمة تطوير
+          الويب متاحتان الآن؛ تعرّف على خطط المسارات الأخرى ومتطلباتها قبل
+          إتاحتها.
         </p>
       </header>
       <section className={styles.catalog} aria-label="مسارات بُرهان">
@@ -46,11 +47,15 @@ export default function TracksPage() {
               href={track.href}
               aria-label={
                 track.ready
-                  ? `ابدأ المحاكاة: ${track.name}`
+                  ? `${track.id === "web" ? "استعرض المهمة" : "ابدأ المحاكاة"}: ${track.name}`
                   : `استعرض خطة المسار: ${track.name}`
               }
             >
-              {track.ready ? "ابدأ المحاكاة" : "استعرض خطة المسار"}{" "}
+              {track.ready
+                ? track.id === "web"
+                  ? "استعرض المهمة"
+                  : "ابدأ المحاكاة"
+                : "استعرض خطة المسار"}{" "}
               <ArrowLeft size={17} aria-hidden />
             </Link>
           </article>

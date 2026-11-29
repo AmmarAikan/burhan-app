@@ -2,7 +2,6 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const plannedTracks = [
-  { id: "web", name: "تطوير الويب" },
   { id: "data", name: "تحليل البيانات" },
   { id: "english", name: "اللغة الإنجليزية المهنية" },
   { id: "cyber", name: "الأمن السيبراني" },
@@ -10,7 +9,9 @@ const plannedTracks = [
   { id: "projects", name: "إدارة المشاريع" },
 ];
 
-test("الكتالوج يعرض سبعة مسارات مع محاكاة واحدة متاحة", async ({ page }) => {
+test("الكتالوج يعرض سبعة مسارات مع التسويق وتطوير الويب متاحين", async ({
+  page,
+}) => {
   await page.goto("/tracks");
   const cards = page.getByRole("article");
   await expect(cards).toHaveCount(7);
@@ -23,6 +24,12 @@ test("الكتالوج يعرض سبعة مسارات مع محاكاة واحد
     "rgb(255, 255, 255)",
   );
   const marketing = page.getByRole("article", { name: "التسويق الرقمي" });
+  const web = page.getByRole("article", { name: "تطوير الويب", exact: true });
+  await expect(web.getByText("متاح", { exact: true })).toBeVisible();
+  await expect(web.getByRole("link")).toHaveAttribute(
+    "href",
+    "/tracks/web-development",
+  );
   await expect(marketing.getByText("متاح", { exact: true })).toBeVisible();
   await expect(marketing.getByRole("link")).toHaveAttribute(
     "href",
@@ -55,7 +62,7 @@ test("الكتالوج يعرض سبعة مسارات مع محاكاة واحد
   ).toBeVisible();
 });
 
-test("صفحات الخطط الست تعرض المتطلبات دون أدوات لتنفيذ مهمة", async ({
+test("صفحات الخطط الخمس تعرض المتطلبات دون أدوات لتنفيذ مهمة", async ({
   page,
 }) => {
   const pageErrors: string[] = [];
@@ -94,7 +101,7 @@ test("صفحات الخطط الست تعرض المتطلبات دون أدوا
   }
 
   expect(pageErrors).toEqual([]);
-  await page.goto("/tracks/web");
+  await page.goto("/tracks/data");
   const accessibility = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa"])
     .analyze();

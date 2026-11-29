@@ -7,9 +7,9 @@ export const tracks = [
   },
   {
     id: "web", name: "تطوير الويب",
-    brief: "مسار مخطط لبناء واجهة باستخدام HTML وCSS وJavaScript ومراجعة سلوكها.",
-    href: "/tracks/web", ready: false,
-    requirements: ["إعداد بطاقة عربية تتضمن عنوانًا وزر إجراء ورسالة حالة.", "تعديل البطاقة عند تغيّر متطلبات التسجيل.", "توضيح طريقة التحقق من السلوك والإتاحة على الجوال وبلوحة المفاتيح."],
+    brief: "أصلح نموذج تسجيل متجاوب باستخدام HTML وCSS، ثم عدّله بعد مستجد وراجع أدلة النسختين.",
+    href: "/tracks/web-development", ready: true,
+    requirements: ["إصلاح حقول الاسم والبريد وتسمياتها وإرشادات التحقق والتخطيط.", "إضافة هاتف اختياري وتحسين أهداف اللمس بعد تثبيت النسخة الأولى.", "تشغيل الفحوص ومقارنة النسختين في تقرير أدلة محلي."],
   },
   {
     id: "data", name: "تحليل البيانات",
@@ -44,7 +44,7 @@ export const tracks = [
 ] as const;
 
 export function getTrack(id: string) {
-  return tracks.find((track) => track.id === id);
+  return tracks.find((track) => track.id === (id === "web-development" ? "web" : id));
 }
 
 // Earlier local task drafts are retained below. The catalog and detail pages

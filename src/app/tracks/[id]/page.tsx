@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getTrack, tracks } from "@/lib/tracks";
 import styles from "../tracks.module.css";
 
 export function generateStaticParams() {
-  return tracks.map((track) => ({ id: track.id }));
+  return tracks.map((track) => ({
+    id: track.id === "web" ? "web-development" : track.id,
+  }));
 }
 
 export async function generateMetadata({
@@ -25,6 +27,7 @@ export default async function TrackPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  if (id === "web") redirect("/tracks/web-development");
   const track = getTrack(id);
   if (!track) notFound();
 
@@ -49,7 +52,7 @@ export default async function TrackPage({
         >
           <h2 id="requirements-title">
             {track.ready
-              ? "متطلبات المحاكاة الحالية"
+              ? "متطلبات المهمة المتاحة"
               : "متطلبات المهمة المخطط لها"}
           </h2>
           <ul>
@@ -70,12 +73,22 @@ export default async function TrackPage({
           <h2 id="availability-title">حالة التوفر</h2>
           <p>
             {track.ready
-              ? "محاكاة التسويق الرقمي متاحة للتجربة الآن."
+              ? track.id === "web"
+                ? "مهمة نموذج التسجيل متاحة باستخدام HTML/CSS فقط، مع معاينة وفحوص وتقرير أدلة. JavaScript غير مدعوم في هذه الدفعة."
+                : "محاكاة التسويق الرقمي متاحة للتجربة الآن."
               : "هذا المسار قيد التطوير. المهمة العملية والتقييم غير متاحين حاليًا؛ تعرض هذه الصفحة الخطة الأولية فقط."}
           </p>
           {track.ready ? (
-            <Link href={track.href} className="button primary">
-              ابدأ المحاكاة <ArrowLeft size={17} aria-hidden />
+            <Link
+              href={
+                track.id === "web"
+                  ? "/tracks/web-development/tasks/registration"
+                  : track.href
+              }
+              className="button primary"
+            >
+              {track.id === "web" ? "ابدأ مهمة نموذج التسجيل" : "ابدأ المحاكاة"}{" "}
+              <ArrowLeft size={17} aria-hidden />
             </Link>
           ) : (
             <Link href="/simulation" className="button">
