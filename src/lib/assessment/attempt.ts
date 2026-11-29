@@ -9,7 +9,7 @@ export const artifactSchema = z
     kind: z.string().min(1).max(60),
     files: z
       .record(z.string().min(1).max(60), sourceSchema)
-      .refine((v) => Object.keys(v).length <= 8),
+      .refine((v) => Object.keys(v).length <= 10),
   })
   .strict();
 export const checkSchema = z

@@ -1,0 +1,95 @@
+.page {
+  overflow-wrap: anywhere;
+}
+.source {
+  margin-block: 18px;
+}
+.source table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+.source caption {
+  text-align: start;
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding-block-end: 12px;
+}
+.source th,
+.source td {
+  padding: 12px 8px;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+}
+.source thead {
+  background: var(--green-light);
+}
+.source a {
+  margin-block-start: 18px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.region {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+.field {
+  margin-block: 14px;
+  min-width: 0;
+}
+.field label {
+  display: block;
+  font-weight: 500;
+  margin-block-end: 6px;
+}
+.field input,
+.field select {
+  width: 100%;
+  min-height: 46px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #8b9ea6;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+}
+.field small {
+  display: block;
+  color: var(--muted);
+}
+.results {
+  display: grid;
+  gap: 12px;
+  margin-block: 20px;
+}
+.results > div {
+  padding: 12px;
+  border-inline-start: 2px solid var(--line);
+  background: var(--bg);
+}
+.results dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.results dd {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.report pre,
+.report pre > span {
+  white-space: pre-wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
