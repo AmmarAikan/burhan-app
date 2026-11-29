@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Bundle the Admin auth chain: some function runtimes disable native require(ESM).
+  transpilePackages: ["firebase-admin", "jwks-rsa", "jose"],
   async rewrites() {
     const project = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
     if (

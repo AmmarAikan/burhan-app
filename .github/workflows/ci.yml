@@ -33,7 +33,7 @@ jobs:
       - name: Test production build without provider credentials
         shell: bash
         run: |
-          npm run start -- --hostname 127.0.0.1 > /tmp/burhan-server.log 2>&1 &
+          node --no-experimental-require-module node_modules/next/dist/bin/next start --hostname 127.0.0.1 > /tmp/burhan-server.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for attempt in {1..30}; do
