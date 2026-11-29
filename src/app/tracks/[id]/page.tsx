@@ -1,0 +1,89 @@
+import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { notFound } from "next/navigation";
+import { getTrack, tracks } from "@/lib/tracks";
+import styles from "../tracks.module.css";
+
+export function generateStaticParams() {
+  return tracks.map((track) => ({ id: track.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const track = getTrack(id);
+  if (!track) notFound();
+  return { title: track.name, description: track.brief };
+}
+
+export default async function TrackPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const track = getTrack(id);
+  if (!track) notFound();
+
+  return (
+    <main id="main" dir="rtl" className={`page-width ${styles.page}`}>
+      <Link href="/tracks" className={styles.back}>
+        <ArrowRight size={17} aria-hidden /> جميع المسارات
+      </Link>
+      <header className={styles.hero}>
+        <span
+          className={`${styles.badge} ${track.ready ? styles.good : styles.neutral}`}
+        >
+          {track.ready ? "متاح" : "قيد التطوير"}
+        </span>
+        <h1>{track.name}</h1>
+        <p>{track.brief}</p>
+      </header>
+      <div className={styles.detailGrid}>
+        <section
+          className={styles.requirements}
+          aria-labelledby="requirements-title"
+        >
+          <h2 id="requirements-title">
+            {track.ready
+              ? "متطلبات المحاكاة الحالية"
+              : "متطلبات المهمة المخطط لها"}
+          </h2>
+          <ul>
+            {track.requirements.map((requirement) => (
+              <li key={requirement}>{requirement}</li>
+            ))}
+          </ul>
+          {!track.ready && (
+            <p className={styles.planNote}>
+              متطلبات أولية قابلة للمراجعة أثناء التطوير.
+            </p>
+          )}
+        </section>
+        <aside
+          className={styles.availability}
+          aria-labelledby="availability-title"
+        >
+          <h2 id="availability-title">حالة التوفر</h2>
+          <p>
+            {track.ready
+              ? "محاكاة التسويق الرقمي متاحة للتجربة الآن."
+              : "هذا المسار قيد التطوير. المهمة العملية والتقييم غير متاحين حاليًا؛ تعرض هذه الصفحة الخطة الأولية فقط."}
+          </p>
+          {track.ready ? (
+            <Link href={track.href} className="button primary">
+              ابدأ المحاكاة <ArrowLeft size={17} aria-hidden />
+            </Link>
+          ) : (
+            <Link href="/simulation" className="button">
+              جرّب محاكاة التسويق الرقمي <ArrowLeft size={17} aria-hidden />
+            </Link>
+          )}
+        </aside>
+      </div>
+    </main>
+  );
+}
