@@ -8,7 +8,11 @@
 
 مشروع بُرهان الحقيقي المعتمد هو `burhan-skills` (BURHAN)، وتطبيق الويب المسجل فيه هو `burhan-web`. لا تستخدم إجراءات الإعداد مشروعًا آخر. لم يكتمل الربط الحي أو اختبار Google بحسابين بعد؛ اختبارات Emulator تثبت السلوك على خدمات محلية فعلية، وليست دليلًا على نجاح OAuth الحي.
 
-في فحص 29 نوفمبر 2026، نجح وصول Firebase CLI وتسجيل تطبيق الويب، بينما أعادت إعدادات Authentication رسالة `CONFIGURATION_NOT_FOUND` ورفضت Firestore API الاستعلام لأنها غير مفعلة. يتطلب استكمال الربط تهيئة Authentication وتفعيل Google وFirestore API في Console. لا تُنشأ قاعدة البيانات أو تُحدد منطقتها أو يُربط Billing دون موافقة صريحة؛ منطقة Firestore قرار لا يمكن تغييره بعد الإنشاء.
+في بداية فحص 29 نوفمبر 2026، كانت Authentication غير مهيأة وFirestore API غير مفعلة. بعد تفعيلهما من مالك المشروع، تحقق الفحص من Google المفعّل، ثم أُنشئت قاعدة `(default)` بنمط Native / Standard في الدمام `me-central2` بعد موافقته الصريحة على المنطقة التي لا تتغير بعد الإنشاء. أعادت الخدمة `freeTier: true`، وتأكد أن Billing غير مفعّل؛ لم تُفعّل PITR أو ميزات مدفوعة.
+
+نُشرت القواعد والفهارس المختبرة على Emulator، وتحقق الفحص الحي من رفض قراءة Firestore دون هوية بـ403. أُنشئ حساب الخدمة `burhan-preview-runtime` بصلاحيتي `roles/datastore.user` و`roles/firebaseauth.viewer` فقط. وُضعت إعدادات Web SDK وبيانات Admin في Vercel Preview للفرع `codex/firebase-auth-persistence` فقط، والمفتاح الخاص من نوع Sensitive دون ملف مفاتيح محلي أو قيمة في Git. أُضيف نطاق الفرع `burhan-app-git-codex-firebase-auth-persistence-ammar-aikan.vercel.app` ونطاق المعاينة المحدد إلى Authorized Domains دون wildcard أو نطاق Production.
+
+اجتازت المعاينة المرتبطة الصفحات التسع وفحص عرض الجوال دون أخطاء متصفح، وظهر زر Google. لا يُعد ذلك إثباتًا لتسجيل Google الحقيقي أو حفظ المحاولات وعزل حسابين؛ تظل تلك الرحلة معلقة حتى يكمل المستخدم موافقة Google بنفسه. لا دمج أو Production ضمن هذا الإعداد.
 
 ## توافق تشغيل Account API
 
@@ -21,11 +25,11 @@
 - Node.js 24.12.x أو إصدار 24 أحدث؛ SDK المثبت وRules Unit Testing يتطلبان 24.12 فأحدث. ملف `.nvmrc` وCI يثبتان هذا الأساس.
 - `npm ci` مع ملف القفل المرفق.
 - Java 21 فأحدث لتشغيل Firestore Emulator؛ ليست مطلوبة لتشغيل Next.js على Vercel.
-- مشروع Firebase حقيقي تختاره أنت، وFirestore في Native mode، ومزود Google مفعّل. لا تستخدم قواعد Test Mode المفتوحة.
+- مشروع Firebase المعتمد `burhan-skills` فقط، وFirestore في Native mode، ومزود Google مفعّل. لا تستخدم قواعد Test Mode المفتوحة.
 
 ## خطوات الإعداد الحقيقي
 
-1. اختر مشروع Firebase الصحيح في Console أو أنشئه يدويًا في الحساب الذي توافق عليه. حدّد منطقة Firestore المناسبة قبل الإنشاء؛ راجع التكلفة ومكان تخزين البيانات.
+1. اختر مشروع `burhan-skills` الموجود في Console؛ لا تنشئ مشروعًا بديلًا. قاعدة `(default)` موجودة في `me-central2`، فلا تُعد إنشاءها أو تغير Billing دون موافقة مستقلة.
 2. أضف Web App واحصل على إعداداته الرسمية. املأ قيم `NEXT_PUBLIC_FIREBASE_API_KEY` و`NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` و`NEXT_PUBLIC_FIREBASE_PROJECT_ID` و`NEXT_PUBLIC_FIREBASE_APP_ID` في `.env.local` محليًا أو بيئة Vercel المعنية. لا تضع قيمًا حقيقية في `.env.example`.
 3. فعّل Authentication → Sign-in method → Google، وحدد بريد الدعم. استخدم نطاقي email/profile المعتادين فقط؛ لا صلاحيات Drive أو Gmail.
 4. في Authentication → Settings → Authorized domains أضف `burhan-app-jade.vercel.app` بالاسم المحدد. أضف `localhost` أو `127.0.0.1` فقط إذا احتجت اختبار Google الحقيقي محليًا. للمعاينة أضف اسم معاينة محددًا تحتاجه فقط، وليس جميع نطاقات Vercel. النطاقات لا تحتوي على بروتوكول أو مسار أو wildcard.
@@ -35,10 +39,12 @@
 8. راجع `firestore.rules` و`firestore.indexes.json`، ثم انشرهما إلى المشروع الذي وافقت عليه صراحة باستخدام CLI الموثق:
 
 ```powershell
-node node_modules/firebase-tools/lib/bin/firebase.js deploy --only firestore:rules,firestore:indexes --project <your-approved-project-id>
+node node_modules/firebase-tools/lib/bin/firebase.js deploy --only 'firestore:rules,firestore:indexes' --project burhan-skills
 ```
 
-هذا أمر إعداد يدوي، وليس جزءًا مما تنفذه اختبارات المحاكي أو ما يُنشر تلقائيًا عبر PR. لا تضع project ID وهميًا مكان المشروع الحقيقي. 9. اضبط القيم في Preview أولًا، ثم أعد بناء المعاينة لأن إعداد Web SDK العام يُدمج عند البناء. اختبر Google بحسابين حقيقيين قبل أي موافقة منفصلة على Production. غياب متغيرات Admin يعطل الحفظ السحابي برسالة واضحة؛ لا يعطل وضع الزائر.
+هذا أمر إعداد يدوي، وليس جزءًا مما تنفذه اختبارات المحاكي أو ما يُنشر تلقائيًا عبر PR. أبقِ قائمة `--only` مقتبسة في PowerShell حتى تُنشر القواعد والفهارس معًا.
+
+9. اضبط القيم في Preview أولًا، ثم أعد بناء المعاينة لأن إعداد Web SDK العام يُدمج عند البناء. اختبر Google بحسابين حقيقيين قبل أي موافقة منفصلة على Production. غياب متغيرات Admin يعطل الحفظ السحابي برسالة واضحة؛ لا يعطل وضع الزائر.
 
 إعداد Web SDK العام ليس سرًا ولا يُثبت الملكية. الحماية تعتمد على ID Token، والتفويض الخادمي، وقواعد Firestore. تبقى مفاتيح Gemini وAdmin أسرارًا خادمية.
 
@@ -50,7 +56,7 @@ Popup هو الوضع الافتراضي، مع حالة انتظار وأخطا
 
 لإعداد Redirect على Vercel، اجعل `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=burhan-app-jade.vercel.app` و`NEXT_PUBLIC_FIREBASE_PROXY_AUTH=true`، وأبقِ `NEXT_PUBLIC_FIREBASE_PROJECT_ID` معرف المشروع الحقيقي. يوفر `next.config.ts` إعادة كتابة شفافة لمسارات `/__/auth/*` و`/__/firebase/init.json` إلى نطاق `<project-id>.firebaseapp.com` دون تحويل HTTP خارجي، ولا يقبل اسم نطاق اعتباطيًا من المستخدم. أضف `https://burhan-app-jade.vercel.app/__/auth/handler` إلى Authorized redirect URIs في عميل Google OAuth، وأضف نطاق الموقع إلى Authorized domains، ثم أعد البناء والنشر على المعاينة المصرح بها أولًا.
 
-المساعد المضمّن يسمح بالإطار من نفس الأصل على مسار المصادقة فقط. يظهر زر التحويل عندما يطابق `authDomain` مضيف الصفحة ويكون علم proxy مفعّلًا. لم يُختبر هذا التحويل مع Google حي لغياب المشروع الخارجي؛ يلزم اختباره على Safari/Chrome والجوال بعد إعداد النطاق الفعلي. أبقِ العلم `false` إذا كنت تستخدم Popup الافتراضي.
+المساعد المضمّن يسمح بالإطار من نفس الأصل على مسار المصادقة فقط. يظهر زر التحويل عندما يطابق `authDomain` مضيف الصفحة ويكون علم proxy مفعّلًا. لم يُختبر هذا التحويل مع Google حي؛ المعاينة الحالية تستخدم Popup مع نطاق Firebase الرسمي، دون تفعيل proxy. يلزم اختبار Redirect على Safari/Chrome والجوال إذا أُعد لاحقًا.
 
 ## نموذج البيانات والتفويض
 
