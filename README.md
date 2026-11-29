@@ -10,8 +10,6 @@ BURHAN is a multi-track practical skills assessment platform. Candidates complet
 
 [الموقع العام](https://burhan-app-jade.vercel.app/) · [المسارات](https://burhan-app-jade.vercel.app/tracks) · [فيديو التسويق بالصوت والترجمة](https://burhan-app-jade.vercel.app/demo) · [المستودع](https://github.com/AmmarAikan/burhan-app)
 
-> هذه README تصف فرع الدفعة الرابعة. النسخة العامة تبقى عند إصدار الدفعة الثالثة إلى أن يُراجع Pull Request ويُعتمد الدمج والنشر بصورة منفصلة. روابط مسار البيانات تعمل في تشغيل هذا الفرع ومعاينته.
-
 ## الرؤية والفئات المستهدفة
 
 - **المتقدمون للوظائف:** تنفيذ عمل واقعي وإظهار المخرجات والقرارات والتعديلات إلى جانب السيرة الذاتية.
@@ -30,17 +28,17 @@ BURHAN is a multi-track practical skills assessment platform. Candidates complet
 
 يمكن حفظ نسخة لم تجتز الفحوص مع إبقاء إخفاقاتها في التقرير؛ اعتماد النسخة يسجل تسليمها ولا يمنح شهادة كفاءة.
 
-## المسارات السبعة وحالتها في هذا الفرع
+## المسارات السبعة وحالتها
 
-| المسار                  | الحالة الفعلية                             | المهمة والرابط                                                                                                                                                                              |
-| ----------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| التسويق الرقمي          | متاح                                       | [محاكاة تكيفية](https://burhan-app-jade.vercel.app/simulation) لتوزيع الميزانية والمستجد وسؤال المتابعة؛ [التجربة الكلاسيكية](https://burhan-app-jade.vercel.app/simulation/classic) محفوظة |
-| تطوير الويب             | متاح                                       | [إصلاح نموذج تسجيل HTML/CSS](https://burhan-app-jade.vercel.app/tracks/web-development/tasks/registration)، ثم تعديله ومعاينته داخل بيئة معزولة                                             |
-| الإنجليزية المهنية      | متاح                                       | [الرد ببريد مهني على عميل](https://burhan-app-jade.vercel.app/tracks/english/tasks/customer-email)، ثم التعديل بعد تأخير إضافي                                                              |
-| تحليل البيانات          | متاح في الدفعة الرابعة؛ لم يُنشر Production | [تحليل الطلبات والمرتجعات](src/app/tracks/data/tasks/operations-analysis/page.tsx)؛ المسار في التشغيل والمعاينة: `/tracks/data/tasks/operations-analysis`                                   |
-| الأمن السيبراني         | قيد التطوير                                | [خطة المسار](https://burhan-app-jade.vercel.app/tracks/cyber)، دون مهمة عملية                                                                                                               |
-| التصميم وتجربة المستخدم | قيد التطوير                                | [خطة المسار](https://burhan-app-jade.vercel.app/tracks/design)، دون مهمة عملية                                                                                                              |
-| إدارة المشاريع          | قيد التطوير                                | [خطة المسار](https://burhan-app-jade.vercel.app/tracks/projects)، دون مهمة عملية                                                                                                            |
+| المسار                  | الحالة الفعلية | المهمة والرابط                                                                                                                                                                              |
+| ----------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| التسويق الرقمي          | متاح           | [محاكاة تكيفية](https://burhan-app-jade.vercel.app/simulation) لتوزيع الميزانية والمستجد وسؤال المتابعة؛ [التجربة الكلاسيكية](https://burhan-app-jade.vercel.app/simulation/classic) محفوظة |
+| تطوير الويب             | متاح           | [إصلاح نموذج تسجيل HTML/CSS](https://burhan-app-jade.vercel.app/tracks/web-development/tasks/registration)، ثم تعديله ومعاينته داخل بيئة معزولة                                             |
+| الإنجليزية المهنية      | متاح           | [الرد ببريد مهني على عميل](https://burhan-app-jade.vercel.app/tracks/english/tasks/customer-email)، ثم التعديل بعد تأخير إضافي                                                              |
+| تحليل البيانات          | متاح           | [تحليل الطلبات والمرتجعات](https://burhan-app-jade.vercel.app/tracks/data/tasks/operations-analysis)، ثم مراجعة المؤشرات والأولوية والتوصية بعد تصحيح السجلات                               |
+| الأمن السيبراني         | قيد التطوير    | [خطة المسار](https://burhan-app-jade.vercel.app/tracks/cyber)، دون مهمة عملية                                                                                                               |
+| التصميم وتجربة المستخدم | قيد التطوير    | [خطة المسار](https://burhan-app-jade.vercel.app/tracks/design)، دون مهمة عملية                                                                                                              |
+| إدارة المشاريع          | قيد التطوير    | [خطة المسار](https://burhan-app-jade.vercel.app/tracks/projects)، دون مهمة عملية                                                                                                            |
 
 ## مهمة تحليل البيانات
 
@@ -68,7 +66,7 @@ BURHAN is a multi-track practical skills assessment platform. Candidates complet
 
 ## التقنيات
 
-Next.js App Router وReact وTypeScript، وZod للتحقق، وCSS Modules وTailwind CSS مع خط IBM Plex Sans Arabic وواجهة RTL. Google GenAI SDK على الخادم لمسار التسويق. Vitest للوحدات وPlaywright وaxe-core لاختبارات المتصفح والوصول. Vercel للاستضافة وGitHub Actions للتحقق. لا Firebase في هذه الدفعة، ولا اعتماديات حسابية ثقيلة.
+Next.js App Router وReact وTypeScript، وZod للتحقق، وCSS Modules وTailwind CSS مع خط IBM Plex Sans Arabic وواجهة RTL. Google GenAI SDK على الخادم لمسار التسويق. Vitest للوحدات وPlaywright وaxe-core لاختبارات المتصفح والوصول. Vercel للاستضافة وGitHub Actions للتحقق. الحفظ محلي في المتصفح دون Firebase، ولا اعتماديات حسابية ثقيلة.
 
 ## التشغيل المحلي
 
@@ -109,7 +107,7 @@ npm run start -- --hostname 127.0.0.1
 npm run test:e2e
 ```
 
-نتائج الدفعة الرابعة محليًا في 29 نوفمبر 2026: نجحت `lint` و`typecheck` و`build` و`check:secrets` و`check:demo`، و**87 اختبار وحدة في 9 ملفات**، و**56 اختبار متصفح** على الحاسوب والجوال. تُجاوز اختبارا Gemini الحيان الاختياريان عمدًا؛ لم يُنفذ استدعاء حي في هذه الدفعة. شملت الجولة الحسابات والمدخلات غير الصالحة والنسختين وتغير الأولوية والحفظ والاستعادة والفروق وتصدير JSON والوصول وRTL وعرض 320px، وعدم تراجع التسويق والويب والإنجليزية والفيديو والصوت والترجمة. لا تعتمد أرقام المرحلة التاريخية في وثائق شراع دليلًا على هذا الفرع.
+نتائج الدفعة الرابعة محليًا في 29 نوفمبر 2026: نجحت `lint` و`typecheck` و`build` و`check:secrets` و`check:demo`، و**87 اختبار وحدة في 9 ملفات**، و**56 اختبار متصفح** على الحاسوب والجوال. تُجاوز اختبارا Gemini الحيان الاختياريان عمدًا؛ لم يُنفذ استدعاء حي في هذه الدفعة. شملت الجولة الحسابات والمدخلات غير الصالحة والنسختين وتغير الأولوية والحفظ والاستعادة والفروق وتصدير JSON والوصول وRTL وعرض 320px، وعدم تراجع التسويق والويب والإنجليزية والفيديو والصوت والترجمة. نتائج شراع محفوظة كسجل تاريخي ولا تمثل نتائج التحقق للإصدارات اللاحقة.
 
 اختبارات المتصفح تستخدم جلسة جديدة لكل حالة وحجمَي الحاسوب والجوال، وتغطي التدفقات السابقة والجديدة وRTL والوصول والفيديو والصوت والترجمة. على Windows يستخدم Playwright Chrome الموجود. على Linux/CI: ثبّت Chromium عبر `node node_modules/@playwright/test/cli.js install --with-deps chromium` واضبط `PW_CHANNEL=chromium`.
 
@@ -119,9 +117,9 @@ npm run test:e2e
 
 ## التطوير والنشر
 
-الدفعة الرابعة تُسلّم في فرع تطوير وPull Request وVercel Preview للمراجعة فقط. **لا دمج إلى main ولا نشر Production ضمن هذه المهمة.** الموقع العام لا يتغير تلقائيًا بوصف المزايا في هذا الفرع.
+تُطوّر التغييرات في فروع مستقلة وتُراجع عبر Pull Request ومعاينة Vercel Preview بعد نجاح الفحوص. اعتماد الدمج إلى `main` والنشر إلى Production قرار منفصل عن تجهيز المعاينة؛ لا تُرقّى المعاينة إلى النسخة العامة تلقائيًا.
 
-إعداد النشر القائم: مستودع `AmmarAikan/burhan-app`، جذر `.` وإطار Next.js. عند اعتماد نشر منفصل إلى Production، تضبط `GEMINI_API_KEY` كمتغير سري و`GEMINI_MODEL` في البيئة المناسبة ثم يعاد النشر. لا ترفع `.env.local` ولا تنسخ أسرار Production إلى Preview دون حاجة. اختبر النسخة في جلسة جديدة دون اعتماد على تسجيل الدخول.
+إعداد النشر القائم: مستودع `AmmarAikan/burhan-app`، جذر `.` وإطار Next.js. عند نشر إصدار إلى Production، تضبط `GEMINI_API_KEY` كمتغير سري و`GEMINI_MODEL` في البيئة المناسبة ثم يعاد النشر. لا ترفع `.env.local` ولا تنسخ أسرار Production إلى Preview دون حاجة. اختبر النسخة في جلسة جديدة دون اعتماد على تسجيل الدخول.
 
 القادم: مسارات الأمن السيبراني والتصميم وإدارة المشاريع، ومراجعة لغوية تفسيرية اختيارية، ثم تصميم الحسابات والمشاركة المصرح بها وأدوات الشركات بعد تحديد الخصوصية والموافقة. لا شيء من هذه الخطط يُعرض كميزة جاهزة.
 
