@@ -1,0 +1,357 @@
+.page {
+  max-width: 1440px;
+  padding-block: 28px 70px;
+}
+.page h1 {
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  line-height: 1.5;
+}
+.page h2 {
+  font-size: 1.3rem;
+  margin-block-end: 12px;
+}
+.page h3 {
+  font-size: 1.08rem;
+  margin-block: 16px 10px;
+}
+.header {
+  margin-block: 20px;
+  padding: 26px;
+  border-radius: 14px;
+  color: white;
+  background: #182b37;
+}
+.header p {
+  margin-top: 12px;
+  max-width: 900px;
+  color: #e2efeb;
+}
+.kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--green);
+}
+.panel {
+  padding: 24px;
+  margin-block: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  min-width: 0;
+}
+.notice {
+  padding: 18px 22px;
+  margin-block: 18px;
+  border-inline-start: 3px solid var(--green);
+  border-radius: 8px;
+  background: var(--green-light);
+}
+.event {
+  background: #fff8e8;
+  border-inline-start-color: var(--amber);
+}
+.actions,
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block: 14px;
+}
+.nav a {
+  color: var(--green);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 12px;
+  min-height: 44px;
+}
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.muted,
+.page small {
+  color: #536672;
+  font-size: 0.83rem;
+}
+.page small {
+  display: block;
+  margin-top: 6px;
+}
+.alerts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 16px;
+}
+.alertCard {
+  padding: 18px;
+  border: 1px solid #cadcd4;
+  border-inline-start: 4px solid var(--green);
+  border-radius: 10px;
+  background: #f8fbfa;
+}
+.alertCard p {
+  font-size: 0.85rem;
+}
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 14px;
+  margin-block: 18px;
+}
+.page label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 500;
+  min-width: 0;
+  margin-block: 12px;
+}
+.page input:not([type="checkbox"]),
+.page select,
+.page textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #81968e;
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.page textarea {
+  resize: vertical;
+  line-height: 1.9;
+}
+.page input:focus-visible,
+.page textarea:focus-visible,
+.page select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.tableScroll {
+  max-width: 100%;
+  overflow: auto;
+  max-height: 530px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-block: 16px;
+}
+.tableScroll:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.page table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.page th,
+.page td {
+  padding: 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.page th {
+  background: #edf4f1;
+}
+.page caption {
+  text-align: start;
+  padding: 12px;
+  background: #f8faf9;
+}
+.page td p {
+  max-width: 370px;
+}
+.page tr[data-selected="true"] {
+  background: #eef8f3;
+}
+.page .pick {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.pick input,
+.refs input {
+  accent-color: var(--green);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.detail {
+  padding: 18px;
+  background: #f6faf8;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.detail dl > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
+  gap: 12px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.page code,
+.page bdi {
+  overflow-wrap: anywhere;
+}
+.detail code {
+  white-space: pre-wrap;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.editRow {
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 8px;
+  margin-block: 18px;
+  min-width: 0;
+}
+.editRow legend,
+.refs legend {
+  padding-inline: 8px;
+  font-weight: 600;
+}
+.refs {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 0;
+  margin-block: 14px;
+}
+.refs > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.refs label {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 6px 10px;
+  margin: 0;
+  border-radius: 6px;
+  background: #f5f8f7;
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+.timeline {
+  padding-inline-start: 24px;
+  list-style: decimal;
+}
+.timeline li {
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+}
+.timeline time {
+  display: inline-block;
+  margin-inline: 12px;
+}
+.timeline p {
+  margin-block: 6px;
+}
+.empty {
+  padding: 20px;
+  color: var(--muted);
+}
+.checks {
+  list-style: none;
+  padding: 0;
+}
+.checks li {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.pass {
+  color: #16634f;
+}
+.fail {
+  color: #a02b32;
+}
+.error {
+  padding: 14px;
+  color: #8d252c;
+  background: #fff1f1;
+  border-radius: 8px;
+}
+.submit {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.snapshot {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-block: 20px;
+  min-width: 0;
+}
+.snapshot pre,
+.report pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: 0.82rem;
+}
+.snapshot dl > div {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.snapshot dt {
+  font-weight: 600;
+}
+.snapshot dd {
+  white-space: pre-wrap;
+}
+.changes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.changes > div {
+  background: #f3f8f5;
+  padding: 16px;
+  border-radius: 8px;
+}
+@media (max-width: 760px) {
+  .panel {
+    padding: 16px;
+  }
+  .header {
+    padding: 20px;
+  }
+  .alerts,
+  .filters,
+  .formGrid,
+  .changes {
+    grid-template-columns: 1fr;
+  }
+  .detail dl > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .page {
+    padding-inline: 16px;
+  }
+  .editRow {
+    padding: 12px;
+  }
+  .actions .button {
+    min-height: 44px;
+  }
+}

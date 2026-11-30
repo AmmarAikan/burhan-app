@@ -1,4 +1,9 @@
 import { z } from "zod";
+import {
+  socAttemptSchema,
+  socStorageKey,
+  buildSocReport,
+} from "../soc-task/task";
 import { webAttemptSchema, webStorageKey, webTask } from "../web-task/task";
 import {
   englishAttemptSchema,
@@ -26,12 +31,19 @@ export const kinds = [
   "web",
   "english",
   "data",
+  "soc",
   "marketing-adaptive",
   "marketing-classic",
 ] as const;
 export type AttemptKind = (typeof kinds)[number];
 export const kindSchema = z.enum(kinds);
 export const adapters = {
+  soc: {
+    key: socStorageKey,
+    schema: socAttemptSchema,
+    title: "تحقيق الأمن السيبراني SOC",
+    route: "/tracks/cyber/tasks/soc-triage",
+  },
   web: {
     key: webStorageKey,
     schema: webAttemptSchema,
@@ -144,6 +156,8 @@ export function cloudReport(record: CloudRecord): object {
     report = buildEnglishReport(englishAttemptSchema.parse(raw));
   else if (r.kind === "data")
     report = buildDataReport(dataAttemptSchema.parse(raw));
+  else if (r.kind === "soc")
+    report = buildSocReport(socAttemptSchema.parse(raw));
   else if (r.kind === "marketing-classic") {
     const session = sessionSchema.parse(raw),
       completed = completedReport(session);

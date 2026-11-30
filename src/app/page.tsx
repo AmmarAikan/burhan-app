@@ -37,7 +37,7 @@ export default function Home() {
             </Link>
           </div>
           <p className={styles.note}>
-            أربع تجارب متاحة · دون تسجيل دخول · بيانات اصطناعية
+            خمس تجارب متاحة · دون تسجيل دخول · بيانات اصطناعية
           </p>
         </div>
         <aside className={styles.evidence} aria-label="من العمل إلى الدليل">

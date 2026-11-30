@@ -2,12 +2,11 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const plannedTracks = [
-  { id: "cyber", name: "الأمن السيبراني" },
   { id: "design", name: "التصميم وتجربة المستخدم" },
   { id: "projects", name: "إدارة المشاريع" },
 ];
 
-test("الكتالوج يعرض سبعة مسارات مع أربعة مسارات عملية متاحة", async ({
+test("الكتالوج يعرض سبعة مسارات مع خمسة مسارات عملية متاحة", async ({
   page,
 }) => {
   await page.goto("/tracks");
@@ -22,6 +21,9 @@ test("الكتالوج يعرض سبعة مسارات مع أربعة مسارا
     "rgb(255, 255, 255)",
   );
   const marketing = page.getByRole("article", { name: "التسويق الرقمي" });
+  const cyber = page.getByRole("article", { name: "الأمن السيبراني", exact: true });
+  await expect(cyber.getByText("متاح", { exact: true })).toBeVisible();
+  await expect(cyber.getByRole("link")).toHaveAttribute("href", "/tracks/cyber/tasks/soc-triage");
   const web = page.getByRole("article", { name: "تطوير الويب", exact: true });
   const english = page.getByRole("article", {
     name: "اللغة الإنجليزية المهنية",
@@ -78,7 +80,7 @@ test("الكتالوج يعرض سبعة مسارات مع أربعة مسارا
   ).toBeVisible();
 });
 
-test("صفحات الخطط الثلاث تعرض المتطلبات دون أدوات لتنفيذ مهمة", async ({
+test("صفحتا الخطط تعرضان المتطلبات دون أدوات لتنفيذ مهمة", async ({
   page,
 }) => {
   const pageErrors: string[] = [];

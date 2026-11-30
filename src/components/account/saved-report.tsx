@@ -1,5 +1,7 @@
 "use client";
 import { WebReport } from "../web-task/web-report";
+import { SocReport } from "../soc-task/soc-report";
+import { socAttemptSchema } from "@/lib/soc-task/task";
 import { EnglishReport } from "../english-task/english-report";
 import { DataReport } from "../data-task/data-report";
 import { AdaptiveReport } from "../adaptive/adaptive-report";
@@ -30,7 +32,9 @@ export function SavedReport({ record }: { record: CloudRecord }) {
         report={cloudReport(r)}
         filename={"burhan-account-" + r.id + ".json"}
       />
-      {r.kind === "web" ? (
+      {r.kind === "soc" ? (
+        <SocReport attempt={socAttemptSchema.parse(p)} />
+      ) : r.kind === "web" ? (
         <WebReport attempt={webAttemptSchema.parse(p)} />
       ) : r.kind === "english" ? (
         <EnglishReport attempt={englishAttemptSchema.parse(p)} />
