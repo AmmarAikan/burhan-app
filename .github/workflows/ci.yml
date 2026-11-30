@@ -26,6 +26,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm run test:synthetic-auth
       - run: npm run build
       - run: npm run check:secrets
       - run: npm run check:demo
