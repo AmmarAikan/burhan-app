@@ -25,6 +25,10 @@ test("guest dashboard: missing Firebase is explicit, tasks remain available, no 
       data: { preference: "candidate" },
     }),
     request.delete("/api/account/attempts/" + id, { data: { revision: 1 } }),
+    request.get("/api/account/deletion"),
+    request.delete("/api/account/deletion", {
+      data: { confirmation: "حذف حسابي نهائيًا" },
+    }),
   ]);
   for (const response of responses) {
     expect(response.status()).toBe(401);

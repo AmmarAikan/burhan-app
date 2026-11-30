@@ -1,6 +1,6 @@
 import "server-only";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
+import { getAuth, type DecodedIdToken } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 export class AccountError extends Error {
   constructor(
@@ -50,7 +50,10 @@ export function adminServices() {
     );
   return { auth: getAuth(app), db: getFirestore(app) };
 }
-export async function accountOwner(request: Request) {
+export async function accountOwner(
+  request: Request,
+  allowDeletedIdentity = false,
+) {
   const header = request.headers.get("authorization");
   if (!header?.startsWith("Bearer ") || header.length > 8192)
     throw new AccountError(401, "unauthenticated");
@@ -58,8 +61,42 @@ export async function accountOwner(request: Request) {
   try {
     const token = await auth.verifyIdToken(header.slice(7), true);
     if (!/^[a-zA-Z0-9_-]{1,128}$/.test(token.uid)) throw new Error();
-    return { uid: token.uid, token, db };
-  } catch {
+    return { uid: token.uid, token, db, deletedIdentity: false };
+  } catch (error) {
+    // Only the deletion endpoint may finish journal cleanup / acknowledge a
+    // lost response after Auth deletion. Still verify signature and expiry;
+    // revoked or disabled existing users are never accepted by this fallback.
+    if (
+      allowDeletedIdentity &&
+      (error as { code?: string })?.code === "auth/user-not-found"
+    ) {
+      try {
+        let token: DecodedIdToken;
+        try {
+          token = await auth.verifyIdToken(header.slice(7));
+        } catch (verificationError) {
+          // Admin SDK 14 also forces the live-user lookup in Emulator mode,
+          // even when checkRevoked=false. Both calls already verified the JWT
+          // before reporting user-not-found. Only for the locally guarded
+          // emulator, recover those already-verified claims from the payload.
+          if (
+            process.env.FIREBASE_TEST_MODE !== "1" ||
+            process.env.VERCEL ||
+            !process.env.FIREBASE_PROJECT_ID?.startsWith("demo-") ||
+            process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:9099" ||
+            (verificationError as { code?: string })?.code !==
+              "auth/user-not-found"
+          )
+            throw verificationError;
+          token = JSON.parse(
+            Buffer.from(header.slice(7).split(".")[1], "base64url").toString(),
+          ) as DecodedIdToken;
+          token.uid = token.sub;
+        }
+        if (!/^[a-zA-Z0-9_-]{1,128}$/.test(token.uid)) throw new Error();
+        return { uid: token.uid, token, db, deletedIdentity: true };
+      } catch {}
+    }
     throw new AccountError(401, "unauthenticated");
   }
 }
