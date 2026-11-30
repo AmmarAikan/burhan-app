@@ -24,6 +24,13 @@
   font-size: 0.85rem;
   color: #536672;
 }
+.overview-video {
+  aspect-ratio: 16 / 9;
+}
+.demo-page > h2 {
+  margin-top: 48px;
+  font-size: clamp(1.2rem, 2.3vw, 1.7rem);
+}
 .demo-description p {
   padding-block: 12px;
   line-height: 2;

@@ -18,6 +18,7 @@
     "test:e2e": "node node_modules/@playwright/test/cli.js test",
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:demo": "node --import tsx scripts/check-demo.ts",
+    "check:overview": "node scripts/check-overview.mjs",
     "test:firebase": "node scripts/run-firebase-tests.mjs",
     "test:firebase:live": "node --import tsx scripts/live-firebase-checks.mjs"
   },

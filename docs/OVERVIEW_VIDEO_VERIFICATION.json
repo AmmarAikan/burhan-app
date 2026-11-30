@@ -1,0 +1,292 @@
+{
+  "file": "public/burhan-overview-narrated.mp4",
+  "bytes": 7010398,
+  "sha256": "cae9ab8bd4c9d6d5253ccf7a3dc0ae456ee18047752991618f78f10562ba1ae0",
+  "duration": 154.166667,
+  "streams": [
+    {
+      "codec_type": "video",
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "duration": "154.166667"
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "duration": "154.154667",
+      "sample_rate": "48000",
+      "channels": 2
+    }
+  ],
+  "voice": "User-recorded human narration; source AAC copied unchanged; no speed/pitch processing",
+  "sourceAudioSha256": "5c2eed5f9263480f38a6ae67164e4c847affb3a6fe23506be6c90cbdedc8932c",
+  "screenCapture": "Actual local app at 6f0b406, Playwright MCP, synthetic attempts, Firebase Emulator account only",
+  "liveGoogleOAuth": false,
+  "liveGemini": false,
+  "chapters": [
+    {
+      "title": "المقدمة",
+      "start": 0,
+      "end": 15.8,
+      "cuts": [
+        {
+          "shot": "01-home",
+          "frames": 240,
+          "start": 0,
+          "end": 8
+        },
+        {
+          "shot": "02-home-value",
+          "frames": 234,
+          "start": 8,
+          "end": 15.8
+        }
+      ]
+    },
+    {
+      "title": "المشكلة",
+      "start": 15.8,
+      "end": 32.333333333333336,
+      "cuts": [
+        {
+          "shot": "03-problem",
+          "frames": 246,
+          "start": 15.8,
+          "end": 24
+        },
+        {
+          "shot": "04-evidence-preview",
+          "frames": 250,
+          "start": 24,
+          "end": 32.333333333333336
+        }
+      ]
+    },
+    {
+      "title": "المسارات",
+      "start": 32.333333333333336,
+      "end": 49.266666666666666,
+      "cuts": [
+        {
+          "shot": "05-tracks-ready",
+          "frames": 109,
+          "start": 32.333333333333336,
+          "end": 35.96666666666667
+        },
+        {
+          "shot": "06-tracks-four",
+          "frames": 188,
+          "start": 35.96666666666667,
+          "end": 42.233333333333334
+        },
+        {
+          "shot": "07-tracks-planned",
+          "frames": 211,
+          "start": 42.233333333333334,
+          "end": 49.266666666666666
+        }
+      ]
+    },
+    {
+      "title": "التسويق الرقمي",
+      "start": 49.266666666666666,
+      "end": 72.76666666666667,
+      "cuts": [
+        {
+          "shot": "08-marketing-first",
+          "frames": 262,
+          "start": 49.266666666666666,
+          "end": 58
+        },
+        {
+          "shot": "09-marketing-event",
+          "frames": 164,
+          "start": 58,
+          "end": 63.46666666666667
+        },
+        {
+          "shot": "10-marketing-revision",
+          "frames": 63,
+          "start": 63.46666666666667,
+          "end": 65.56666666666666
+        },
+        {
+          "shot": "11-marketing-question",
+          "frames": 168,
+          "start": 65.56666666666666,
+          "end": 71.16666666666667
+        },
+        {
+          "shot": "12-marketing-report",
+          "frames": 48,
+          "start": 71.16666666666667,
+          "end": 72.76666666666667
+        }
+      ]
+    },
+    {
+      "title": "تطوير الويب",
+      "start": 72.76666666666667,
+      "end": 94.33333333333333,
+      "cuts": [
+        {
+          "shot": "13-web-editor",
+          "frames": 286,
+          "start": 72.76666666666667,
+          "end": 82.3
+        },
+        {
+          "shot": "14-web-checks",
+          "frames": 43,
+          "start": 82.3,
+          "end": 83.73333333333333
+        },
+        {
+          "shot": "15-web-mobile-event",
+          "frames": 98,
+          "start": 83.73333333333333,
+          "end": 87
+        },
+        {
+          "shot": "29-web-revised",
+          "frames": 49,
+          "start": 87,
+          "end": 88.63333333333334
+        },
+        {
+          "shot": "30-web-report",
+          "frames": 171,
+          "start": 88.63333333333334,
+          "end": 94.33333333333333
+        }
+      ]
+    },
+    {
+      "title": "الإنجليزية المهنية",
+      "start": 94.33333333333333,
+      "end": 112.76666666666667,
+      "cuts": [
+        {
+          "shot": "16-english-first",
+          "frames": 178,
+          "start": 94.33333333333333,
+          "end": 100.26666666666667
+        },
+        {
+          "shot": "17-english-event",
+          "frames": 54,
+          "start": 100.26666666666667,
+          "end": 102.06666666666666
+        },
+        {
+          "shot": "18-english-revision",
+          "frames": 103,
+          "start": 102.06666666666666,
+          "end": 105.5
+        },
+        {
+          "shot": "19-english-report",
+          "frames": 218,
+          "start": 105.5,
+          "end": 112.76666666666667
+        }
+      ]
+    },
+    {
+      "title": "تحليل البيانات",
+      "start": 112.76666666666667,
+      "end": 132.16666666666666,
+      "cuts": [
+        {
+          "shot": "20-data-source",
+          "frames": 155,
+          "start": 112.76666666666667,
+          "end": 117.93333333333334
+        },
+        {
+          "shot": "21-data-first",
+          "frames": 151,
+          "start": 117.93333333333334,
+          "end": 122.96666666666667
+        },
+        {
+          "shot": "22-data-correction",
+          "frames": 81,
+          "start": 122.96666666666667,
+          "end": 125.66666666666667
+        },
+        {
+          "shot": "23-data-report",
+          "frames": 195,
+          "start": 125.66666666666667,
+          "end": 132.16666666666666
+        }
+      ]
+    },
+    {
+      "title": "الحسابات والخاتمة",
+      "start": 132.16666666666666,
+      "end": 154.16666666666666,
+      "cuts": [
+        {
+          "shot": "24-account-signin",
+          "frames": 63,
+          "start": 132.16666666666666,
+          "end": 134.26666666666668
+        },
+        {
+          "shot": "25-account-consent",
+          "frames": 57,
+          "start": 134.26666666666668,
+          "end": 136.16666666666666
+        },
+        {
+          "shot": "26-account-saved",
+          "frames": 41,
+          "start": 136.16666666666666,
+          "end": 137.53333333333333
+        },
+        {
+          "shot": "27-account-json",
+          "frames": 54,
+          "start": 137.53333333333333,
+          "end": 139.33333333333334
+        },
+        {
+          "shot": "04-evidence-preview",
+          "frames": 288,
+          "start": 139.33333333333334,
+          "end": 148.93333333333334
+        },
+        {
+          "shot": "28-closing",
+          "frames": 157,
+          "start": 148.93333333333334,
+          "end": 154.16666666666666
+        }
+      ],
+      "note": "حساب اختبار محلي · Firebase Emulator",
+      "noteEnd": 139.32
+    }
+  ],
+  "audioPacketSha256": {
+    "original": "6f35aefb8c133dbdab2ebfdd386843f7e1d26fdcfab101ad8101fa25f0c40d84",
+    "final": "6f35aefb8c133dbdab2ebfdd386843f7e1d26fdcfab101ad8101fa25f0c40d84"
+  },
+  "validation": {
+    "fullDecodeVideoFrames": 4625,
+    "longBlackIntervals": 0,
+    "subtitles": 34,
+    "exactUserTranscript": true,
+    "audioLoudnessLUFS": -18.71,
+    "localBrowserViewports": [
+      "desktop",
+      "tablet",
+      "mobile"
+    ],
+    "localBrowserPlaybackPassed": true,
+    "automatedRelevantBrowserTestsPassed": 12,
+    "originalNarrationPublishedSeparately": false
+  }
+}
