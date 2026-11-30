@@ -23,6 +23,7 @@ await run([
   "--test-concurrency=1",
   "tests/firebase/rules.test.ts",
   "tests/firebase/api.test.ts",
+  "tests/firebase/deletion.test.ts",
 ]);
 const webEnv = {
   ...env,

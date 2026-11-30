@@ -7,6 +7,15 @@ test.skip(
   process.env.RUN_FIREBASE_EMULATOR !== "true",
   "Requires real Firebase Auth and Firestore emulators.",
 );
+test.beforeEach(async ({ request }) => {
+  // Isolate each browser case in the disposable local emulator. CLI 15.37's
+  // Google provider widget retains a stale provider index after user deletion;
+  // clearing the emulator between cases avoids treating that UI bug as app behavior.
+  const cleared = await request.delete(
+    "http://127.0.0.1:9099/emulator/v1/projects/demo-burhan/accounts",
+  );
+  expect(cleared.ok()).toBe(true);
+});
 async function login(page: Page, email: string) {
   // Only optional cosmetic CDN assets of the official emulator UI are blocked;
   // Firebase Auth, Firestore and the application APIs are never mocked.
@@ -225,4 +234,110 @@ test("real emulator account: consent, cross-device restore, conflict, report, lo
       localStorage.getItem("burhan:assessment:operations-analysis:v1"),
     ),
   ).not.toBeNull();
+});
+
+test("account deletion: explicit consent, cancelled reauth, full deletion and preserved local attempts", async ({
+  page,
+  request,
+}, info) => {
+  test.setTimeout(120000);
+  const email = `delete-${info.project.name}-${Date.now()}@example.test`;
+  const localKey = "burhan:assessment:operations-analysis:v1";
+  const payload = createAssessment(
+    dataTask,
+    emptyData,
+    crypto.randomUUID(),
+    new Date().toISOString(),
+  );
+  await page.goto("/tracks");
+  await page.evaluate(
+    ({ localKey, payload }) =>
+      localStorage.setItem(localKey, JSON.stringify(payload)),
+    { localKey, payload },
+  );
+  await login(page, email);
+  const uid = await page
+    .getByRole("region", { name: "الملف الشخصي" })
+    .locator("bdi")
+    .last()
+    .innerText();
+  await page
+    .getByRole("button", { name: "مراجعة حفظ: تحليل البيانات", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "أوافق على رفع هذه المحاولة", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toContainText("حُفظت المحاولة لحسابك");
+  const region = page.getByRole("region", {
+    name: "حذف الحساب بالكامل",
+    exact: true,
+  });
+  const deletions: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().endsWith("/api/account/deletion") && r.method() === "DELETE")
+      deletions.push(r.url());
+  });
+  await region
+    .getByRole("button", { name: "مراجعة حذف الحساب", exact: true })
+    .click();
+  const confirm = region.getByRole("button", {
+    name: "تأكيد هويتي وحذف حسابي نهائيًا",
+    exact: true,
+  });
+  await expect(confirm).toBeDisabled();
+  await region
+    .getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true })
+    .fill("حذف حسابي نهائيًا");
+  await expect(confirm).toBeDisabled();
+  await region
+    .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true })
+    .check();
+  await region
+    .getByRole("button", { name: "إلغاء حذف الحساب", exact: true })
+    .click();
+  expect(deletions).toHaveLength(0);
+  await region
+    .getByRole("button", { name: "مراجعة حذف الحساب", exact: true })
+    .click();
+  await expect(
+    region.getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true }),
+  ).toHaveValue("");
+  await region
+    .getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true })
+    .fill("حذف حسابي نهائيًا");
+  await region
+    .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true })
+    .check();
+  const cancelledPopup = page.waitForEvent("popup");
+  await confirm.click();
+  await (await cancelledPopup).close();
+  await expect(region.getByRole("alert")).toBeVisible({ timeout: 15000 });
+  expect(deletions).toHaveLength(0);
+  const popup = page.waitForEvent("popup");
+  await confirm.click();
+  const auth = await popup;
+  await auth.waitForLoadState("domcontentloaded");
+  await auth.getByRole("button", { name: /Add new account/i }).click();
+  await auth.locator("#email-input").fill(email);
+  await auth.getByRole("button", { name: /Sign in/i }).click();
+  await expect(page.getByRole("status")).toContainText(
+    "حُذف الحساب ومحاولاته السحابية نهائيًا",
+  );
+  await expect(
+    page.getByRole("button", { name: "المتابعة باستخدام Google", exact: true }),
+  ).toBeVisible();
+  expect(deletions.length).toBeGreaterThan(0);
+  expect(
+    await page.evaluate((key) => localStorage.getItem(key), localKey),
+  ).toBe(JSON.stringify(payload));
+  const accounts = await request.get(
+    "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/projects/demo-burhan/accounts:batchGet",
+    { headers: { Authorization: "Bearer owner" } },
+  );
+  expect(accounts.ok()).toBe(true);
+  expect(
+    ((await accounts.json()).users ?? []).some(
+      (user: { localId: string }) => user.localId === uid,
+    ),
+  ).toBe(false);
 });

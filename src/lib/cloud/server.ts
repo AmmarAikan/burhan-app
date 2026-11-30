@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { AccountError, accountOwner } from "../firebase/admin";
+import { writableAccount } from "./deletion";
 import {
   parsePayload,
   payloadComplete,
@@ -23,6 +24,7 @@ export async function saveCloud(request: Request, body: unknown) {
     throw new AccountError(400, "invalid-id");
   const ref = db.doc("users/" + uid + "/attempts/" + input.id);
   return db.runTransaction(async (transaction) => {
+    await writableAccount(transaction, db, uid);
     const existing = await transaction.get(ref);
     const previous = existing.exists
       ? recordSchema.parse(existing.data())
@@ -97,6 +99,7 @@ export async function deleteCloud(
   recordSchema.shape.id.parse(id);
   const ref = db.doc("users/" + uid + "/attempts/" + id);
   await db.runTransaction(async (t) => {
+    await writableAccount(t, db, uid);
     const s = await t.get(ref);
     if (!s.exists) throw new AccountError(404, "missing");
     const r = recordSchema.parse(s.data());
@@ -112,6 +115,7 @@ export async function userProfile(
   const { uid, token, db } = await accountOwner(request),
     ref = db.doc("users/" + uid);
   return db.runTransaction(async (t) => {
+    await writableAccount(t, db, uid);
     const existing = await t.get(ref),
       old = existing.exists ? profileSchema.parse(existing.data()) : null,
       now = new Date().toISOString();

@@ -1,0 +1,14 @@
+diff --git a/live-deletion-once.cjs b/live-deletion-once.cjs
+index afd4c8e..adea12a 100644
+--- a/live-deletion-once.cjs
++++ b/live-deletion-once.cjs
+@@ -59,0 +60,2 @@ async function unchangedAttempts(auth,db,baseline){
++ // An explicit invocation guard is not approval; obtain separate fresh approval first.
++ assert.equal(process.env.BURHAN_PHASE2_SEPARATE_APPROVAL,'sign-and-delete-existing-synthetic-only');
+@@ -62,0 +65 @@ async function unchangedAttempts(auth,db,baseline){
++ assert.ok(resumed&&resumed.project===project,'Existing synthetic state is mandatory; never create a replacement');
+@@ -94 +97,3 @@ async function unchangedAttempts(auth,db,baseline){
+- const login=await loginResponse.json();if(loginResponse.status!==200)throw new Error('synthetic_login_'+String(login.error?.message||loginResponse.status).replace(/[^a-zA-Z0-9_-]/g,'_'));assert.equal(login.localId,uid);assert.ok(login.idToken);let token=login.idToken;delete login.idToken;delete login.refreshToken;
++ const {describeSyntheticLoginResponse,verifySyntheticLoginResponse}=await import(require('node:url').pathToFileURL(req.resolve('./scripts/lib/synthetic-login.mjs')).href);
++ const login=await loginResponse.json();report.loginResponseShape=describeSyntheticLoginResponse(login);
++ const verifiedLogin=await verifySyntheticLoginResponse({httpStatus:loginResponse.status,body:login,auth,expectedUid:uid,projectId:project});let token=verifiedLogin.idToken;
