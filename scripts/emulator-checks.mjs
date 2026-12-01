@@ -3,6 +3,10 @@ import path from "node:path";
 import os from "node:os";
 const env = { ...process.env };
 const fourOnly = env.FIREBASE_TEST_SCOPE === "english-four";
+const uiuxOnly = env.FIREBASE_TEST_SCOPE === "uiux";
+const webPort = env.FIREBASE_TEST_WEB_PORT ?? "3205";
+if (!/^\d{4,5}$/.test(webPort) || Number(webPort) < 1024 || Number(webPort) > 65535) throw new Error("Invalid local emulator web port");
+const webOrigin = `http://127.0.0.1:${webPort}`;
 async function run(args, extra = {}) {
   return new Promise((resolve, reject) => {
     const p = spawn(process.execPath, args, {
@@ -22,13 +26,14 @@ if (env.FIREBASE_TEST_SKIP_API !== "true") await run([
   "tsx",
   "--test",
   "--test-concurrency=1",
-  ...(fourOnly ? [] : ["tests/firebase/rules.test.ts", "tests/firebase/api.test.ts"]),
-  "tests/firebase/english-four.test.ts",
+  ...(fourOnly || uiuxOnly ? [] : ["tests/firebase/rules.test.ts", "tests/firebase/api.test.ts"]),
+  ...(uiuxOnly ? [] : ["tests/firebase/english-four.test.ts"]),
+  ...(fourOnly ? [] : ["tests/firebase/uiux.test.ts"]),
 ]);
 const webEnv = {
   ...env,
   NEXT_PUBLIC_FIREBASE_API_KEY: "demo-emulator-key",
-  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "127.0.0.1:3205",
+  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: `127.0.0.1:${webPort}`,
   NEXT_PUBLIC_FIREBASE_PROJECT_ID: "demo-burhan",
   NEXT_PUBLIC_FIREBASE_APP_ID: "demo-burhan-web",
   NEXT_PUBLIC_FIREBASE_EMULATOR: "true",
@@ -41,7 +46,7 @@ const server = spawn(
     "--hostname",
     "127.0.0.1",
     "--port",
-    "3205",
+    webPort,
   ],
   { env: webEnv, stdio: "inherit", shell: false },
 );
@@ -49,7 +54,7 @@ try {
   let ready = false;
   for (let i = 0; i < 90; i++) {
     try {
-      if ((await fetch("http://127.0.0.1:3205/dashboard")).ok) {
+      if ((await fetch(webOrigin + "/dashboard")).ok) {
         ready = true;
         break;
       }
@@ -61,13 +66,14 @@ try {
     [
       "node_modules/@playwright/test/cli.js",
       "test",
-      ...(fourOnly ? [] : ["tests/account-emulator.spec.ts"]),
-      "tests/english-four-emulator.spec.ts",
+      ...(fourOnly || uiuxOnly ? [] : ["tests/account-emulator.spec.ts"]),
+      ...(uiuxOnly ? [] : ["tests/english-four-emulator.spec.ts"]),
+      ...(fourOnly ? [] : ["tests/uiux-emulator.spec.ts"]),
     ],
     {
       ...webEnv,
       RUN_FIREBASE_EMULATOR: "true",
-      BASE_URL: "http://127.0.0.1:3205",
+      BASE_URL: webOrigin,
       PW_OUTPUT_DIR:
         process.env.PW_FIREBASE_OUTPUT_DIR ??
         path.join(os.tmpdir(), "burhan-firebase-browser"),

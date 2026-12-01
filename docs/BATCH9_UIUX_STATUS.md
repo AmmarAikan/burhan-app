@@ -1,28 +1,60 @@
-# Batch 9 — UI/UX checkpoint
+﻿# Batch 9 — Practical UI/UX verification
 
-الفرع `codex/batch9-uiux-assessment` من `origin/main` عند `9b7d4a58c6e112a20b530b8050b727d2d7f0f7af`. Git كان نظيفًا. لا Production أو Firebase/IAM أو PR #4 تغيرت.
+Updated 2026-12-02. Branch: `codex/batch9-uiux-assessment`, based on `main` at `9b7d4a58c6e112a20b530b8050b727d2d7f0f7af`. Foundation checkpoint `03e9a35` was pushed before browser acceptance. This is a proposed release, not approval to merge or publish Production.
 
-## أساس التنفيذ المحفوظ — WIP وليس إصدارًا مقبولًا بعد
+## Implemented
 
-- مسار `/tracks/design/tasks/event-registration`، بيانات استخدام اصطناعية ومراجع مرحلية، وتحليل احتياجات وأولويات وتحسينات وافتراضات.
-- User Flow: إضافة وتسمية وترتيب وحذف عُقد وروابط نجاح/خطأ، مع عرض المسار وتجربته. فحوص graph محدودة، لا تقييم تلقائي لجودة UX.
-- Wireframe يبدأ فارغًا؛ سبعة أنواع عناصر، ترتيب بأزرار، تسميات ومطلوب/بريد/حجم/عرض وربط خطأ بحقل. معاينة Mobile/Desktop وتجربة حقول ورسائل دون إرسال أي نموذج.
-- نسختان مستقلتان عبر AssessmentAttempt الحالي، كشف المستجد بعد الاعتماد الأول، فحوص حديثة قبل كل اعتماد، وتقرير بصري ومقارنة وJSON.
-- local store جديد وcloud kind=`uiux` مع codec/report؛ قواعد Firestore وUID API وحد 180KB كما هي. لا حفظ حي للنوع الجديد من Preview قبل إصدار Production متوافق.
-- تغييرات الربط محصورة في بطاقة design وصفحتها والـadapters. المسارات السابقة والفيديو لم يتغير تنفيذها.
+- `/tracks/design/tasks/event-registration`: synthetic event-registration usage evidence; candidate-defined problems, evidence references, priorities, needs, proposals and assumptions.
+- Empty User Flow editor: named nodes/types, normal/error links, ordering and deletion, readable graph list and interactive path simulation.
+- Empty Wireframe Builder: Heading, Text, Input, Button, Checkbox, Error and Success; labels, ordering/deletion, required/email options, dimensions and linked errors. Desktop/Mobile previews accept synthetic input and show candidate error/success states without submitting a form to any service.
+- Two independent frozen designs using the existing assessment model. Mobile-study evidence appears after first commitment. Editing invalidates previous checks. Revised layout, interactive sizes, changed design and new evidence references are checked structurally.
+- Local persistence, memory-only operation when storage is blocked, backup before explicit restart, reconstruction of both designs, visual report, semantic differences and JSON.
+- Existing optional account pipeline supports `uiux` payloads/reports through its strict codec; UID boundaries and 180 KB limit remain. Design is available; project management remains planned. Other track implementations and demo media are unchanged.
 
-## الفحوص الفعلية عند Checkpoint
+## Actual checks
 
-- Vitest المستهدف: **8 passed / 2 files** (`uiux-task/task.test.ts` و`cloud/codec.test.ts`).
-- TypeScript الأول كشف تضييق نوع بطاقة design غير المتاحة؛ فُعّل رابط المهمة بعد اكتمال أساسها واختبارات المنطق. الفحص التالي **exit 0**. فحص الأسرار **exit 0 / failures=[]**.
-- لم تُنفذ بعد دورة المتصفح أو Emulator أو Preview لهذه الدفعة. لا تدّع القبول من اختبارات الوحدات وحدها.
+| Check                                              | Result                                                                                                                                                   |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Targeted Vitest: new task + existing cloud codec   | 8 passed in 2 files                                                                                                                                      |
+| Task suite after snapshot-rationale fix            | 5 passed                                                                                                                                                 |
+| Padded rationale and incomplete-report regressions | Each affected case passed separately; no full rerun                                                                                                      |
+| Automated UI/UX browser cases                      | 8 passed: 4 cases on each of Desktop/Mobile                                                                                                              |
+| Home regression                                    | Passed on Desktop and Mobile                                                                                                                             |
+| Guest dashboard/API regression                     | Passed on Desktop; unauthenticated APIs stayed 401/no-store                                                                                              |
+| Auth/Firestore Emulator API                        | 1 passed: round trip, report, UID isolation, company-representative isolation, invalid/oversized payloads, conflict, existing English-kind compatibility |
+| Auth/Firestore Emulator browser                    | 2 passed: Desktop/Mobile consented save, cloud report, JSON and fresh-context restoration with exact payload equality                                    |
+| Playwright MCP                                     | Full guest authoring → checks → first freeze → event → revision → report → JSON → reload completed on Desktop 1440×1000 and Mobile 390×844               |
+| Final Lint / TypeScript / optimized Build          | All exit 0                                                                                                                                               |
+| Tracked files and client bundles secret scan       | `ok: true`, no failures                                                                                                                                  |
+| Existing routes/media smoke                        | All 10 requests returned 200; see `validation/batch9/route-smoke.json`                                                                                   |
 
-## ما يُستكمل بعد Checkpoint
+Browser cases cover node/widget addition, ordering/deletion, graph navigation/retry, required/email preview errors and success, stale-check prevention, independent snapshots, JSON, reload, invalid stored payloads, blocked storage and inert injection text in both editor and saved report. Automated axe WCAG 2 A/AA checks reported no violations in tested report states; this does not establish complete accessibility or UX quality.
 
-1. TypeScript/Lint/Build وفحص الأسرار، ثم المتصفح Desktop/Mobile وaxe/Console/Network، مع إصلاح داخل المهمة فقط.
-2. اختبارات UI للإضافة/الحذف/الترتيب والروابط، كل مراحل الاعتماد، المعاينتين، التقرير وJSON وreload، والمدخلات غير الصالحة والحقن والتخزين المرفوض.
-3. Auth/Firestore Emulator: حفظ/استعادة payload والتقرير، UID آخر ودور company-representative، رفض snapshots/فحوص مزورة وتجاوز الحجم، وتوافق الأنواع القديمة. لا تغيير أي إعداد حي.
-4. فحص انحدار مناسب لربط المسارات والحسابات والفيديو دون إعادة مجموعات ناجحة غير متأثرة؛ تحديث عدد البطاقات المتاحة إلى 6/7 في اختبار الفهرس.
-5. توثيق الأدلة ورفع Commit وفتح PR مستقل وPreview في مشروع burhan-app الحالي. إن احتاج Preview مصادقة المالك فدوّن القيد وأكمل العمل المستقل دون استخراج جلسات/أسرار أو تغيير الحماية.
+MCP final reload showed no horizontal page overflow, no Console errors and no guest `/api/` requests. Desktop emitted three unused CSS-preload warnings; Mobile reload emitted none. One screenshot scroll attempt used an exact text locator which omitted the rendered device suffix and timed out; selecting the observed `figure` accessible name succeeded. This was an evidence-capture locator issue.
 
-المراجعة البشرية مطلوبة لصحة تفسير الأدلة وجودة الحل ووضوح الرسائل وسهولة الاستخدام والوصول والإبداع. المحاكاة ليست منتج تسجيل حقيقيًا ولا اختبارًا مراقبًا.
+## Fixes during verification
+
+1. Blocked `localStorage.getItem` permits a memory-only attempt; a failed backup still prevents overwriting an existing attempt.
+2. Snapshot rationale validation accounts for the existing assessment schema's trimming while preserving original artifact text.
+3. A report with fewer than two frozen designs cannot claim both are reconstructable.
+4. Flow previews show destination labels instead of generated identifiers where available.
+5. Test-only Emulator harness supports scoped UI/UX runs and a configurable loopback web port. Windows excluded ports prevented 3107/3205 binding; system network settings were preserved. Successful optimized browser runs used 5510 and Emulator web used 5511 (Auth 9099, Firestore 8080). Default CI ports remain unchanged.
+
+## Review evidence
+
+- [Desktop revised wireframe](validation/batch9/mcp-desktop-wireframe.png)
+- [Mobile revised wireframe](validation/batch9/mcp-mobile-wireframe.png)
+- [Actual MCP-downloaded example report](validation/batch9/uiux-example-report.json): first flow has 5 nodes, revised 6; both wireframes have 8 elements. Mobile layout changes from 2 columns to 1, controls from compact to comfortable, with revised error/CTA text and a review step. These are fixture choices, not a model answer shown in the task.
+- Execution logs remain under ignored `deliverables/batch9/`. Committed report/example/screenshots document the acceptance results.
+
+## Cloud and release boundaries
+
+- Cloud acceptance used only local demo Auth/Firestore Emulators and synthetic identities. No Google OAuth or live cloud save was attempted for Batch 9. No real account or attempt was accessed, created or deleted.
+- Do not save the new `uiux` kind from Preview to the shared live database before compatible Production release. Current Production does not yet know this kind.
+- No Firebase settings, rules, IAM, billing, service-account keys, authentication domains or Production environment variables changed. PR #4 was untouched. No main merge or Production release is authorized.
+- Graph validity, labels, required elements, evidence IDs, rationale lengths and reconstructable snapshots are deterministic checks. Evidence interpretation, prioritization, message clarity, usability, accessibility and creativity require human review. This low-fidelity simulation is not a real registration service or identity/proficiency certificate.
+- Merge approval is separate. After an approved compatible release, perform one live Google/save/restore check with the separately authorized test account and synthetic attempt; never use personal data or delete existing attempts.
+
+## Delivery continuation
+
+Implementation and local/Emulator acceptance are complete. Push verification, open an independent PR, record CI and the existing project's Preview status, then smoke-test guest Preview if access permits. If Vercel owner authentication is required while the user is away, record the gate without changing protection, extracting sessions or configuring Firebase.

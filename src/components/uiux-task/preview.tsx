@@ -21,12 +21,18 @@ export function FlowPreview({ nodes }: { nodes: FlowNode[] }) {
         <ol>
           {nodes.map((n) => (
             <li key={n.id}>
-              <strong>{n.label || "خطوة بلا اسم"}</strong> <code>{n.id}</code> ·{" "}
-              {nodeKinds[n.kind]}
+              <strong>{n.label || "خطوة بلا اسم"}</strong> · {nodeKinds[n.kind]}
               <small>
-                التالي: {n.next || "—"}{" "}
+                التالي:{" "}
+                {nodes.find((s) => s.id === n.next)?.label || n.next || "—"}{" "}
                 {n.kind === "decision" && (
-                  <> · البديل عند الخطأ: {n.alternate || "—"}</>
+                  <>
+                    {" "}
+                    · البديل عند الخطأ:{" "}
+                    {nodes.find((s) => s.id === n.alternate)?.label ||
+                      n.alternate ||
+                      "—"}
+                  </>
                 )}
               </small>
             </li>

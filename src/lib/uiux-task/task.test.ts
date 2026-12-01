@@ -28,6 +28,7 @@ describe("UI/UX assessment", () => {
     expect(readDesign(a.draft).widgets).toEqual([]);
     expect(checkUiux(a.draft, false).some((c) => !c.passed)).toBe(true);
     const r = buildUiuxReport(a);
+    expect(r.reportChecks.reconstructable).toBe(false);
     expect(r.unexpectedEvent).toBeNull();
     expect(r.sourceData.some((e) => e.id === "N1")).toBe(false);
     expect(() => commitDesign(a, a.draft, a.startedAt, a.startedAt)).toThrow();
@@ -77,6 +78,21 @@ describe("UI/UX assessment", () => {
     );
     expect(saved.artifacts[0].artifact).toEqual(initial);
     expect(saved.draft.files.explanation).toBe("");
+    const padded = structuredClone(initial);
+    padded.files.explanation = "  " + padded.files.explanation + "  ";
+    const paddedAttempt = {
+      ...a,
+      draft: padded,
+      rationale: padded.files.explanation,
+    };
+    expect(
+      commitDesign(
+        paddedAttempt,
+        padded,
+        "2026-12-01T09:01:00.000Z",
+        "2026-12-01T09:02:00.000Z",
+      ).artifacts[0].rationale,
+    ).toBe(initial.files.explanation);
     const altered = structuredClone(initial);
     altered.files.explanation += " تغيير";
     expect(() =>

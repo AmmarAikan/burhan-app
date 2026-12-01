@@ -335,7 +335,7 @@ export const uiuxAttemptSchema = attemptSchema.superRefine((a, ctx) => {
       if (
         JSON.stringify(s.checks) !== JSON.stringify(checks) ||
         checks.some((c) => !c.passed) ||
-        s.rationale !== s.artifact.files.explanation
+        s.rationale !== s.artifact.files.explanation.trim()
       )
         throw Error();
     }
@@ -418,9 +418,9 @@ export function buildUiuxReport(a: AssessmentAttempt) {
         : null,
     reportChecks: {
       independentVersions: designs.length === 2,
-      reconstructable: designs.every(
-        (d) => !!d.flow.length && !!d.widgets.length,
-      ),
+      reconstructable:
+        designs.length === 2 &&
+        designs.every((d) => !!d.flow.length && !!d.widgets.length),
     },
     humanReview: {
       status: "required",

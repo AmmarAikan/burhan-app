@@ -39,7 +39,12 @@ export function UiuxWorkspace() {
     try {
       if ((attempt || storage === "invalid") && !consent)
         throw Error("وافق على بدء نسخة جديدة وحفظ السابقة احتياطيًا أولًا.");
-      const raw = localStorage.getItem(uiuxStorageKey);
+      let raw: string | null = null;
+      try {
+        raw = localStorage.getItem(uiuxStorageKey);
+      } catch {
+        /* Memory-only guest session remains usable. */
+      }
       if (raw !== null)
         localStorage.setItem(
           "burhan:restore-backup:uiux:" + crypto.randomUUID(),
