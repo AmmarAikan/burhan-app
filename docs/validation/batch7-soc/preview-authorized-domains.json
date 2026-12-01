@@ -1,0 +1,24 @@
+{
+  "project": "burhan-skills",
+  "domain": "burhan-app-git-codex-batch7-soc-triage-ammar-aikan.vercel.app",
+  "before": [
+    "localhost",
+    "burhan-skills.firebaseapp.com",
+    "burhan-skills.web.app",
+    "burhan-f62a0cgk2-ammar-aikan.vercel.app",
+    "burhan-app-git-codex-firebase-auth-persistence-ammar-aikan.vercel.app",
+    "burhan-app-jade.vercel.app",
+    "burhan-app-git-codex-sixth-account-deletion-ammar-aikan.vercel.app"
+  ],
+  "after": [
+    "localhost",
+    "burhan-skills.firebaseapp.com",
+    "burhan-skills.web.app",
+    "burhan-f62a0cgk2-ammar-aikan.vercel.app",
+    "burhan-app-git-codex-firebase-auth-persistence-ammar-aikan.vercel.app",
+    "burhan-app-jade.vercel.app",
+    "burhan-app-git-codex-sixth-account-deletion-ammar-aikan.vercel.app",
+    "burhan-app-git-codex-batch7-soc-triage-ammar-aikan.vercel.app"
+  ],
+  "added": true
+}

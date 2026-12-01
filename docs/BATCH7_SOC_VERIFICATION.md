@@ -50,11 +50,11 @@ Screenshots contain synthetic guest work only:
 - [Mobile decision form](validation/batch7-soc/mcp-mobile-decision.png)
 - [Mobile evidence report](validation/batch7-soc/mcp-mobile-report.png)
 
-Raw local logs and additional MCP screenshots: ignored `deliverables/batch7-soc/` in the working checkout.
+Raw local logs and additional MCP screenshots were initially kept in ignored `deliverables/batch7-soc/`. They are now also preserved in [validation/batch7-soc/](validation/batch7-soc/) alongside the resumed Preview screenshots. No access-link parameters, browser sessions or credentials are included.
 
 ## Preview and release boundary
 
-The existing Vercel project is `burhan-app`. At verification, its seven Firebase Preview variables are scoped to `codex/sixth-account-deletion`; this SOC branch has no Firebase Preview variables. Therefore its public Preview is a **guest/local-save demonstration**. Account functionality is verified on the real local Emulator, not claimed as live-cloud acceptance on that Preview. Configuring branch-specific Firebase Preview variables and its exact authorized authentication domain would need separate authorization. No environment variables or Firebase settings were changed.
+The existing Vercel project is `burhan-app`. At initial verification, its seven Firebase Preview variables were scoped to `codex/sixth-account-deletion`; the SOC branch had no Firebase Preview variables. The original deployment is a **guest/local-save demonstration**. Account functionality was verified on the real local Emulator, not live Google/cloud on that deployment. See the [resume checkpoint](BATCH7_SOC_CHECKPOINT.md) for the subsequently authorized branch-specific configuration and remaining live acceptance requirements.
 
 PR #4 remains at `530f323caf40a16bbdbf9ad07280b7093d740719`, open and unchanged. No account-deletion code, Firebase rules, IAM, Production variables, video assets or existing task implementations were edited. No merge or Production deployment is authorized by this work.
 

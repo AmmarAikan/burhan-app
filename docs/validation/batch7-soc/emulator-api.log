@@ -1,0 +1,33 @@
+✔ SOC real emulator API: save/report/restore, other UID isolation and invalid payload rejection (2070.8507ms)
+✔ API + real Auth/Firestore emulators: owner isolation, restore, conflict, protected schema, deletion (385.5204ms)
+✔ rules: owner can read their profile, attempt and private list (935.453ms)
+✔ rules: unauthenticated requests cannot read any private data (152.2686ms)
+[2026-11-30T22:35:47.304Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x47432c60 error. Code: 7 Message: 7 PERMISSION_DENIED:
+false for 'update' @ L12, false for 'update' @ L15
+[2026-11-30T22:35:47.319Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x47432c61 error. Code: 7 Message: 7 PERMISSION_DENIED:
+false for 'delete' @ L12, false for 'delete' @ L15
+[2026-11-30T22:35:47.348Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x47432c62 error. Code: 7 Message: 7 PERMISSION_DENIED:
+false for 'create' @ L12, false for 'create' @ L15, false for 'update' @ L12, false for 'update' @ L15
+✔ rules: another user cannot read, update, delete or create in owner namespace (270.9922ms)
+[2026-11-30T22:35:47.463Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x47432c64 error. Code: 7 Message: 7 PERMISSION_DENIED:
+false for 'create' @ L12, false for 'create' @ L15, false for 'update' @ L12, false for 'update' @ L15
+[2026-11-30T22:35:47.479Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x47432c65 error. Code: 7 Message: 7 PERMISSION_DENIED:
+false for 'update' @ L12, false for 'update' @ L15
+[2026-11-30T22:35:47.499Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x47432c66 error. Code: 7 Message: 7 PERMISSION_DENIED:
+false for 'delete' @ L12, false for 'delete' @ L15
+[2026-11-30T22:35:47.515Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x47432c67 error. Code: 7 Message: 7 PERMISSION_DENIED:
+false for 'update' @ L7, false for 'update' @ L15
+✔ rules: even owners cannot bypass server schema, size or protected fields through direct writes (167.1111ms)
+[2026-11-30T22:35:47.653Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x47432c6a error. Code: 7 Message: 7 PERMISSION_DENIED:
+false for 'create' @ L15, false for 'update' @ L15
+[2026-11-30T22:35:47.685Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x47432c6b error. Code: 7 Message: 7 PERMISSION_DENIED:
+false for 'create' @ L15, false for 'update' @ L15
+✔ rules: no public users, attempts, reports, companies or role escalation (169.1154ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9352.4258
