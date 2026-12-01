@@ -1,4 +1,6 @@
 "use client";
+import { UiuxReport } from "../uiux-task/report";
+import { uiuxAttemptSchema } from "@/lib/uiux-task/task";
 import { WebReport } from "../web-task/web-report";
 import { FourReport } from "../english-four/report";
 import { fourAttemptSchema } from "@/lib/english-four/task";
@@ -34,7 +36,7 @@ export function SavedReport({ record }: { record: CloudRecord }) {
         report={cloudReport(r)}
         filename={"burhan-account-" + r.id + ".json"}
       />
-      {r.kind === "english-four-skills" ? (
+      {r.kind === "uiux" ? <UiuxReport attempt={uiuxAttemptSchema.parse(p)}/> : r.kind === "english-four-skills" ? (
         <FourReport attempt={fourAttemptSchema.parse(p)} cloudCopy />
       ) : r.kind === "soc" ? (
         <SocReport attempt={socAttemptSchema.parse(p)} />
