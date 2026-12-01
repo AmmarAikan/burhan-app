@@ -1,5 +1,11 @@
 # Batch 8 — حالة الاستئناف والتحقق
 
+## تحديث إغلاق متطلبات PR #7 — 2026-12-01
+
+استُؤنف من `80c500c`. عولج تنبيه cross-spawn بإصدار `7.1.0` محدد عبر override، مع تغيير سجل الحزمة وحده في lockfile ودون ترقية الحزم الأم. نجحت حالات Windows/MCP stdio الست، وأصبح `npm audit --omit=dev` صفر تنبيهات. نتائج التثبيت والبناء وCI والمعاينة وخطة النشر والرجوع موثقة في [BATCH8_RELEASE_READINESS.md](BATCH8_RELEASE_READINESS.md). الإشارة التالية إلى بقاء تنبيه cross-spawn تصف الحالة السابقة لهذا الإصلاح.
+
+يمكن للمالك [سماع ملف Listening مباشرة](https://raw.githubusercontent.com/AmmarAikan/burhan-app/80c500c24fcd66987aabe81c5c2f07d1ef27fbc1/assets/english-four/listening-v2.mp3): طابقت بصمته الاستجابة الفعلية من Preview، دون نشر تسجيل متقدم. لم ينجز الوكيل المراجعة السمعية البشرية. Google OAuth للدفعة الثامنة لم يُختبر حيًا، وProduction القديم لا يدعم kind الجديد؛ لا حفظ حي لهذا النوع قبل الإصدار المتوافق. لا Firebase/IAM/Authorized Domains/Production أو PR #4 تغيرت.
+
 ## تحديث 2026-12-01 بعد عودة الرصيد
 
 حُفظ Checkpoint أولًا ورُفع في `c79768bdb22a081329dcfdd96724614cf655f7c7` على `codex/batch8-professional-english`، مع جميع الملفات الـ43 والصوت والاختبارات. **لا دمج أو Production دون اعتماد منفصل.** النتائج الحالية أدناه؛ الحالة السابقة محفوظة في القسم التاريخي آخر الملف.

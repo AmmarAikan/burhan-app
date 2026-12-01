@@ -1,0 +1,13 @@
+burhan-app@0.1.0 C:\Users\ZBOOK\Desktop\فعاليات الجامعة & Profile\Falak-EMC\burhan-app
+├─┬ @google/genai@2.32.0
+│ └─┬ @modelcontextprotocol/sdk@1.32.2
+│   └── cross-spawn@7.0.6 deduped
+├─┬ eslint@9.39.5
+│ └── cross-spawn@7.0.6
+└─┬ firebase-tools@15.37.0
+  ├─┬ cross-env@7.0.3
+  │ └── cross-spawn@7.0.6 deduped
+  ├── cross-spawn@7.0.6 deduped
+  └─┬ glob@10.5.0
+    └─┬ foreground-child@3.3.1
+      └── cross-spawn@7.0.6 deduped
