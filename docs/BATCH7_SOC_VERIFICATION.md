@@ -58,7 +58,7 @@ The existing Vercel project is `burhan-app`. At initial verification, its seven 
 
 PR #4 remains at `530f323caf40a16bbdbf9ad07280b7093d740719`, open and unchanged. No account-deletion code, Firebase rules, IAM, Production variables, video assets or existing task implementations were edited. No merge or Production deployment is authorized by this work.
 
-Before release, review the investigation content with a SOC practitioner; choose and verify the account Preview configuration if live Google/cloud acceptance is desired, then obtain explicit final merge/Production approval. The simulation is unmonitored and locally editable; it is not identity verification, a complete semantic investigation grader or a professional certificate.
+Before release, review the investigation content with a SOC practitioner and complete live Google/cloud Preview acceptance, then obtain explicit final merge/Production approval. The resumed Preview now has the authorized branch configuration, but live acceptance is blocked by Google provider-script connectivity; see the checkpoint. The simulation is unmonitored and locally editable; it is not identity verification, a complete semantic investigation grader or a professional certificate.
 
 ## Scenario reference semantics
 
