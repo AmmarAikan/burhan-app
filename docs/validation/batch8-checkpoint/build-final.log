@@ -1,0 +1,48 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 75ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.4s
+  Running TypeScript ...
+  Finished TypeScript in 5.8s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/27) ...
+  Generating static pages using 7 workers (6/27)
+  Generating static pages using 7 workers (13/27)
+  Generating static pages using 7 workers (20/27)
+✓ Generating static pages using 7 workers (27/27) in 1619ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/account/attempts
+├ ƒ /api/account/attempts/[id]
+├ ƒ /api/account/profile
+├ ƒ /api/adaptive-simulation
+├ ƒ /api/english-four-skills/listening
+├ ƒ /api/interview-question
+├ ○ /dashboard
+├ ○ /demo
+├ ○ /icon.svg
+├ ○ /review
+├ ○ /review/sample
+├ ○ /simulation
+├ ○ /simulation/classic
+├ ○ /tracks
+├   /tracks/[id]
+│ ├ ● /tracks/marketing
+│ ├ ● /tracks/web-development
+│ ├ ● /tracks/data
+│ └ ● [+4 more paths]
+├ ○ /tracks/cyber/tasks/soc-triage
+├ ○ /tracks/data/tasks/operations-analysis
+├ ○ /tracks/english/tasks/customer-email
+├ ○ /tracks/english/tasks/four-skills
+└ ○ /tracks/web-development/tasks/registration
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand

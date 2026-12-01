@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    "/api/english-four-skills/listening": [
+      "./assets/english-four/listening-v2.mp3",
+    ],
+  },
   // Bundle the Admin auth chain: some function runtimes disable native require(ESM).
   transpilePackages: ["firebase-admin", "jwks-rsa", "jose"],
   async rewrites() {

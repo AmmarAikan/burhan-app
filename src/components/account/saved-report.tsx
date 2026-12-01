@@ -1,5 +1,7 @@
 "use client";
 import { WebReport } from "../web-task/web-report";
+import { FourReport } from "../english-four/report";
+import { fourAttemptSchema } from "@/lib/english-four/task";
 import { SocReport } from "../soc-task/soc-report";
 import { socAttemptSchema } from "@/lib/soc-task/task";
 import { EnglishReport } from "../english-task/english-report";
@@ -32,7 +34,9 @@ export function SavedReport({ record }: { record: CloudRecord }) {
         report={cloudReport(r)}
         filename={"burhan-account-" + r.id + ".json"}
       />
-      {r.kind === "soc" ? (
+      {r.kind === "english-four-skills" ? (
+        <FourReport attempt={fourAttemptSchema.parse(p)} cloudCopy />
+      ) : r.kind === "soc" ? (
         <SocReport attempt={socAttemptSchema.parse(p)} />
       ) : r.kind === "web" ? (
         <WebReport attempt={webAttemptSchema.parse(p)} />

@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import os from "node:os";
 const env = { ...process.env };
+const fourOnly = env.FIREBASE_TEST_SCOPE === "english-four";
 async function run(args, extra = {}) {
   return new Promise((resolve, reject) => {
     const p = spawn(process.execPath, args, {
@@ -15,14 +16,14 @@ async function run(args, extra = {}) {
     p.on("error", reject);
   });
 }
-await run([
+if (env.FIREBASE_TEST_SKIP_API !== "true") await run([
   "--conditions=react-server",
   "--import",
   "tsx",
   "--test",
   "--test-concurrency=1",
-  "tests/firebase/rules.test.ts",
-  "tests/firebase/api.test.ts",
+  ...(fourOnly ? [] : ["tests/firebase/rules.test.ts", "tests/firebase/api.test.ts"]),
+  "tests/firebase/english-four.test.ts",
 ]);
 const webEnv = {
   ...env,
@@ -60,7 +61,8 @@ try {
     [
       "node_modules/@playwright/test/cli.js",
       "test",
-      "tests/account-emulator.spec.ts",
+      ...(fourOnly ? [] : ["tests/account-emulator.spec.ts"]),
+      "tests/english-four-emulator.spec.ts",
     ],
     {
       ...webEnv,

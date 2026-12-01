@@ -1,14 +1,10 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import type { z } from "zod";
-import type { AssessmentAttempt } from "./attempt";
 
-export function createLocalAttemptStore(
-  key: string,
-  schema: z.ZodType<AssessmentAttempt>,
-) {
+export function createLocalAttemptStore<T>(key: string, schema: z.ZodType<T>) {
   type State = {
-    attempt: AssessmentAttempt | null;
+    attempt: T | null;
     storage: "available" | "unavailable" | "invalid";
   };
   const empty: State = { attempt: null, storage: "available" };
@@ -50,9 +46,7 @@ export function createLocalAttemptStore(
       window.removeEventListener("storage", onStorage);
     };
   }
-  function saveAttempt(
-    update: (current: AssessmentAttempt | null) => AssessmentAttempt,
-  ) {
+  function saveAttempt(update: (current: T | null) => T) {
     const attempt = schema.parse(update(read().attempt));
     let storage: State["storage"] = "available";
     try {

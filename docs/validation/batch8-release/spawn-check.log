@@ -1,0 +1,14 @@
+✔ cross-spawn: native executable preserves literal arguments (sync) (93.6734ms)
+✔ cross-spawn: native executable preserves literal arguments (async) (86.3515ms)
+✔ cross-spawn: batch outside .bin preserves quotes/metacharacters and cannot run extra command (sync) (134.6292ms)
+✔ cross-spawn: batch outside .bin preserves quotes/metacharacters and cannot run extra command (async) (106.4236ms)
+✔ cross-spawn: Windows batch arguments containing line breaks are rejected (2.2699ms)
+✔ MCP SDK stdio transport works with patched cross-spawn, using local JSON-RPC only (98.7722ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 816.7067

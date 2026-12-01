@@ -76,7 +76,7 @@ export default async function TrackPage({
               ? track.id === "web"
                 ? "مهمة نموذج التسجيل متاحة باستخدام HTML/CSS فقط، مع معاينة وفحوص وتقرير أدلة. JavaScript غير مدعوم في هذه الدفعة."
                 : track.id === "english"
-                  ? "مهمة الرد على عميل متاحة بمرحلتين وتقرير أدلة. الفحوص بنيوية؛ المراجعة اللغوية الآلية غير منفذة."
+                  ? "اختبار المهارات الأربع متاح مع تقرير أدلة وتسجيل محلي؛ لا تقييم آلي للنطق. مهمة البريد القديمة متاحة أيضًا."
                   : track.id === "data"
                     ? "مهمة تحليل العمليات متاحة بمرحلتين وفحوص حسابية وتقرير أدلة؛ جودة التوصية والتبرير للمراجعة البشرية."
                     : track.id === "cyber"
@@ -90,7 +90,7 @@ export default async function TrackPage({
                 track.id === "web"
                   ? "/tracks/web-development/tasks/registration"
                   : track.id === "english"
-                    ? "/tracks/english/tasks/customer-email"
+                    ? "/tracks/english/tasks/four-skills"
                     : track.href
               }
               className="button primary"
@@ -98,7 +98,7 @@ export default async function TrackPage({
               {track.id === "web"
                 ? "ابدأ مهمة نموذج التسجيل"
                 : track.id === "english"
-                  ? "ابدأ مهمة البريد المهني"
+                  ? "ابدأ اختبار المهارات الأربع"
                   : track.id === "data"
                     ? "ابدأ مهمة تحليل العمليات"
                     : track.id === "cyber"

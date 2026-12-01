@@ -6,7 +6,8 @@
     "node": ">=24.12.0 <25"
   },
   "overrides": {
-    "@grpc/grpc-js": "1.14.7"
+    "@grpc/grpc-js": "1.14.7",
+    "cross-spawn": "7.1.0"
   },
   "scripts": {
     "dev": "node node_modules/next/dist/bin/next dev",
@@ -17,6 +18,7 @@
     "test": "node node_modules/vitest/vitest.mjs run",
     "test:e2e": "node node_modules/@playwright/test/cli.js test",
     "check:secrets": "node scripts/check-secrets.mjs",
+    "check:spawn": "node --test tests/dependencies/cross-spawn.test.mjs",
     "check:demo": "node --import tsx scripts/check-demo.ts",
     "check:overview": "node scripts/check-overview.mjs",
     "test:firebase": "node scripts/run-firebase-tests.mjs",
@@ -28,6 +30,7 @@
     "firebase": "13.4.0",
     "firebase-admin": "14.5.1",
     "lucide-react": "^1.82.0",
+    "music-metadata": "11.16.1",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

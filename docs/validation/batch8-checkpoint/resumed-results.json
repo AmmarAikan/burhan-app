@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-01",
+  "branch": "codex/batch8-professional-english",
+  "checkpoint": "c79768bdb22a081329dcfdd96724614cf655f7c7",
+  "status": "local feature acceptance passed; production not approved",
+  "replacement": {
+    "cause": "test waited for already-visible previous player, before replacement commit",
+    "fix": "wait for candidate preview to detach after IndexedDB and metadata commit",
+    "verified": ["new UUID", "expected SHA256 of replacement WAV", "actual IndexedDB Blob hash and metadata", "reload", "native playback"]
+  },
+  "productFix": "constrain task/report grid minimum width to prevent diff overflow",
+  "previousUnitTests": {"passed": 106, "files": 13, "rerunLocally": false},
+  "localBrowser": {
+    "fullCycle": {"desktop": "passed", "mobile": "passed"},
+    "guardAndQuota": {"desktop": "previously passed, not rerun", "mobile": "2 passed"},
+    "injection": {"desktop": "passed", "mobile": "passed"},
+    "regression": "7 passed (6 initial passes; only failed old navigation test rerun after update)",
+    "axeFullReport": {"desktopViolations": 0, "mobileViolations": 0}
+  },
+  "mcp": {
+    "browser": "Chrome",
+    "desktop": {"viewport": [1440, 1000], "reading": 3, "listening": 3, "reportDownload": true, "recording": "MP3 45s playback after reload"},
+    "mobile": {"viewport": [390, 844], "reading": 3, "listening": 1, "reportDownload": true, "recording": "M4A 45s playback after reload"},
+    "applicationConsoleErrors": 0,
+    "warnings": "CSS preload not used immediately; Blob requests aborted when source unmounts",
+    "regressionPages": "home, tracks, simulation, web, legacy English, data, SOC, demo: HTTP 200 on both viewports",
+    "preview": "Vercel SSO login required; final Preview verification recorded in delivery"
+  },
+  "emulator": {
+    "project": "demo-burhan",
+    "api": "1 passed: cloud round trip, UID and representative isolation, strict payload, forged-score rejection, legacy English",
+    "browser": "2 passed: desktop/mobile save, cloud report/JSON, fresh-device text restore, missing voice, legacy restore, same-browser other UID cannot play voice",
+    "authMethod": "test-only Firebase SDK email/password against local Auth Emulator, normal SDK persistence; no manual token injection or production auth change",
+    "googlePopup": "external apis.google.com loader timed out; not an OAuth acceptance pass",
+    "downloadIssue": "initial Firestore download terminated; official 1.22.0 JAR retrieved and official size/MD5/SHA256 verified",
+    "shutdown": "Auth/Firestore/hub/logging stopped after successful browser tests"
+  },
+  "audio": {"listeningDuration": 18.176327, "bytes": 218846, "sha256": "36d9602895287551bec1d5b769f5e946ced38b7c86b08a0fa5e88a9bd80e62f8", "tts": true, "humanListeningReview": false, "speakingFixtures": "synthetic tones; no pronunciation grading"},
+  "privacy": {"voiceInIndexedDBOnly": true, "cloudMetadataOnly": true, "noEmbeddedVoiceInJSON": true, "noPublicVoiceURL": true, "noLiveAccountsOrAttemptsTouched": true},
+  "security": {"productionAuditCritical": 1, "package": "cross-spawn@7.0.6", "preexistingOnMain": true, "remediationApplied": false},
+  "unchanged": ["main", "Production", "Firebase live", "IAM", "billing", "Firestore rules", "PR #4", "old English attempts", "official video"],
+  "limitations": ["live Google/Preview cloud not accepted", "Safari and physical mobile not tested", "TTS pronunciation needs human review", "preexisting dependency advisory needs resolution before official release"]
+}

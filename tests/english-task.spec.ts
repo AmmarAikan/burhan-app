@@ -67,7 +67,10 @@ test("English email: two versions, event, replay, export and local recovery", as
     .getByRole("link")
     .click();
   await page
-    .getByRole("link", { name: "ابدأ مهمة البريد المهني", exact: true })
+    .getByRole("link", { name: "ابدأ اختبار المهارات الأربع", exact: true })
+    .click();
+  await page
+    .getByRole("link", { name: "فتح مهمة البريد القديمة ومحاولاتها — الإصدار الأول", exact: true })
     .click();
   await page
     .getByRole("button", { name: "ابدأ مهمة البريد المهني", exact: true })

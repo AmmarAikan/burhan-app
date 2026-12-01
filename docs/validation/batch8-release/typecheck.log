@@ -1,0 +1,6 @@
+
+> burhan-app@0.1.0 typecheck
+> node node_modules/next/dist/bin/next typegen && node node_modules/typescript/bin/tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully

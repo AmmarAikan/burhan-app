@@ -1,4 +1,5 @@
 import "server-only";
+import { validateFourServer } from "../english-four/listening-server";
 import { createHash } from "node:crypto";
 import { AccountError, accountOwner } from "../firebase/admin";
 import {
@@ -13,6 +14,7 @@ export async function saveCloud(request: Request, body: unknown) {
     input = saveRequestSchema.parse(body);
   const payload = parsePayload(input.kind, input.payload),
     payloadJson = JSON.stringify(payload);
+  if (input.kind === "english-four-skills") validateFourServer(payload);
   if (input.kind === "marketing-classic") {
     if (
       input.id !==
@@ -61,6 +63,8 @@ export async function getCloud(request: Request, id: string) {
     snap = await db.doc("users/" + uid + "/attempts/" + id).get();
   if (!snap.exists) throw new AccountError(404, "missing");
   const record = recordSchema.parse(snap.data());
+  if (record.kind === "english-four-skills")
+    validateFourServer(JSON.parse(record.payloadJson));
   if (record.ownerUid !== uid) throw new AccountError(403, "forbidden");
   return record;
 }
@@ -80,7 +84,10 @@ export async function listCloud(request: Request) {
   const snapshot = await query.get();
   return {
     items: snapshot.docs.map((d) => {
-      const { payloadJson: _, ...summary } = recordSchema.parse(d.data());
+      const record = recordSchema.parse(d.data());
+      if (record.kind === "english-four-skills")
+        validateFourServer(JSON.parse(record.payloadJson));
+      const { payloadJson: _, ...summary } = record;
       void _;
       if (summary.ownerUid !== uid) throw new AccountError(403, "forbidden");
       return summary;
