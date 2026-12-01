@@ -2,6 +2,7 @@
   padding-block: 2rem 4rem;
   max-width: 1120px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   overflow-wrap: anywhere;
 }
@@ -105,7 +106,12 @@
 }
 .report {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+}
+.page > *,
+.report > * {
+  min-width: 0;
 }
 .page audio {
   display: block;

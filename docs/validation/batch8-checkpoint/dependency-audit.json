@@ -1,0 +1,17 @@
+﻿{
+    "date":  "2026-12-01",
+    "scope":  "npm audit --omit=dev",
+    "vulnerabilities":  {
+                            "info":  0,
+                            "low":  0,
+                            "moderate":  0,
+                            "high":  0,
+                            "critical":  1,
+                            "total":  1
+                        },
+    "package":  "cross-spawn",
+    "version":  "7.0.6",
+    "alsoPresentOnMain":  true,
+    "advisory":  "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+    "status":  "documented; no dependency fix applied"
+}

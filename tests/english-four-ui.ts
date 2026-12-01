@@ -21,14 +21,14 @@ export async function fillFourEmail(page: Page, artifact: Artifact) {
   }
   await page.getByLabel("تبرير قرارات البريد", { exact: true }).fill(reasoning);
 }
-export async function fourToSpeaking(page: Page, wrongListening = false) {
+export async function fourToSpeaking(page: Page, wrongListening = false, firstEmail = initialMail) {
   await page.goto(fourRoute);
   await page.getByRole("button", { name: "ابدأ اختبار المهارات الأربع", exact: true }).click();
   await page.getByLabel("What is the order reference?", { exact: true }).selectOption("RW-2048");
   await page.getByLabel("What is the original estimated delivery date?", { exact: true }).selectOption("December 3, 2026");
   await page.getByLabel("How should Alex follow up?", { exact: true }).selectOption("Reply in the same email thread");
   await page.getByRole("button", { name: "اعتمد إجابات القراءة", exact: true }).click();
-  await fillFourEmail(page, initialMail);
+  await fillFourEmail(page, firstEmail);
   await page.getByRole("button", { name: "افحص البريد", exact: true }).click();
   await page.getByRole("button", { name: "ثبّت البريد الأول وافتح الاستماع", exact: true }).click();
   await expect(page.getByRole("region", { name: "Listening questions", exact: true })).toBeVisible();
@@ -53,5 +53,8 @@ export async function addVoice(page: Page, frequency = 440) {
   await preview.evaluate(async (e: HTMLAudioElement) => { e.muted = true; await e.play(); });
   const button = page.getByRole("button", { name: /أوافق على (حفظ التسجيل محليًا|استبدال مرجع التسجيل المحلي)/ });
   await button.click();
+  // A previously saved player stays visible while replacement commits. The
+  // candidate preview disappears only after IndexedDB and attempt metadata save.
+  await expect(preview).toHaveCount(0);
   await expect(page.getByLabel("تشغيل التسجيل المحلي", { exact: true })).toBeVisible();
 }

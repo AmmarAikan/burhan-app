@@ -1,0 +1,138 @@
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-burhan", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+!  logging: Logging Emulator unable to start on port 4500, starting on 4856 instead.
+!  hub: emulator hub unable to start on port 4400, starting on 4857 instead.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node scripts/emulator-checks.mjs
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:3205
+- Network:       http://127.0.0.1:3205
+- Environments: .env.local
+✓ Ready in 864ms
+✓ Running next.config.ts took 80ms
+
+ GET /dashboard 200 in 864ms (next.js: 337ms, application-code: 527ms)
+
+Running 2 tests using 1 worker
+
+ GET /dashboard 200 in 97ms (next.js: 2ms, application-code: 94ms)
+node.exe : (node:18040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:2 char:166
++ ... API='true'; & 'C:/Users/ZBOOK/.codex/tools/burhan-node24/node_modules ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18040) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+ GET /dashboard 200 in 90ms (next.js: 3ms, application-code: 87ms)
+ GET /dashboard 200 in 65ms (next.js: 3ms, application-code: 62ms)
+ GET /api/account/attempts 200 in 153ms (next.js: 42ms, application-code: 111ms)
+ GET /api/account/attempts 200 in 94ms (next.js: 8ms, application-code: 86ms)
+ GET /api/account/profile 200 in 890ms (next.js: 567ms, application-code: 322ms)
+ GET /tracks/english/tasks/four-skills 200 in 1025ms (next.js: 24ms, application-code: 1001ms)
+ POST /api/english-four-skills/listening 200 in 96ms (next.js: 58ms, application-code: 38ms)
+ POST /api/english-four-skills/listening 200 in 48ms (next.js: 4ms, application-code: 45ms)
+ GET /dashboard 200 in 70ms (next.js: 2.0ms, application-code: 68ms)
+ GET /api/account/profile 200 in 2.5s (next.js: 7ms, application-code: 2.5s)
+ GET /api/account/attempts 200 in 53ms (next.js: 2ms, application-code: 51ms)
+ GET /api/account/attempts 200 in 42ms (next.js: 1.4ms, application-code: 41ms)
+ GET /api/account/profile 200 in 855ms (next.js: 3ms, application-code: 852ms)
+ POST /api/account/attempts 200 in 56ms (next.js: 1.9ms, application-code: 54ms)
+ GET /api/account/attempts 200 in 49ms (next.js: 1.4ms, application-code: 48ms)
+ POST /api/account/attempts 200 in 54ms (next.js: 2ms, application-code: 52ms)
+ GET /api/account/attempts 200 in 30ms (next.js: 2ms, application-code: 28ms)
+ GET /dashboard 200 in 72ms (next.js: 1.3ms, application-code: 71ms)
+ GET /api/account/profile 200 in 69ms (next.js: 3ms, application-code: 66ms)
+ GET /api/account/attempts 200 in 53ms (next.js: 1.5ms, application-code: 51ms)
+ GET /api/account/attempts 200 in 47ms (next.js: 2ms, application-code: 44ms)
+ GET /api/account/attempts/db6fdb9d-ae6f-4661-9629-065365f17307 200 in 1549ms (next.js: 1516ms, application-code: 33ms)
+ GET /dashboard 200 in 79ms (next.js: 3ms, application-code: 76ms)
+ GET /dashboard 200 in 68ms (next.js: 1.2ms, application-code: 67ms)
+ GET /api/account/profile 200 in 89ms (next.js: 2ms, application-code: 86ms)
+ GET /api/account/attempts 200 in 67ms (next.js: 1.7ms, application-code: 65ms)
+ GET /api/account/attempts 200 in 58ms (next.js: 3ms, application-code: 55ms)
+ GET /api/account/attempts/db6fdb9d-ae6f-4661-9629-065365f17307 200 in 53ms (next.js: 13ms, application-code: 40ms)
+ GET /tracks/english/tasks/four-skills 200 in 97ms (next.js: 1.7ms, application-code: 95ms)
+ GET /api/account/profile 200 in 150ms (next.js: 2ms, application-code: 148ms)
+ GET /dashboard 200 in 122ms (next.js: 3ms, application-code: 119ms)
+ GET /api/account/profile 200 in 78ms (next.js: 3ms, application-code: 76ms)
+ GET /api/account/attempts 200 in 52ms (next.js: 2ms, application-code: 50ms)
+ GET /api/account/attempts 200 in 39ms (next.js: 1.7ms, application-code: 37ms)
+ GET /api/account/attempts/dc105c1d-80f1-45e8-be61-0ab05262be17 200 in 28ms (next.js: 2.0ms, application-code: 26ms)
+ GET /tracks/english/tasks/customer-email 200 in 143ms (next.js: 12ms, application-code: 131ms)
+ GET /dashboard 200 in 65ms (next.js: 1.9ms, application-code: 63ms)
+ GET /api/account/profile 200 in 51ms (next.js: 1.9ms, application-code: 49ms)
+ GET /api/account/attempts 200 in 39ms (next.js: 1.4ms, application-code: 38ms)
+ GET /api/account/attempts 200 in 48ms (next.js: 2ms, application-code: 45ms)
+ GET /dashboard 200 in 55ms (next.js: 1.1ms, application-code: 54ms)
+ GET /dashboard 200 in 64ms (next.js: 1.5ms, application-code: 62ms)
+ GET /api/account/profile 200 in 50ms (next.js: 1.4ms, application-code: 49ms)
+ GET /api/account/attempts 200 in 41ms (next.js: 1.9ms, application-code: 39ms)
+ GET /api/account/attempts 200 in 29ms (next.js: 2ms, application-code: 26ms)
+ PATCH /api/account/profile 200 in 51ms (next.js: 1.8ms, application-code: 49ms)
+ GET /api/account/profile 200 in 43ms (next.js: 1.3ms, application-code: 41ms)
+ GET /tracks/english/tasks/four-skills 200 in 70ms (next.js: 1.3ms, application-code: 69ms)
+ GET /api/account/profile 200 in 36ms (next.js: 1.9ms, application-code: 34ms)
+  ok 1 [desktop] › tests\english-four-emulator.spec.ts:9:1 › four-skills Emulator browser: consented text save, fresh-device restore, old English and local audio UID isolation (18.4s)
+(node:18056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ GET /dashboard 200 in 89ms (next.js: 2ms, application-code: 87ms)
+ GET /dashboard 200 in 59ms (next.js: 3ms, application-code: 56ms)
+ GET /api/account/profile 200 in 59ms (next.js: 1.3ms, application-code: 58ms)
+ GET /api/account/attempts 200 in 40ms (next.js: 1.8ms, application-code: 38ms)
+ GET /api/account/attempts 200 in 38ms (next.js: 2ms, application-code: 36ms)
+ GET /tracks/english/tasks/four-skills 200 in 120ms (next.js: 2ms, application-code: 118ms)
+ GET /api/account/profile 200 in 45ms (next.js: 2ms, application-code: 43ms)
+ POST /api/english-four-skills/listening 200 in 12ms (next.js: 2ms, application-code: 9ms)
+ POST /api/english-four-skills/listening 200 in 10ms (next.js: 2ms, application-code: 8ms)
+ GET /dashboard 200 in 55ms (next.js: 1.9ms, application-code: 53ms)
+ GET /api/account/profile 200 in 57ms (next.js: 3ms, application-code: 54ms)
+ GET /api/account/attempts 200 in 29ms (next.js: 1.5ms, application-code: 28ms)
+ GET /api/account/attempts 200 in 24ms (next.js: 1.6ms, application-code: 22ms)
+ POST /api/account/attempts 200 in 48ms (next.js: 1.5ms, application-code: 46ms)
+ GET /api/account/attempts 200 in 19ms (next.js: 1.3ms, application-code: 18ms)
+ POST /api/account/attempts 200 in 43ms (next.js: 1.7ms, application-code: 42ms)
+ GET /api/account/attempts 200 in 36ms (next.js: 1.7ms, application-code: 34ms)
+ GET /dashboard 200 in 63ms (next.js: 1.3ms, application-code: 61ms)
+ GET /api/account/profile 200 in 46ms (next.js: 1.6ms, application-code: 44ms)
+ GET /api/account/attempts 200 in 47ms (next.js: 2ms, application-code: 45ms)
+ GET /api/account/attempts 200 in 36ms (next.js: 1.8ms, application-code: 34ms)
+ GET /api/account/attempts/d61404fd-b811-45e0-bef1-da089fba8080 200 in 38ms (next.js: 11ms, application-code: 27ms)
+ GET /dashboard 200 in 87ms (next.js: 2ms, application-code: 85ms)
+ GET /dashboard 200 in 73ms (next.js: 1.9ms, application-code: 71ms)
+ GET /api/account/profile 200 in 71ms (next.js: 2ms, application-code: 69ms)
+ GET /api/account/attempts 200 in 45ms (next.js: 3ms, application-code: 42ms)
+ GET /api/account/attempts 200 in 38ms (next.js: 1.7ms, application-code: 36ms)
+ GET /api/account/attempts/d61404fd-b811-45e0-bef1-da089fba8080 200 in 45ms (next.js: 15ms, application-code: 30ms)
+ GET /tracks/english/tasks/four-skills 200 in 122ms (next.js: 2ms, application-code: 120ms)
+ GET /dashboard 200 in 78ms (next.js: 1.3ms, application-code: 77ms)
+ GET /api/account/profile 200 in 73ms (next.js: 1.9ms, application-code: 72ms)
+ GET /api/account/attempts 200 in 53ms (next.js: 1.8ms, application-code: 51ms)
+ GET /api/account/attempts 200 in 41ms (next.js: 1.9ms, application-code: 39ms)
+ GET /api/account/attempts/cda7e763-3b0f-4ab9-b758-bf72f1390967 200 in 32ms (next.js: 10ms, application-code: 22ms)
+ GET /tracks/english/tasks/customer-email 200 in 95ms (next.js: 1.3ms, application-code: 94ms)
+ GET /dashboard 200 in 93ms (next.js: 3ms, application-code: 91ms)
+ GET /api/account/profile 200 in 63ms (next.js: 2ms, application-code: 61ms)
+ GET /api/account/attempts 200 in 46ms (next.js: 1.8ms, application-code: 44ms)
+ GET /api/account/attempts 200 in 39ms (next.js: 3ms, application-code: 36ms)
+ GET /dashboard 200 in 67ms (next.js: 1.6ms, application-code: 65ms)
+ GET /dashboard 200 in 65ms (next.js: 1.8ms, application-code: 63ms)
+ GET /api/account/profile 200 in 44ms (next.js: 1.3ms, application-code: 43ms)
+ GET /api/account/attempts 200 in 31ms (next.js: 1.8ms, application-code: 30ms)
+ GET /api/account/attempts 200 in 23ms (next.js: 1.3ms, application-code: 22ms)
+ PATCH /api/account/profile 200 in 50ms (next.js: 2ms, application-code: 48ms)
+ GET /api/account/profile 200 in 27ms (next.js: 1.2ms, application-code: 25ms)
+ GET /tracks/english/tasks/four-skills 200 in 106ms (next.js: 1.1ms, application-code: 105ms)
+ GET /api/account/profile 200 in 29ms (next.js: 1.4ms, application-code: 27ms)
+  ok 2 [mobile] › tests\english-four-emulator.spec.ts:9:1 › four-skills Emulator browser: consented text save, fresh-device restore, old English and local audio UID isolation (17.6s)
+
+  2 passed (39.8s)
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

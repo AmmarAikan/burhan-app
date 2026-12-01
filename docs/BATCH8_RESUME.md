@@ -1,4 +1,58 @@
-# Batch 8 — Checkpoint / WIP
+# Batch 8 — حالة الاستئناف والتحقق
+
+## تحديث 2026-12-01 بعد عودة الرصيد
+
+حُفظ Checkpoint أولًا ورُفع في `c79768bdb22a081329dcfdd96724614cf655f7c7` على `codex/batch8-professional-english`، مع جميع الملفات الـ43 والصوت والاختبارات. **لا دمج أو Production دون اعتماد منفصل.** النتائج الحالية أدناه؛ الحالة السابقة محفوظة في القسم التاريخي آخر الملف.
+
+### إصلاح Speaking
+
+- كان `addVoice` ينتظر ظهور مشغّل قديم باقٍ أثناء الاستبدال، فيعود قبل اكتمال الحفظ. ينتظر الآن إزالة معاينة المرشح؛ تحدث بعد كتابة IndexedDB وربط metadata. لم نزد timeout.
+- أثبت الاختبار تغيّر UUID، ومطابقة SHA-256 لبصمة WAV البديل 660Hz، ومطابقة metadata والحجم للبصمة الفعلية للـBlob المقروء من IndexedDB. بقي المرجع نفسه بعد reload وبدأ تشغيل الملف المستعاد.
+- كشف استكمال الدورة خلل CSS حقيقيًا: الحد الأدنى التلقائي لعناصر Grid يوسع الصفحة بسبب سطور diff الطويلة. ثُبت السبب في MCP، ثم أضيف `minmax(0, 1fr)` و`min-width: 0` لمساحة المهمة والتقرير فقط؛ تبقى الفروق قابلة للتمرير داخل منطقتها.
+- تغير اختبار تنقل v1 ليتابع زر التجربة الجديدة ثم رابط المهمة القديمة؛ لم تتغير المهمة القديمة أو محاولاتها.
+
+### الفحوص الحالية
+
+| الفحص | النتيجة والأدلة |
+| --- | --- |
+| Vitest | نتيجة Checkpoint السابقة 106/106 في 13 ملفًا. لم يتغير منطق التقييم بعدها ولم تُعد محليًا بلا ضرورة. |
+| TypeScript / Lint | آخر `tsc --noEmit` exit 0؛ lint المشروع exit 0 ثم lint نهائي للملفات اللاحقة exit 0 دون تحذيرات. |
+| Build | Next 16.4.6 / Node 24.12.0 نجح بعد إصلاح CSS وتنظيف المشغّل؛ MP3 مدرج في tracing الخاص بالـAPI. |
+| الدورة الكاملة | 2/2 Desktop وMobile: القراءة، البريدان، Listening خاطئ 1/3، رفض ملفات الصوت غير الصالحة ومعاينة MP3/M4A/WebM، WAV وحفظه واستبداله، التقرير وJSON، reload، axe، والحذف المحلي الصريح. |
+| حماية المراحل وquota | Desktop ناجح سابقًا ولم يُعد. Mobile 2/2 لأول مرة؛ retry يحافظ على المراحل النصية. |
+| حقن محتوى | 2/2 Desktop وMobile؛ `<img onerror>` و`<script>` نص في snapshot/report دون تنفيذ أو إنشاء صورة. |
+| v1 والفيديو والحساب كزائر | 6 حالات نجحت أولًا، ثم نجح اختبار التنقل القديم وحده بعد تحديث مساره. 7 حالات نهائية ناجحة دون إعادة الست الناجحة. |
+| MCP Desktop | Chrome 1440×1000؛ دورة فعلية Reading 3/3 وListening 3/3، تشغيل MP3 المحلي، تقرير وJSON وreload. |
+| MCP Mobile | Chrome 390×844؛ دورة فعلية Reading 3/3 وListening 1/3، عرض التصحيح ثم تعديل البريد، تشغيل M4A المحلي، تقرير وJSON وreload. |
+| Console / Network | لا أخطاء تطبيق في الدورتين المحليتين؛ تحذيرات CSS preload موثقة. Listening API 200 وBlob محلي 206؛ إلغاء Blob عند تنظيف المشغّل متوقع. لا رفع Speaking إلى API. |
+| فحص الصفحات | الرئيسية وtracks والمحاكاة والويب والإنجليزية القديمة والبيانات وSOC وdemo: 200 وعناوين صحيحة على Desktop/Mobile ودون overflow في الجوال. لا ادعاء بإعادة كل اختبارات المسارات الأخرى. |
+| تسريب Listening | النص canonical غير موجود في `.next/static` أو الصفحة المبكرة. الحراس المبكرون ناجحون؛ الاختبار غير مراقب والمستودع علني ولا يمنع التحايل التقني. |
+| API Emulator | نجح حفظ النص/metadata والتقرير واستعادته، عزل UID ودور company-representative، رفض ownerUid وListening مزور وBase64/رابط الصوت وتجاوز الحجم، واستعادة `english` القديم دون تغيير. |
+| Browser Emulator | 2/2 Desktop وMobile: حفظ بعد الموافقة، reload، تقرير سحابي وJSON بلا صوت، استعادة النص على جهاز جديد مع غياب الملف، استعادة v1، وحساب B على المتصفح نفسه لا يسمع ملف A حتى مع اختيار company-representative. [السجل](validation/batch8-checkpoint/emulator-browser.log). |
+
+### المحاكي والصوت والخصوصية
+
+- الاختبارات الجديدة في `tests/firebase/english-four.test.ts` و`tests/english-four-emulator.spec.ts`. CI الافتراضي يتضمنها. محليًا `FIREBASE_TEST_SCOPE=english-four` يختار هذه الدفعة، و`FIREBASE_TEST_SKIP_API=true` يتخطى API عند إعادة المتصفح فقط بعد نجاحه.
+- انقطع تنزيل JAR أولًا قبل أي اختبار. نُزّل Firestore 1.22.0 من عنوانه الرسمي وتحقق الحجم وMD5 وSHA-256 من metadata الخاصة بالـCLI، ثم بدأ المحاكي بنجاح.
+- Windows يحجز 3000 و3307؛ استُخدم 3107 دون تعديل النظام/الشبكة. تطبيق المحاكي 3205، Auth 9099، Firestore 8080، ومشروع `demo-burhan` الوهمي فقط.
+- تعذر Google popup داخل المحاكي بسبب `apis.google.com/js/api.js` و`ERR_CONNECTION_TIMED_OUT`. لم يُعدّل التطبيق لمهلة خارجية. اختبار الحفظ يستخدم Firebase SDK الفعلي وهوية `example.test` على Auth Emulator وتخزين SDK المعتاد، ثم reload ليستعيد التطبيق الجلسة عبر API الحقيقي للمحاكي. fixture داخل الاختبار فقط، لا endpoint أو مفتاح أو مزود حي أو حقن tokens يدوي. **هذا ليس قبول Google OAuth الحقيقي.**
+- MP3 الأصلي محفوظ دون إعادة توليد: 18.176327 ثانية / 218846 بايت، SHA-256 `36d9602895287551bec1d5b769f5e946ced38b7c86b08a0fa5e88a9bd80e62f8`. شُغّل في Chrome على المقاسين؛ لا مراجعة سمعية بشرية موثقة ولا اختبار Safari/هاتف فعلي. ملفات Speaking الاختبارية نغمات اصطناعية وليست تقييم لغة.
+- Speaking في IndexedDB فقط؛ JSON والسحابة metadata محددة دون Blob/Base64/رابط عام. لا انتقال تلقائي بين UID أو جهاز. الفصل في مسار التطبيق وليس تشفيرًا ضد مالك الجهاز وأدواته.
+- لم تتغير Firebase/IAM/rules/Storage/Blaze أو متغيرات Production. لم تُنشأ أو تُحذف هويات/محاولات حقيقية. بقي PR #4 مفتوحًا بالرأس `530f323caf40a16bbdbf9ad07280b7093d740719`.
+
+### قيود قبل الإصدار الرسمي
+
+- **تنبيه قائم قبل Batch 8:** `npm audit --omit=dev` أبلغ critical واحدًا في `cross-spawn@7.0.6`؛ الإصدار نفسه موجود في `origin/main`. [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) يخص مدخلات غير موثوقة عند تشغيل batch على Windows؛ لا يثبت استغلال التطبيق، ولا يؤثر على المنصات الأخرى وفق الناشر. لم ننفذ audit fix أو توسعة تحديث الحزم؛ يلزم حسمه قبل إصدار رسمي ولا يوصف فحص الأمان بأنه خالٍ من التنبيهات.
+- لم تُجهز أسرار Firebase حية لمعاينة Batch 8 ولم يُختبر Google الحقيقي فيها. لا تحفظ kind الجديد في قاعدة الإنتاج من Preview قبل جاهزية كود Production لقراءته؛ قاعدة البيانات مشتركة والكود القديم قد يرفض kind غير معروف. جميع عمليات الحفظ هنا على المحاكي.
+- قبول النطق البشري وSafari والجهاز الفعلي غير منجز، ولا تقييم آلي للنطق أو CEFR أو شهادة أو مشاركة مراجعين.
+- حالة GitHub Actions وVercel Preview تُثبت في تقرير التسليم بعد رفع Commit النهائي؛ لا دمج أو نشر رسمي ضمن هذه المهمة.
+
+لقطات MCP آمنة: [Desktop report](validation/batch8-checkpoint/desktop-report.png)، [Desktop Speaking](validation/batch8-checkpoint/desktop-speaking.png)، [Mobile report](validation/batch8-checkpoint/mobile-report.png)، [Mobile Speaking](validation/batch8-checkpoint/mobile-speaking.png). لا بريد شخصي أو بيانات اعتماد.
+
+<details>
+<summary>نقطة الإيقاف التاريخية — محفوظة للتتبع، وليست الحالة الحالية</summary>
+
+# Batch 8 — Checkpoint / WIP (تاريخي)
 
 حُفظت نقطة الاستئناف في 2026-12-01 بناءً على طلب المستخدم التوقف قبل نفاد الرصيد. **التنفيذ غير مكتمل القبول وغير جاهز للنشر. لا تدمج إلى main ولا تنشر Production.**
 
@@ -94,3 +148,5 @@ $env:PATH='C:/Users/ZBOOK/.codex/tools/burhan-node24/node_modules/node/bin;'+$en
 - npm install الأول استخدم npm.cmd النظامي وأبلغ engine warnings لـNode 20 و15 moderate vulnerabilities غير مدققة في نطاق هذه الجلسة. الفحوص الفعلية استُخدمت لها Node 24.12.0 صراحةً. لا تنفذ audit fix/force خارج نطاق المهمة.
 - [قائمة الملفات قبل Commit](validation/batch8-checkpoint/files.txt)، [ملخص النتائج الملحوظة](validation/batch8-checkpoint/results.json)، [سجل البناء](validation/batch8-checkpoint/build.log).
 - الملفات الوسيطة والبيئات والنموذج والسجلات المحلية تبقى في المسارات المتجاهلة المذكورة؛ أُدرجت نسخ من سجلات البناء/الاختبار والخطأ في الوثائق. لا أسرار أو ملفات .env في Commit.
+
+</details>

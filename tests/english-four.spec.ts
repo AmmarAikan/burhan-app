@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { createFour } from "../src/lib/english-four/task";
 import { initialMail } from "./english-four-fixture";
 import { fourRoute, fourStorageKey, fourToSpeaking, fillFourEmail, addVoice, wav } from "./english-four-ui";
@@ -60,7 +61,27 @@ test("four skills: complete, wrong listening, validate/replace/delete local audi
   await addVoice(page);
   const firstMeta = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).speaking, fourStorageKey);
   await addVoice(page, 660);
-  expect((await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).speaking, fourStorageKey)).sha256).not.toBe(firstMeta.sha256);
+  const replacement = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), fourStorageKey);
+  expect(replacement.speaking.id).not.toBe(firstMeta.id);
+  expect(replacement.speaking.sha256).toBe(createHash("sha256").update(wav(45, 660)).digest("hex"));
+  expect(replacement.speaking.sha256).not.toBe(firstMeta.sha256);
+  expect(replacement.speaking.bytes).toBe(wav(45, 660).length);
+  // Read the actual committed Blob, not just a metadata/UI assertion.
+  const stored = await page.evaluate(async ({ id, speaking }) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const r = indexedDB.open("burhan-private-speaking-v1", 1);
+      r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error);
+    });
+    try {
+      const entry = await new Promise<{ metadata: unknown; blob: Blob }>((resolve, reject) => {
+        const r = db.transaction("recordings").objectStore("recordings").get("guest:" + id + ":" + speaking.id);
+        r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error);
+      });
+      const sha256 = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await entry.blob.arrayBuffer())), n => n.toString(16).padStart(2, "0")).join("");
+      return { metadata: entry.metadata, sha256, bytes: entry.blob.size };
+    } finally { db.close(); }
+  }, replacement);
+  expect(stored).toEqual({ metadata: replacement.speaking, sha256: replacement.speaking.sha256, bytes: replacement.speaking.bytes });
   await page.getByRole("button", { name: "اعتمد الأدلة واعرض التقرير", exact: true }).click();
   await expect(page.getByRole("region", { name: "Four skills evidence report", exact: true })).toBeVisible();
   const downloading = page.waitForEvent("download");await page.getByRole("button", { name: "تنزيل تقرير JSON", exact: true }).click();
@@ -68,6 +89,8 @@ test("four skills: complete, wrong listening, validate/replace/delete local audi
   expect(data.writing.artifacts).toEqual(sealed.writing.artifacts);expect(data.listening.result.correct).toBe(1);
   expect(JSON.stringify(data)).not.toMatch(/data:audio|blob:|audioBase64|publicUrl/);
   await page.reload();await expect(page.getByLabel("تشغيل التسجيل المحلي", { exact: true })).toBeVisible();
+  expect((await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).speaking, fourStorageKey))).toEqual(replacement.speaking);
+  await page.getByLabel("تشغيل التسجيل المحلي", { exact: true }).evaluate(async (e: HTMLAudioElement) => { e.muted = true; await e.play(); });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze()).violations).toEqual([]);
   await page.getByRole("button", { name: "حذف التسجيل من هذا الجهاز", exact: true }).click();
@@ -96,4 +119,15 @@ test("four skills: quota/storage failure retries without losing locked work", as
   await page.evaluate(() => { (window as unknown as { failVoice: boolean }).failVoice = false; });
   await page.getByRole("button", { name: "أوافق على حفظ التسجيل محليًا", exact: true }).click();
   await expect(page.getByLabel("تشغيل التسجيل المحلي", { exact: true })).toBeVisible();
+});
+
+test("four skills: untrusted email content stays inert in locked snapshots and report", async ({ page }) => {
+  const mail = structuredClone(initialMail);
+  const attack = '<img src=x onerror="window.fourInjected=true"><script>window.fourInjected=true</script>';
+  mail.files.body += " " + attack;
+  await fourToSpeaking(page, false, mail);
+  await page.getByRole("button", { name: "عرض تقرير الأدلة الحالي", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Locked initial email", exact: true })).toContainText(attack);
+  expect(await page.evaluate(() => (window as unknown as {fourInjected?: boolean}).fourInjected)).toBeUndefined();
+  expect(await page.locator('main img[src="x"]').count()).toBe(0);
 });
