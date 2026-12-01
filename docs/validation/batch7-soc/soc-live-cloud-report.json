@@ -1,0 +1,1984 @@
+{
+  "schemaVersion": 1,
+  "cloudRevision": 1,
+  "cloudSavedAt": "2026-12-01T03:26:38.856Z",
+  "report": {
+    "schemaVersion": 1,
+    "attemptId": "29e864d8-e5f6-47bd-a790-848dfe3e042e",
+    "trackId": "cyber",
+    "taskId": "soc-triage",
+    "taskVersion": 1,
+    "difficulty": "beginner",
+    "scenarioData": {
+      "company": "رِواق للتقنية — شركة افتراضية",
+      "role": "SOC Analyst L1",
+      "date": "2026-11-10",
+      "timezone": "UTC",
+      "source": "سجلات اصطناعية موحدة من Windows Security وEDR وFirewall وDNS",
+      "initialEvents": "[{\"id\":\"EVT-001\",\"time\":\"2026-11-10T09:00:02Z\",\"source\":\"Windows Security\",\"type\":\"4625\",\"host\":\"WS-27\",\"account\":\"lab.noura\",\"summary\":\"فشل تسجيل دخول بعيد؛ كلمة مرور غير صحيحة.\",\"fields\":{\"sourceIp\":\"192.0.2.44\",\"destinationIp\":\"192.0.2.27\",\"logonType\":\"10\",\"status\":\"0xC000006D\",\"subStatus\":\"0xC000006A\",\"domain\":\"RIWAQ-LAB\"},\"alert\":\"ALERT-101\",\"recordKind\":\"event\"},{\"id\":\"EVT-002\",\"time\":\"2026-11-10T09:00:05Z\",\"source\":\"Windows Security\",\"type\":\"4625\",\"host\":\"WS-27\",\"account\":\"lab.noura\",\"summary\":\"محاولة دخول بعيد ثانية لم تنجح.\",\"fields\":{\"sourceIp\":\"192.0.2.44\",\"logonType\":\"10\",\"status\":\"0xC000006D\",\"subStatus\":\"0xC000006A\"},\"alert\":\"ALERT-101\",\"recordKind\":\"event\"},{\"id\":\"EVT-003\",\"time\":\"2026-11-10T09:00:11Z\",\"source\":\"Windows Security\",\"type\":\"4625\",\"host\":\"WS-27\",\"account\":\"lab.noura\",\"summary\":\"محاولة دخول بعيد ثالثة لم تنجح.\",\"fields\":{\"sourceIp\":\"192.0.2.44\",\"logonType\":\"10\",\"status\":\"0xC000006D\",\"subStatus\":\"0xC000006A\"},\"alert\":\"ALERT-101\",\"recordKind\":\"event\"},{\"id\":\"EVT-004\",\"time\":\"2026-11-10T09:01:12Z\",\"source\":\"Windows Security\",\"type\":\"4624\",\"host\":\"WS-27\",\"account\":\"lab.noura\",\"summary\":\"دخول بعيد ناجح للحساب نفسه؛ المصدر الظاهر نفسه.\",\"fields\":{\"sourceIp\":\"192.0.2.44\",\"logonType\":\"10\",\"logonId\":\"0x7A31\",\"authentication\":\"Negotiate\"},\"alert\":\"ALERT-101\",\"recordKind\":\"event\"},{\"id\":\"EVT-005\",\"time\":\"2026-11-10T09:02:00Z\",\"source\":\"EDR\",\"type\":\"process-start\",\"host\":\"WS-27\",\"account\":\"lab.noura\",\"summary\":\"بدأ PowerShell سكربت فحص من ProgramData؛ لا يتوفر اعتماد التغيير بعد.\",\"fields\":{\"processId\":\"6032\",\"parent\":\"explorer.exe\",\"image\":\"powershell.exe\",\"commandLine\":\"powershell.exe -NoProfile -File C:\\\\ProgramData\\\\Riwaq\\\\collect-health.ps1\",\"logonId\":\"0x7A31\",\"hashLabel\":\"SYNTHETIC-HASH-HEALTH-01\",\"signature\":\"لم تصل نتيجة التحقق بعد\"},\"alert\":\"ALERT-101\",\"recordKind\":\"event\"},{\"id\":\"EVT-006\",\"time\":\"2026-11-10T09:02:05Z\",\"source\":\"DNS\",\"type\":\"dns-query\",\"host\":\"WS-27\",\"account\":\"lab.noura\",\"summary\":\"استعلام اسم من عملية الفحص؛ الاسم وحده لا يثبت الضرر.\",\"fields\":{\"clientIp\":\"192.0.2.27\",\"processId\":\"6032\",\"query\":\"health-cache.example\",\"answer\":\"198.51.100.77\"},\"alert\":\"ALERT-101\",\"recordKind\":\"event\"},{\"id\":\"EVT-007\",\"time\":\"2026-11-10T09:02:06Z\",\"source\":\"Firewall\",\"type\":\"connection-allowed\",\"host\":\"WS-27\",\"account\":\"lab.noura\",\"summary\":\"اتصال TCP/443 مسموح إلى وجهة الاستعلام.\",\"fields\":{\"sourceIp\":\"192.0.2.27\",\"destinationIp\":\"198.51.100.77\",\"destinationPort\":\"443\",\"protocol\":\"TCP\",\"bytesOut\":\"2048\",\"observer\":\"FW-LAB\",\"contentInspection\":\"غير متاح\"},\"alert\":\"ALERT-101\",\"recordKind\":\"event\"},{\"id\":\"EVT-008\",\"time\":\"2026-11-10T09:00:03Z\",\"source\":\"Windows Security\",\"type\":\"4625\",\"host\":\"BKP-02\",\"account\":\"svc.backup\",\"summary\":\"فشل دخول شبكة لحساب خدمة النسخ الاحتياطي.\",\"fields\":{\"sourceIp\":\"192.0.2.30\",\"logonType\":\"3\",\"status\":\"0xC000006D\",\"subStatus\":\"0xC000006A\",\"job\":\"backup-nightly\"},\"alert\":\"ALERT-102\",\"recordKind\":\"event\"},{\"id\":\"EVT-009\",\"time\":\"2026-11-10T09:00:33Z\",\"source\":\"Windows Security\",\"type\":\"4625\",\"host\":\"BKP-02\",\"account\":\"svc.backup\",\"summary\":\"أعاد عامل النسخ محاولة الدخول.\",\"fields\":{\"sourceIp\":\"192.0.2.30\",\"logonType\":\"3\",\"status\":\"0xC000006D\",\"subStatus\":\"0xC000006A\"},\"alert\":\"ALERT-102\",\"recordKind\":\"event\"},{\"id\":\"EVT-010\",\"time\":\"2026-11-10T09:01:03Z\",\"source\":\"Windows Security\",\"type\":\"4624\",\"host\":\"BKP-02\",\"account\":\"svc.backup\",\"summary\":\"دخول شبكة ناجح، مختلف عن جلسة WS-27.\",\"fields\":{\"sourceIp\":\"192.0.2.30\",\"logonType\":\"3\",\"logonId\":\"0xB102\"},\"alert\":\"ALERT-102\",\"recordKind\":\"event\"},{\"id\":\"EVT-011\",\"time\":\"2026-11-10T09:01:20Z\",\"source\":\"EDR\",\"type\":\"process-start\",\"host\":\"BKP-02\",\"account\":\"svc.backup\",\"summary\":\"عامل نسخ احتياطي معروف بدأ عمله اليومي.\",\"fields\":{\"image\":\"backup-agent.exe\",\"processId\":\"4100\",\"publisher\":\"Riwaq Lab Software\",\"job\":\"backup-nightly\",\"logonId\":\"0xB102\"},\"alert\":\"ALERT-102\",\"recordKind\":\"event\"},{\"id\":\"EVT-012\",\"time\":\"2026-11-10T09:00:40Z\",\"source\":\"DNS\",\"type\":\"dns-query\",\"host\":\"WS-14\",\"account\":\"lab.sami\",\"summary\":\"استعلام من متصفح جهاز آخر.\",\"fields\":{\"query\":\"news.example\",\"answer\":\"203.0.113.20\",\"clientIp\":\"192.0.2.14\"},\"alert\":\"baseline\",\"recordKind\":\"event\"},{\"id\":\"EVT-013\",\"time\":\"2026-11-10T09:00:41Z\",\"source\":\"Firewall\",\"type\":\"connection-allowed\",\"host\":\"WS-14\",\"account\":\"lab.sami\",\"summary\":\"اتصال متصفح جهاز آخر؛ لا ربط جلسة مع WS-27.\",\"fields\":{\"sourceIp\":\"192.0.2.14\",\"destinationIp\":\"203.0.113.20\",\"destinationPort\":\"443\",\"observer\":\"FW-LAB\"},\"alert\":\"baseline\",\"recordKind\":\"event\"},{\"id\":\"EVT-014\",\"time\":\"2026-11-10T09:02:20Z\",\"source\":\"EDR\",\"type\":\"agent-health\",\"host\":\"WS-14\",\"account\":\"SYSTEM\",\"summary\":\"نبضة حالة طبيعية لوكيل الحماية.\",\"fields\":{\"state\":\"healthy\",\"agent\":\"EDR-LAB\"},\"alert\":\"baseline\",\"recordKind\":\"event\"}]"
+    },
+    "requirements": [
+      "افحص التنبيهين وحدد السجلات ذات العلاقة؛ لا تفترض أن كل فشل دخول أو PowerShell نشاط خبيث.",
+      "كوّن خطًا زمنيًا من ثلاثة أحداث مختارة على الأقل، حسب وقت الحدث UTC لا ترتيب وصول السجلات.",
+      "اكتب ملاحظة مرصودة واستنتاجًا وافتراضًا مميزًا بوضوح؛ اربط الملاحظات والاستنتاجات بسجلات مختارة.",
+      "حدد نطاق الأجهزة والحسابات مع دليل مشترك لكل زوج؛ رصد الحساب في سجل لا يعني ثبوت اختراقه.",
+      "صنف كل تنبيه واربطه بأدلته، وقدّر خطورة الحالة مع تبرير لا يقل عن 20 حرفًا.",
+      "اقترح احتواءً أو تصعيدًا مناسبًا لدور L1، واربطه بالأدلة، واذكر المعلومات الناقصة قبل الجزم.",
+      "بعد المستجد، راجع الأدلة ووضح ما الذي تغير ولماذا رفعت الخطورة أو خفضتها أو أبقيتها."
+    ],
+    "constraints": [
+      "الفحوص حتمية للمعرفات والروابط والترتيب واكتمال الحقول فقط. لا تقيس جودة التحقيق أو صحة التبرير أو ملاءمة الاستجابة؛ المراجعة المهنية بشرية.",
+      "جميع الأسماء والسجلات اصطناعية؛ عناوين IP للتوثيق ونطاقات .example. لا اتصال بالأجهزة أو النطاقات ولا تنفيذ لأوامر الاحتواء.",
+      "الأوقات UTC كما وردت في السجلات؛ تزامن ساعات المصادر غير مثبت، والترابط الزمني وحده لا يثبت السببية أو هوية الفاعل.",
+      "الحفظ المحلي قابل للتعديل والمحاكاة غير مراقبة. بيانات المستجد محلية وليست سر اختبار محميًا من فحص الشيفرة. لا شهادة أو إثبات هوية أو قرار توظيف.",
+      "لا تُجمع سجلات حقيقية ولا ترسل البيانات إلى Gemini. حفظ الحساب اختياري بعد مراجعتك؛ لا تدخل أسرارًا أو بيانات شخصية."
+    ],
+    "evaluationRules": [
+      {
+        "id": "evidence",
+        "label": "اختيار ثلاثة معرفات سجلات صالحة دون تكرار"
+      },
+      {
+        "id": "timeline-links",
+        "label": "الخط الزمني مرتبط بثلاثة أدلة مختارة على الأقل دون تكرار"
+      },
+      {
+        "id": "timeline-order",
+        "label": "ترتيب الخط الزمني حسب وقت الحدث"
+      },
+      {
+        "id": "claim-types",
+        "label": "تمييز الملاحظة والاستنتاج والافتراض واكتمال نصوصها"
+      },
+      {
+        "id": "claim-links",
+        "label": "مراجع الملاحظات والاستنتاجات من الأدلة المختارة"
+      },
+      {
+        "id": "scope",
+        "label": "الجهاز والحساب ومراجعهما المشتركة موجودة في السجلات"
+      },
+      {
+        "id": "primary",
+        "label": "تصنيف ALERT-101 مع سجل مرتبط به"
+      },
+      {
+        "id": "backup",
+        "label": "تصنيف ALERT-102 مستقلًا مع سجل مرتبط به"
+      },
+      {
+        "id": "decision",
+        "label": "تحديد الخطورة واكتمال تبريرها طولًا"
+      },
+      {
+        "id": "response",
+        "label": "اكتمال خطة الاستجابة ووجود مراجع مختارة"
+      },
+      {
+        "id": "missing",
+        "label": "اكتمال المعلومات الناقصة طولًا"
+      },
+      {
+        "id": "revision",
+        "label": "تفسير مراجعة القرار وربطه بسجل جديد",
+        "revisedOnly": true
+      }
+    ],
+    "unexpectedEvent": {
+      "id": "soc-late-telemetry-v1",
+      "text": "وصلت سجلات متأخرة وسياقات تحقق من فريقَي الدعم والنسخ. قد تفسر بعض النشاط، لكنها لا تجعل كل نشاط الجهاز معتمدًا. افصل كل عملية وجلسة، وحدّث خطك الزمني وتصنيفك وخطة الاستجابة.",
+      "requirements": [
+        "راجع السجلات NEW-001 إلى NEW-006 ولا تخلط وقت وصولها بوقت حدوثها.",
+        "ميز النشاط المصرح عن النشاط الذي لم يشمله التغيير؛ اشرح أثر ذلك على القرار وحدود اليقين."
+      ]
+    },
+    "artifacts": [
+      {
+        "id": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial",
+        "stage": "initial",
+        "artifact": {
+          "kind": "soc-triage",
+          "files": {
+            "evidence": "EVT-001\nEVT-004\nEVT-005\nEVT-008\nEVT-010\nEVT-011",
+            "timeline": "EVT-001\nEVT-008\nEVT-010\nEVT-004\nEVT-011\nEVT-005",
+            "notes": "نص يُعرض حرفيًا: <img src=x onerror=\"window.socInjected=true\">",
+            "claims": "[{\"kind\":\"observation\",\"text\":\"رصدت دخولًا ناجحًا على الجهاز من المصدر نفسه بعد فشل سابق.\",\"evidenceIds\":[\"EVT-001\",\"EVT-004\"]},{\"kind\":\"inference\",\"text\":\"التتابع يستحق التحقق ولا يثبت أن صاحب الحساب نفذ نشاطًا ضارًا.\",\"evidenceIds\":[\"EVT-004\",\"EVT-005\"]},{\"kind\":\"assumption\",\"text\":\"نفترض تزامن ساعات المصادر لحين التحقق من إعداداتها وسجل الوقت.\",\"evidenceIds\":[]}]",
+            "scope": "[{\"host\":\"WS-27\",\"account\":\"lab.noura\",\"basis\":\"observed\",\"evidenceIds\":[\"EVT-004\"]}]",
+            "primaryVerdict": "suspicious",
+            "backupVerdict": "inconclusive",
+            "primaryEvidence": "EVT-004\nEVT-005",
+            "backupEvidence": "EVT-008\nEVT-010\nEVT-011",
+            "severity": "medium",
+            "response": "أحفظ مراجع الأدلة وأصعّد إلى المحلل المناوب للتحقق من اعتماد النشاط؛ أطلب قرار احتواء متناسبًا من المسؤول وفق إجراءات الفريق.",
+            "responseEvidence": "EVT-004\nEVT-005",
+            "missing": "أحتاج محتوى الملف والتحقق من مالك الجلسة واعتماد التغيير وسياق الوجهة قبل الجزم باختراق أو تسريب.",
+            "reason": "التتابع الزمني بين الدخول والنشاط يستحق التحقيق؛ سياق المصادقة وتغيير النسخ غير متوفرين ولا يكفي فشل الدخول وحده للجزم.",
+            "change": ""
+          }
+        },
+        "rationale": "التتابع الزمني بين الدخول والنشاط يستحق التحقيق؛ سياق المصادقة وتغيير النسخ غير متوفرين ولا يكفي فشل الدخول وحده للجزم.",
+        "checks": [
+          {
+            "id": "evidence",
+            "label": "اختيار ثلاثة معرفات سجلات صالحة دون تكرار",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "timeline-links",
+            "label": "الخط الزمني مرتبط بثلاثة أدلة مختارة على الأقل دون تكرار",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "timeline-order",
+            "label": "ترتيب الخط الزمني حسب وقت الحدث",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "claim-types",
+            "label": "تمييز الملاحظة والاستنتاج والافتراض واكتمال نصوصها",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "claim-links",
+            "label": "مراجع الملاحظات والاستنتاجات من الأدلة المختارة",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "scope",
+            "label": "الجهاز والحساب ومراجعهما المشتركة موجودة في السجلات",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "primary",
+            "label": "تصنيف ALERT-101 مع سجل مرتبط به",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "backup",
+            "label": "تصنيف ALERT-102 مستقلًا مع سجل مرتبط به",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "decision",
+            "label": "تحديد الخطورة واكتمال تبريرها طولًا",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "response",
+            "label": "اكتمال خطة الاستجابة ووجود مراجع مختارة",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "missing",
+            "label": "اكتمال المعلومات الناقصة طولًا",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          }
+        ],
+        "checkedAt": "2026-11-10T10:01:00.000Z",
+        "savedAt": "2026-11-10T10:02:00.000Z"
+      },
+      {
+        "id": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised",
+        "stage": "revised",
+        "artifact": {
+          "kind": "soc-triage",
+          "files": {
+            "evidence": "EVT-001\nEVT-004\nEVT-005\nEVT-008\nEVT-010\nEVT-011\nNEW-001\nNEW-002\nNEW-003\nNEW-004\nNEW-005\nNEW-006",
+            "timeline": "EVT-001\nEVT-008\nEVT-010\nEVT-004\nEVT-011\nEVT-005\nNEW-003\nNEW-004\nNEW-005\nNEW-006\nNEW-001\nNEW-002",
+            "notes": "نص يُعرض حرفيًا: <img src=x onerror=\"window.socInjected=true\">",
+            "claims": "[{\"kind\":\"observation\",\"text\":\"رصدت دخولًا ناجحًا على الجهاز من المصدر نفسه بعد فشل سابق.\",\"evidenceIds\":[\"EVT-001\",\"EVT-004\"]},{\"kind\":\"inference\",\"text\":\"النشاط المصرح لا يفسر المهمة المجدولة؛ يلزم تصعيد النشاط اللاحق للتحقق.\",\"evidenceIds\":[\"NEW-001\",\"NEW-003\",\"NEW-004\"]},{\"kind\":\"assumption\",\"text\":\"نفترض تزامن ساعات المصادر لحين التحقق من إعداداتها وسجل الوقت.\",\"evidenceIds\":[]}]",
+            "scope": "[{\"host\":\"WS-27\",\"account\":\"lab.noura\",\"basis\":\"observed\",\"evidenceIds\":[\"EVT-004\"]}]",
+            "primaryVerdict": "incident",
+            "backupVerdict": "benign",
+            "primaryEvidence": "NEW-003\nNEW-004",
+            "backupEvidence": "NEW-002",
+            "severity": "high",
+            "response": "أحفظ مراجع الأدلة وأصعّد إلى المحلل المناوب للتحقق من اعتماد النشاط؛ أطلب قرار احتواء متناسبًا من المسؤول وفق إجراءات الفريق.",
+            "responseEvidence": "NEW-003\nNEW-004",
+            "missing": "أحتاج محتوى الملف والتحقق من مالك الجلسة واعتماد التغيير وسياق الوجهة قبل الجزم باختراق أو تسريب.",
+            "reason": "رفعت الخطورة بسبب مهمة مجدولة غير مشمولة بالتغيير المعتمد مع جلسة مرتبطة؛ سجلات النسخ الاحتياطي تفسر تنبيهه ولا تفسر النشاط الآخر.",
+            "change": "استبعدت تفسير نشاط جمع الصحة كدليل كافٍ على الاختراق، وراجعت التنبيه الثاني كإيجابية كاذبة وفق التغيير؛ المهمة المجدولة الجديدة رفعت أولوية التصعيد."
+          }
+        },
+        "rationale": "رفعت الخطورة بسبب مهمة مجدولة غير مشمولة بالتغيير المعتمد مع جلسة مرتبطة؛ سجلات النسخ الاحتياطي تفسر تنبيهه ولا تفسر النشاط الآخر.",
+        "checks": [
+          {
+            "id": "evidence",
+            "label": "اختيار ثلاثة معرفات سجلات صالحة دون تكرار",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "timeline-links",
+            "label": "الخط الزمني مرتبط بثلاثة أدلة مختارة على الأقل دون تكرار",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "timeline-order",
+            "label": "ترتيب الخط الزمني حسب وقت الحدث",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "claim-types",
+            "label": "تمييز الملاحظة والاستنتاج والافتراض واكتمال نصوصها",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "claim-links",
+            "label": "مراجع الملاحظات والاستنتاجات من الأدلة المختارة",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "scope",
+            "label": "الجهاز والحساب ومراجعهما المشتركة موجودة في السجلات",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "primary",
+            "label": "تصنيف ALERT-101 مع سجل مرتبط به",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "backup",
+            "label": "تصنيف ALERT-102 مستقلًا مع سجل مرتبط به",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "decision",
+            "label": "تحديد الخطورة واكتمال تبريرها طولًا",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "response",
+            "label": "اكتمال خطة الاستجابة ووجود مراجع مختارة",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "missing",
+            "label": "اكتمال المعلومات الناقصة طولًا",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          },
+          {
+            "id": "revision",
+            "label": "تفسير مراجعة القرار وربطه بسجل جديد",
+            "passed": true,
+            "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية."
+          }
+        ],
+        "checkedAt": "2026-11-10T10:03:00.000Z",
+        "savedAt": "2026-11-10T10:04:00.000Z"
+      }
+    ],
+    "attemptHistory": [
+      {
+        "type": "started",
+        "at": "2026-11-10T10:00:00.000Z",
+        "reference": "soc-triage"
+      },
+      {
+        "type": "initial-submitted",
+        "at": "2026-11-10T10:02:00.000Z",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial"
+      },
+      {
+        "type": "event-revealed",
+        "at": "2026-11-10T10:02:00.000Z",
+        "reference": "soc-late-telemetry-v1"
+      },
+      {
+        "type": "revised-submitted",
+        "at": "2026-11-10T10:04:00.000Z",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised"
+      }
+    ],
+    "complete": true,
+    "differences": [
+      {
+        "file": "evidence",
+        "lines": [
+          {
+            "kind": "same",
+            "text": "EVT-001"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-004"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-005"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-008"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-010"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-011"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-001"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-002"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-003"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-004"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-005"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-006"
+          }
+        ]
+      },
+      {
+        "file": "timeline",
+        "lines": [
+          {
+            "kind": "same",
+            "text": "EVT-001"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-008"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-010"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-004"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-011"
+          },
+          {
+            "kind": "same",
+            "text": "EVT-005"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-003"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-004"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-005"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-006"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-001"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-002"
+          }
+        ]
+      },
+      {
+        "file": "notes",
+        "lines": [
+          {
+            "kind": "same",
+            "text": "نص يُعرض حرفيًا: <img src=x onerror=\"window.socInjected=true\">"
+          }
+        ]
+      },
+      {
+        "file": "claims",
+        "lines": [
+          {
+            "kind": "added",
+            "text": "[{\"kind\":\"observation\",\"text\":\"رصدت دخولًا ناجحًا على الجهاز من المصدر نفسه بعد فشل سابق.\",\"evidenceIds\":[\"EVT-001\",\"EVT-004\"]},{\"kind\":\"inference\",\"text\":\"النشاط المصرح لا يفسر المهمة المجدولة؛ يلزم تصعيد النشاط اللاحق للتحقق.\",\"evidenceIds\":[\"NEW-001\",\"NEW-003\",\"NEW-004\"]},{\"kind\":\"assumption\",\"text\":\"نفترض تزامن ساعات المصادر لحين التحقق من إعداداتها وسجل الوقت.\",\"evidenceIds\":[]}]"
+          },
+          {
+            "kind": "removed",
+            "text": "[{\"kind\":\"observation\",\"text\":\"رصدت دخولًا ناجحًا على الجهاز من المصدر نفسه بعد فشل سابق.\",\"evidenceIds\":[\"EVT-001\",\"EVT-004\"]},{\"kind\":\"inference\",\"text\":\"التتابع يستحق التحقق ولا يثبت أن صاحب الحساب نفذ نشاطًا ضارًا.\",\"evidenceIds\":[\"EVT-004\",\"EVT-005\"]},{\"kind\":\"assumption\",\"text\":\"نفترض تزامن ساعات المصادر لحين التحقق من إعداداتها وسجل الوقت.\",\"evidenceIds\":[]}]"
+          }
+        ]
+      },
+      {
+        "file": "scope",
+        "lines": [
+          {
+            "kind": "same",
+            "text": "[{\"host\":\"WS-27\",\"account\":\"lab.noura\",\"basis\":\"observed\",\"evidenceIds\":[\"EVT-004\"]}]"
+          }
+        ]
+      },
+      {
+        "file": "primaryVerdict",
+        "lines": [
+          {
+            "kind": "added",
+            "text": "incident"
+          },
+          {
+            "kind": "removed",
+            "text": "suspicious"
+          }
+        ]
+      },
+      {
+        "file": "backupVerdict",
+        "lines": [
+          {
+            "kind": "added",
+            "text": "benign"
+          },
+          {
+            "kind": "removed",
+            "text": "inconclusive"
+          }
+        ]
+      },
+      {
+        "file": "primaryEvidence",
+        "lines": [
+          {
+            "kind": "added",
+            "text": "NEW-003"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-004"
+          },
+          {
+            "kind": "removed",
+            "text": "EVT-004"
+          },
+          {
+            "kind": "removed",
+            "text": "EVT-005"
+          }
+        ]
+      },
+      {
+        "file": "backupEvidence",
+        "lines": [
+          {
+            "kind": "added",
+            "text": "NEW-002"
+          },
+          {
+            "kind": "removed",
+            "text": "EVT-008"
+          },
+          {
+            "kind": "removed",
+            "text": "EVT-010"
+          },
+          {
+            "kind": "removed",
+            "text": "EVT-011"
+          }
+        ]
+      },
+      {
+        "file": "severity",
+        "lines": [
+          {
+            "kind": "added",
+            "text": "high"
+          },
+          {
+            "kind": "removed",
+            "text": "medium"
+          }
+        ]
+      },
+      {
+        "file": "response",
+        "lines": [
+          {
+            "kind": "same",
+            "text": "أحفظ مراجع الأدلة وأصعّد إلى المحلل المناوب للتحقق من اعتماد النشاط؛ أطلب قرار احتواء متناسبًا من المسؤول وفق إجراءات الفريق."
+          }
+        ]
+      },
+      {
+        "file": "responseEvidence",
+        "lines": [
+          {
+            "kind": "added",
+            "text": "NEW-003"
+          },
+          {
+            "kind": "added",
+            "text": "NEW-004"
+          },
+          {
+            "kind": "removed",
+            "text": "EVT-004"
+          },
+          {
+            "kind": "removed",
+            "text": "EVT-005"
+          }
+        ]
+      },
+      {
+        "file": "missing",
+        "lines": [
+          {
+            "kind": "same",
+            "text": "أحتاج محتوى الملف والتحقق من مالك الجلسة واعتماد التغيير وسياق الوجهة قبل الجزم باختراق أو تسريب."
+          }
+        ]
+      },
+      {
+        "file": "reason",
+        "lines": [
+          {
+            "kind": "added",
+            "text": "رفعت الخطورة بسبب مهمة مجدولة غير مشمولة بالتغيير المعتمد مع جلسة مرتبطة؛ سجلات النسخ الاحتياطي تفسر تنبيهه ولا تفسر النشاط الآخر."
+          },
+          {
+            "kind": "removed",
+            "text": "التتابع الزمني بين الدخول والنشاط يستحق التحقيق؛ سياق المصادقة وتغيير النسخ غير متوفرين ولا يكفي فشل الدخول وحده للجزم."
+          }
+        ]
+      },
+      {
+        "file": "change",
+        "lines": [
+          {
+            "kind": "added",
+            "text": "استبعدت تفسير نشاط جمع الصحة كدليل كافٍ على الاختراق، وراجعت التنبيه الثاني كإيجابية كاذبة وفق التغيير؛ المهمة المجدولة الجديدة رفعت أولوية التصعيد."
+          },
+          {
+            "kind": "removed",
+            "text": ""
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "evidence",
+        "label": "اختيار ثلاثة معرفات سجلات صالحة دون تكرار",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/evidence"
+      },
+      {
+        "id": "timeline-links",
+        "label": "الخط الزمني مرتبط بثلاثة أدلة مختارة على الأقل دون تكرار",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/timeline-links"
+      },
+      {
+        "id": "timeline-order",
+        "label": "ترتيب الخط الزمني حسب وقت الحدث",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/timeline-order"
+      },
+      {
+        "id": "claim-types",
+        "label": "تمييز الملاحظة والاستنتاج والافتراض واكتمال نصوصها",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/claim-types"
+      },
+      {
+        "id": "claim-links",
+        "label": "مراجع الملاحظات والاستنتاجات من الأدلة المختارة",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/claim-links"
+      },
+      {
+        "id": "scope",
+        "label": "الجهاز والحساب ومراجعهما المشتركة موجودة في السجلات",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/scope"
+      },
+      {
+        "id": "primary",
+        "label": "تصنيف ALERT-101 مع سجل مرتبط به",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/primary"
+      },
+      {
+        "id": "backup",
+        "label": "تصنيف ALERT-102 مستقلًا مع سجل مرتبط به",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/backup"
+      },
+      {
+        "id": "decision",
+        "label": "تحديد الخطورة واكتمال تبريرها طولًا",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/decision"
+      },
+      {
+        "id": "response",
+        "label": "اكتمال خطة الاستجابة ووجود مراجع مختارة",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/response"
+      },
+      {
+        "id": "missing",
+        "label": "اكتمال المعلومات الناقصة طولًا",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:initial/missing"
+      },
+      {
+        "id": "evidence",
+        "label": "اختيار ثلاثة معرفات سجلات صالحة دون تكرار",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/evidence"
+      },
+      {
+        "id": "timeline-links",
+        "label": "الخط الزمني مرتبط بثلاثة أدلة مختارة على الأقل دون تكرار",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/timeline-links"
+      },
+      {
+        "id": "timeline-order",
+        "label": "ترتيب الخط الزمني حسب وقت الحدث",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/timeline-order"
+      },
+      {
+        "id": "claim-types",
+        "label": "تمييز الملاحظة والاستنتاج والافتراض واكتمال نصوصها",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/claim-types"
+      },
+      {
+        "id": "claim-links",
+        "label": "مراجع الملاحظات والاستنتاجات من الأدلة المختارة",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/claim-links"
+      },
+      {
+        "id": "scope",
+        "label": "الجهاز والحساب ومراجعهما المشتركة موجودة في السجلات",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/scope"
+      },
+      {
+        "id": "primary",
+        "label": "تصنيف ALERT-101 مع سجل مرتبط به",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/primary"
+      },
+      {
+        "id": "backup",
+        "label": "تصنيف ALERT-102 مستقلًا مع سجل مرتبط به",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/backup"
+      },
+      {
+        "id": "decision",
+        "label": "تحديد الخطورة واكتمال تبريرها طولًا",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/decision"
+      },
+      {
+        "id": "response",
+        "label": "اكتمال خطة الاستجابة ووجود مراجع مختارة",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/response"
+      },
+      {
+        "id": "missing",
+        "label": "اكتمال المعلومات الناقصة طولًا",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/missing"
+      },
+      {
+        "id": "revision",
+        "label": "تفسير مراجعة القرار وربطه بسجل جديد",
+        "passed": true,
+        "detail": "استوفى الشرط البنيوي المعلن؛ جودة المعنى والقرار تحتاج مراجعة بشرية.",
+        "reference": "29e864d8-e5f6-47bd-a790-848dfe3e042e:revised/revision"
+      }
+    ],
+    "draft": null,
+    "sourceData": [
+      {
+        "stage": "initial",
+        "events": [
+          {
+            "id": "EVT-001",
+            "time": "2026-11-10T09:00:02Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "فشل تسجيل دخول بعيد؛ كلمة مرور غير صحيحة.",
+            "fields": {
+              "sourceIp": "192.0.2.44",
+              "destinationIp": "192.0.2.27",
+              "logonType": "10",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A",
+              "domain": "RIWAQ-LAB"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-002",
+            "time": "2026-11-10T09:00:05Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "محاولة دخول بعيد ثانية لم تنجح.",
+            "fields": {
+              "sourceIp": "192.0.2.44",
+              "logonType": "10",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-003",
+            "time": "2026-11-10T09:00:11Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "محاولة دخول بعيد ثالثة لم تنجح.",
+            "fields": {
+              "sourceIp": "192.0.2.44",
+              "logonType": "10",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-004",
+            "time": "2026-11-10T09:01:12Z",
+            "source": "Windows Security",
+            "type": "4624",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "دخول بعيد ناجح للحساب نفسه؛ المصدر الظاهر نفسه.",
+            "fields": {
+              "sourceIp": "192.0.2.44",
+              "logonType": "10",
+              "logonId": "0x7A31",
+              "authentication": "Negotiate"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-005",
+            "time": "2026-11-10T09:02:00Z",
+            "source": "EDR",
+            "type": "process-start",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "بدأ PowerShell سكربت فحص من ProgramData؛ لا يتوفر اعتماد التغيير بعد.",
+            "fields": {
+              "processId": "6032",
+              "parent": "explorer.exe",
+              "image": "powershell.exe",
+              "commandLine": "powershell.exe -NoProfile -File C:\\ProgramData\\Riwaq\\collect-health.ps1",
+              "logonId": "0x7A31",
+              "hashLabel": "SYNTHETIC-HASH-HEALTH-01",
+              "signature": "لم تصل نتيجة التحقق بعد"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-006",
+            "time": "2026-11-10T09:02:05Z",
+            "source": "DNS",
+            "type": "dns-query",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "استعلام اسم من عملية الفحص؛ الاسم وحده لا يثبت الضرر.",
+            "fields": {
+              "clientIp": "192.0.2.27",
+              "processId": "6032",
+              "query": "health-cache.example",
+              "answer": "198.51.100.77"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-007",
+            "time": "2026-11-10T09:02:06Z",
+            "source": "Firewall",
+            "type": "connection-allowed",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "اتصال TCP/443 مسموح إلى وجهة الاستعلام.",
+            "fields": {
+              "sourceIp": "192.0.2.27",
+              "destinationIp": "198.51.100.77",
+              "destinationPort": "443",
+              "protocol": "TCP",
+              "bytesOut": "2048",
+              "observer": "FW-LAB",
+              "contentInspection": "غير متاح"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-008",
+            "time": "2026-11-10T09:00:03Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "BKP-02",
+            "account": "svc.backup",
+            "summary": "فشل دخول شبكة لحساب خدمة النسخ الاحتياطي.",
+            "fields": {
+              "sourceIp": "192.0.2.30",
+              "logonType": "3",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A",
+              "job": "backup-nightly"
+            },
+            "alert": "ALERT-102",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-009",
+            "time": "2026-11-10T09:00:33Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "BKP-02",
+            "account": "svc.backup",
+            "summary": "أعاد عامل النسخ محاولة الدخول.",
+            "fields": {
+              "sourceIp": "192.0.2.30",
+              "logonType": "3",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A"
+            },
+            "alert": "ALERT-102",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-010",
+            "time": "2026-11-10T09:01:03Z",
+            "source": "Windows Security",
+            "type": "4624",
+            "host": "BKP-02",
+            "account": "svc.backup",
+            "summary": "دخول شبكة ناجح، مختلف عن جلسة WS-27.",
+            "fields": {
+              "sourceIp": "192.0.2.30",
+              "logonType": "3",
+              "logonId": "0xB102"
+            },
+            "alert": "ALERT-102",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-011",
+            "time": "2026-11-10T09:01:20Z",
+            "source": "EDR",
+            "type": "process-start",
+            "host": "BKP-02",
+            "account": "svc.backup",
+            "summary": "عامل نسخ احتياطي معروف بدأ عمله اليومي.",
+            "fields": {
+              "image": "backup-agent.exe",
+              "processId": "4100",
+              "publisher": "Riwaq Lab Software",
+              "job": "backup-nightly",
+              "logonId": "0xB102"
+            },
+            "alert": "ALERT-102",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-012",
+            "time": "2026-11-10T09:00:40Z",
+            "source": "DNS",
+            "type": "dns-query",
+            "host": "WS-14",
+            "account": "lab.sami",
+            "summary": "استعلام من متصفح جهاز آخر.",
+            "fields": {
+              "query": "news.example",
+              "answer": "203.0.113.20",
+              "clientIp": "192.0.2.14"
+            },
+            "alert": "baseline",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-013",
+            "time": "2026-11-10T09:00:41Z",
+            "source": "Firewall",
+            "type": "connection-allowed",
+            "host": "WS-14",
+            "account": "lab.sami",
+            "summary": "اتصال متصفح جهاز آخر؛ لا ربط جلسة مع WS-27.",
+            "fields": {
+              "sourceIp": "192.0.2.14",
+              "destinationIp": "203.0.113.20",
+              "destinationPort": "443",
+              "observer": "FW-LAB"
+            },
+            "alert": "baseline",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-014",
+            "time": "2026-11-10T09:02:20Z",
+            "source": "EDR",
+            "type": "agent-health",
+            "host": "WS-14",
+            "account": "SYSTEM",
+            "summary": "نبضة حالة طبيعية لوكيل الحماية.",
+            "fields": {
+              "state": "healthy",
+              "agent": "EDR-LAB"
+            },
+            "alert": "baseline",
+            "recordKind": "event"
+          }
+        ]
+      },
+      {
+        "stage": "revised",
+        "events": [
+          {
+            "id": "EVT-001",
+            "time": "2026-11-10T09:00:02Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "فشل تسجيل دخول بعيد؛ كلمة مرور غير صحيحة.",
+            "fields": {
+              "sourceIp": "192.0.2.44",
+              "destinationIp": "192.0.2.27",
+              "logonType": "10",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A",
+              "domain": "RIWAQ-LAB"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-002",
+            "time": "2026-11-10T09:00:05Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "محاولة دخول بعيد ثانية لم تنجح.",
+            "fields": {
+              "sourceIp": "192.0.2.44",
+              "logonType": "10",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-003",
+            "time": "2026-11-10T09:00:11Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "محاولة دخول بعيد ثالثة لم تنجح.",
+            "fields": {
+              "sourceIp": "192.0.2.44",
+              "logonType": "10",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-004",
+            "time": "2026-11-10T09:01:12Z",
+            "source": "Windows Security",
+            "type": "4624",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "دخول بعيد ناجح للحساب نفسه؛ المصدر الظاهر نفسه.",
+            "fields": {
+              "sourceIp": "192.0.2.44",
+              "logonType": "10",
+              "logonId": "0x7A31",
+              "authentication": "Negotiate"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-005",
+            "time": "2026-11-10T09:02:00Z",
+            "source": "EDR",
+            "type": "process-start",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "بدأ PowerShell سكربت فحص من ProgramData؛ لا يتوفر اعتماد التغيير بعد.",
+            "fields": {
+              "processId": "6032",
+              "parent": "explorer.exe",
+              "image": "powershell.exe",
+              "commandLine": "powershell.exe -NoProfile -File C:\\ProgramData\\Riwaq\\collect-health.ps1",
+              "logonId": "0x7A31",
+              "hashLabel": "SYNTHETIC-HASH-HEALTH-01",
+              "signature": "لم تصل نتيجة التحقق بعد"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-006",
+            "time": "2026-11-10T09:02:05Z",
+            "source": "DNS",
+            "type": "dns-query",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "استعلام اسم من عملية الفحص؛ الاسم وحده لا يثبت الضرر.",
+            "fields": {
+              "clientIp": "192.0.2.27",
+              "processId": "6032",
+              "query": "health-cache.example",
+              "answer": "198.51.100.77"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-007",
+            "time": "2026-11-10T09:02:06Z",
+            "source": "Firewall",
+            "type": "connection-allowed",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "اتصال TCP/443 مسموح إلى وجهة الاستعلام.",
+            "fields": {
+              "sourceIp": "192.0.2.27",
+              "destinationIp": "198.51.100.77",
+              "destinationPort": "443",
+              "protocol": "TCP",
+              "bytesOut": "2048",
+              "observer": "FW-LAB",
+              "contentInspection": "غير متاح"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-008",
+            "time": "2026-11-10T09:00:03Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "BKP-02",
+            "account": "svc.backup",
+            "summary": "فشل دخول شبكة لحساب خدمة النسخ الاحتياطي.",
+            "fields": {
+              "sourceIp": "192.0.2.30",
+              "logonType": "3",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A",
+              "job": "backup-nightly"
+            },
+            "alert": "ALERT-102",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-009",
+            "time": "2026-11-10T09:00:33Z",
+            "source": "Windows Security",
+            "type": "4625",
+            "host": "BKP-02",
+            "account": "svc.backup",
+            "summary": "أعاد عامل النسخ محاولة الدخول.",
+            "fields": {
+              "sourceIp": "192.0.2.30",
+              "logonType": "3",
+              "status": "0xC000006D",
+              "subStatus": "0xC000006A"
+            },
+            "alert": "ALERT-102",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-010",
+            "time": "2026-11-10T09:01:03Z",
+            "source": "Windows Security",
+            "type": "4624",
+            "host": "BKP-02",
+            "account": "svc.backup",
+            "summary": "دخول شبكة ناجح، مختلف عن جلسة WS-27.",
+            "fields": {
+              "sourceIp": "192.0.2.30",
+              "logonType": "3",
+              "logonId": "0xB102"
+            },
+            "alert": "ALERT-102",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-011",
+            "time": "2026-11-10T09:01:20Z",
+            "source": "EDR",
+            "type": "process-start",
+            "host": "BKP-02",
+            "account": "svc.backup",
+            "summary": "عامل نسخ احتياطي معروف بدأ عمله اليومي.",
+            "fields": {
+              "image": "backup-agent.exe",
+              "processId": "4100",
+              "publisher": "Riwaq Lab Software",
+              "job": "backup-nightly",
+              "logonId": "0xB102"
+            },
+            "alert": "ALERT-102",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-012",
+            "time": "2026-11-10T09:00:40Z",
+            "source": "DNS",
+            "type": "dns-query",
+            "host": "WS-14",
+            "account": "lab.sami",
+            "summary": "استعلام من متصفح جهاز آخر.",
+            "fields": {
+              "query": "news.example",
+              "answer": "203.0.113.20",
+              "clientIp": "192.0.2.14"
+            },
+            "alert": "baseline",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-013",
+            "time": "2026-11-10T09:00:41Z",
+            "source": "Firewall",
+            "type": "connection-allowed",
+            "host": "WS-14",
+            "account": "lab.sami",
+            "summary": "اتصال متصفح جهاز آخر؛ لا ربط جلسة مع WS-27.",
+            "fields": {
+              "sourceIp": "192.0.2.14",
+              "destinationIp": "203.0.113.20",
+              "destinationPort": "443",
+              "observer": "FW-LAB"
+            },
+            "alert": "baseline",
+            "recordKind": "event"
+          },
+          {
+            "id": "EVT-014",
+            "time": "2026-11-10T09:02:20Z",
+            "source": "EDR",
+            "type": "agent-health",
+            "host": "WS-14",
+            "account": "SYSTEM",
+            "summary": "نبضة حالة طبيعية لوكيل الحماية.",
+            "fields": {
+              "state": "healthy",
+              "agent": "EDR-LAB"
+            },
+            "alert": "baseline",
+            "recordKind": "event"
+          },
+          {
+            "id": "NEW-001",
+            "time": "2026-11-10T09:07:00Z",
+            "source": "EDR",
+            "type": "investigation-context",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "تحقق فريق الدعم: جلسة 0x7A31 معتمدة تحت CHG-104، و192.0.2.44 بوابة VPN مشتركة. فشل كلمة المرور لا يحدد الشخص وحده.",
+            "fields": {
+              "ticket": "CHG-104",
+              "mfa": "أُكد نجاح MFA للجلسة من فريق الهوية",
+              "approvedActivity": "collect-health.ps1 فقط",
+              "processId": "6032",
+              "hashLabel": "SYNTHETIC-HASH-HEALTH-01",
+              "signature": "توقيع مختبر معتمد؛ البصمة تطابق السكربت المصرح"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "context"
+          },
+          {
+            "id": "NEW-002",
+            "time": "2026-11-10T09:07:10Z",
+            "source": "EDR",
+            "type": "investigation-context",
+            "host": "BKP-02",
+            "account": "svc.backup",
+            "summary": "أكد مسؤول النسخ تبديل سر الخدمة قبل الفشل، وتطابق المهمة اليومية مع CHG-105. لا علاقة جلسة أو جهاز بتنبيه WS-27 وفق المتاح.",
+            "fields": {
+              "ticket": "CHG-105",
+              "job": "backup-nightly",
+              "logonId": "0xB102",
+              "ownerVerified": "فريق النسخ الاحتياطي"
+            },
+            "alert": "ALERT-102",
+            "recordKind": "context"
+          },
+          {
+            "id": "NEW-003",
+            "time": "2026-11-10T09:03:10Z",
+            "source": "Windows Security",
+            "type": "4698",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "وصل سجل متأخر لإنشاء مهمة مجدولة باسم CacheUpdate في الجلسة 0x7A31؛ غير مشمولة بنطاق CHG-104.",
+            "fields": {
+              "subjectLogonId": "0x7A31",
+              "taskName": "\\Riwaq\\CacheUpdate",
+              "taskAction": "wscript.exe C:\\Users\\lab.noura\\AppData\\Roaming\\Cache\\update.vbs",
+              "changeCoverage": "غير مشمولة بـ CHG-104",
+              "ingestion": "وصلت الدفعة متأخرة؛ رتب حسب وقت الحدث"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "NEW-004",
+            "time": "2026-11-10T09:03:12Z",
+            "source": "EDR",
+            "type": "process-start",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "بدأ wscript من مجلد المستخدم؛ مختلف عن PowerShell المعتمد.",
+            "fields": {
+              "image": "wscript.exe",
+              "processId": "7216",
+              "parent": "taskeng.exe",
+              "commandLine": "wscript.exe C:\\Users\\lab.noura\\AppData\\Roaming\\Cache\\update.vbs",
+              "logonId": "0x7A31",
+              "signature": "لا توقيع موثوق للسكربت؛ محتواه غير متاح"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "NEW-005",
+            "time": "2026-11-10T09:03:15Z",
+            "source": "DNS",
+            "type": "dns-query",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "استعلام من العملية 7216 إلى اسم لم يظهر في الدفعة الأولى.",
+            "fields": {
+              "processId": "7216",
+              "query": "sync-gateway.example",
+              "answer": "203.0.113.90",
+              "clientIp": "192.0.2.27",
+              "reputation": "لم تُقدم بيانات سمعة"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          },
+          {
+            "id": "NEW-006",
+            "time": "2026-11-10T09:03:16Z",
+            "source": "Firewall",
+            "type": "connection-allowed",
+            "host": "WS-27",
+            "account": "lab.noura",
+            "summary": "اتصال مسموح يطابق عنوان الاستعلام الجديد؛ حجم النقل لا يثبت تسريب بيانات.",
+            "fields": {
+              "sourceIp": "192.0.2.27",
+              "destinationIp": "203.0.113.90",
+              "destinationPort": "443",
+              "bytesOut": "4096",
+              "observer": "FW-LAB",
+              "contentInspection": "غير متاح"
+            },
+            "alert": "ALERT-101",
+            "recordKind": "event"
+          }
+        ]
+      }
+    ],
+    "investigations": [
+      {
+        "stage": "initial",
+        "files": {
+          "evidence": "EVT-001\nEVT-004\nEVT-005\nEVT-008\nEVT-010\nEVT-011",
+          "timeline": "EVT-001\nEVT-008\nEVT-010\nEVT-004\nEVT-011\nEVT-005",
+          "notes": "نص يُعرض حرفيًا: <img src=x onerror=\"window.socInjected=true\">",
+          "claims": "[{\"kind\":\"observation\",\"text\":\"رصدت دخولًا ناجحًا على الجهاز من المصدر نفسه بعد فشل سابق.\",\"evidenceIds\":[\"EVT-001\",\"EVT-004\"]},{\"kind\":\"inference\",\"text\":\"التتابع يستحق التحقق ولا يثبت أن صاحب الحساب نفذ نشاطًا ضارًا.\",\"evidenceIds\":[\"EVT-004\",\"EVT-005\"]},{\"kind\":\"assumption\",\"text\":\"نفترض تزامن ساعات المصادر لحين التحقق من إعداداتها وسجل الوقت.\",\"evidenceIds\":[]}]",
+          "scope": "[{\"host\":\"WS-27\",\"account\":\"lab.noura\",\"basis\":\"observed\",\"evidenceIds\":[\"EVT-004\"]}]",
+          "primaryVerdict": "suspicious",
+          "backupVerdict": "inconclusive",
+          "primaryEvidence": "EVT-004\nEVT-005",
+          "backupEvidence": "EVT-008\nEVT-010\nEVT-011",
+          "severity": "medium",
+          "response": "أحفظ مراجع الأدلة وأصعّد إلى المحلل المناوب للتحقق من اعتماد النشاط؛ أطلب قرار احتواء متناسبًا من المسؤول وفق إجراءات الفريق.",
+          "responseEvidence": "EVT-004\nEVT-005",
+          "missing": "أحتاج محتوى الملف والتحقق من مالك الجلسة واعتماد التغيير وسياق الوجهة قبل الجزم باختراق أو تسريب.",
+          "reason": "التتابع الزمني بين الدخول والنشاط يستحق التحقيق؛ سياق المصادقة وتغيير النسخ غير متوفرين ولا يكفي فشل الدخول وحده للجزم.",
+          "change": ""
+        },
+        "evidence": [
+          "EVT-001",
+          "EVT-004",
+          "EVT-005",
+          "EVT-008",
+          "EVT-010",
+          "EVT-011"
+        ],
+        "timeline": [
+          "EVT-001",
+          "EVT-008",
+          "EVT-010",
+          "EVT-004",
+          "EVT-011",
+          "EVT-005"
+        ],
+        "claims": [
+          {
+            "kind": "observation",
+            "text": "رصدت دخولًا ناجحًا على الجهاز من المصدر نفسه بعد فشل سابق.",
+            "evidenceIds": [
+              "EVT-001",
+              "EVT-004"
+            ]
+          },
+          {
+            "kind": "inference",
+            "text": "التتابع يستحق التحقق ولا يثبت أن صاحب الحساب نفذ نشاطًا ضارًا.",
+            "evidenceIds": [
+              "EVT-004",
+              "EVT-005"
+            ]
+          },
+          {
+            "kind": "assumption",
+            "text": "نفترض تزامن ساعات المصادر لحين التحقق من إعداداتها وسجل الوقت.",
+            "evidenceIds": []
+          }
+        ],
+        "scope": [
+          {
+            "host": "WS-27",
+            "account": "lab.noura",
+            "basis": "observed",
+            "evidenceIds": [
+              "EVT-004"
+            ]
+          }
+        ],
+        "eventReferences": [
+          {
+            "id": "EVT-001",
+            "reference": "burhan:soc-triage:v1/EVT-001",
+            "record": {
+              "id": "EVT-001",
+              "time": "2026-11-10T09:00:02Z",
+              "source": "Windows Security",
+              "type": "4625",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "فشل تسجيل دخول بعيد؛ كلمة مرور غير صحيحة.",
+              "fields": {
+                "sourceIp": "192.0.2.44",
+                "destinationIp": "192.0.2.27",
+                "logonType": "10",
+                "status": "0xC000006D",
+                "subStatus": "0xC000006A",
+                "domain": "RIWAQ-LAB"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-004",
+            "reference": "burhan:soc-triage:v1/EVT-004",
+            "record": {
+              "id": "EVT-004",
+              "time": "2026-11-10T09:01:12Z",
+              "source": "Windows Security",
+              "type": "4624",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "دخول بعيد ناجح للحساب نفسه؛ المصدر الظاهر نفسه.",
+              "fields": {
+                "sourceIp": "192.0.2.44",
+                "logonType": "10",
+                "logonId": "0x7A31",
+                "authentication": "Negotiate"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-005",
+            "reference": "burhan:soc-triage:v1/EVT-005",
+            "record": {
+              "id": "EVT-005",
+              "time": "2026-11-10T09:02:00Z",
+              "source": "EDR",
+              "type": "process-start",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "بدأ PowerShell سكربت فحص من ProgramData؛ لا يتوفر اعتماد التغيير بعد.",
+              "fields": {
+                "processId": "6032",
+                "parent": "explorer.exe",
+                "image": "powershell.exe",
+                "commandLine": "powershell.exe -NoProfile -File C:\\ProgramData\\Riwaq\\collect-health.ps1",
+                "logonId": "0x7A31",
+                "hashLabel": "SYNTHETIC-HASH-HEALTH-01",
+                "signature": "لم تصل نتيجة التحقق بعد"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-008",
+            "reference": "burhan:soc-triage:v1/EVT-008",
+            "record": {
+              "id": "EVT-008",
+              "time": "2026-11-10T09:00:03Z",
+              "source": "Windows Security",
+              "type": "4625",
+              "host": "BKP-02",
+              "account": "svc.backup",
+              "summary": "فشل دخول شبكة لحساب خدمة النسخ الاحتياطي.",
+              "fields": {
+                "sourceIp": "192.0.2.30",
+                "logonType": "3",
+                "status": "0xC000006D",
+                "subStatus": "0xC000006A",
+                "job": "backup-nightly"
+              },
+              "alert": "ALERT-102",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-010",
+            "reference": "burhan:soc-triage:v1/EVT-010",
+            "record": {
+              "id": "EVT-010",
+              "time": "2026-11-10T09:01:03Z",
+              "source": "Windows Security",
+              "type": "4624",
+              "host": "BKP-02",
+              "account": "svc.backup",
+              "summary": "دخول شبكة ناجح، مختلف عن جلسة WS-27.",
+              "fields": {
+                "sourceIp": "192.0.2.30",
+                "logonType": "3",
+                "logonId": "0xB102"
+              },
+              "alert": "ALERT-102",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-011",
+            "reference": "burhan:soc-triage:v1/EVT-011",
+            "record": {
+              "id": "EVT-011",
+              "time": "2026-11-10T09:01:20Z",
+              "source": "EDR",
+              "type": "process-start",
+              "host": "BKP-02",
+              "account": "svc.backup",
+              "summary": "عامل نسخ احتياطي معروف بدأ عمله اليومي.",
+              "fields": {
+                "image": "backup-agent.exe",
+                "processId": "4100",
+                "publisher": "Riwaq Lab Software",
+                "job": "backup-nightly",
+                "logonId": "0xB102"
+              },
+              "alert": "ALERT-102",
+              "recordKind": "event"
+            }
+          }
+        ]
+      },
+      {
+        "stage": "revised",
+        "files": {
+          "evidence": "EVT-001\nEVT-004\nEVT-005\nEVT-008\nEVT-010\nEVT-011\nNEW-001\nNEW-002\nNEW-003\nNEW-004\nNEW-005\nNEW-006",
+          "timeline": "EVT-001\nEVT-008\nEVT-010\nEVT-004\nEVT-011\nEVT-005\nNEW-003\nNEW-004\nNEW-005\nNEW-006\nNEW-001\nNEW-002",
+          "notes": "نص يُعرض حرفيًا: <img src=x onerror=\"window.socInjected=true\">",
+          "claims": "[{\"kind\":\"observation\",\"text\":\"رصدت دخولًا ناجحًا على الجهاز من المصدر نفسه بعد فشل سابق.\",\"evidenceIds\":[\"EVT-001\",\"EVT-004\"]},{\"kind\":\"inference\",\"text\":\"النشاط المصرح لا يفسر المهمة المجدولة؛ يلزم تصعيد النشاط اللاحق للتحقق.\",\"evidenceIds\":[\"NEW-001\",\"NEW-003\",\"NEW-004\"]},{\"kind\":\"assumption\",\"text\":\"نفترض تزامن ساعات المصادر لحين التحقق من إعداداتها وسجل الوقت.\",\"evidenceIds\":[]}]",
+          "scope": "[{\"host\":\"WS-27\",\"account\":\"lab.noura\",\"basis\":\"observed\",\"evidenceIds\":[\"EVT-004\"]}]",
+          "primaryVerdict": "incident",
+          "backupVerdict": "benign",
+          "primaryEvidence": "NEW-003\nNEW-004",
+          "backupEvidence": "NEW-002",
+          "severity": "high",
+          "response": "أحفظ مراجع الأدلة وأصعّد إلى المحلل المناوب للتحقق من اعتماد النشاط؛ أطلب قرار احتواء متناسبًا من المسؤول وفق إجراءات الفريق.",
+          "responseEvidence": "NEW-003\nNEW-004",
+          "missing": "أحتاج محتوى الملف والتحقق من مالك الجلسة واعتماد التغيير وسياق الوجهة قبل الجزم باختراق أو تسريب.",
+          "reason": "رفعت الخطورة بسبب مهمة مجدولة غير مشمولة بالتغيير المعتمد مع جلسة مرتبطة؛ سجلات النسخ الاحتياطي تفسر تنبيهه ولا تفسر النشاط الآخر.",
+          "change": "استبعدت تفسير نشاط جمع الصحة كدليل كافٍ على الاختراق، وراجعت التنبيه الثاني كإيجابية كاذبة وفق التغيير؛ المهمة المجدولة الجديدة رفعت أولوية التصعيد."
+        },
+        "evidence": [
+          "EVT-001",
+          "EVT-004",
+          "EVT-005",
+          "EVT-008",
+          "EVT-010",
+          "EVT-011",
+          "NEW-001",
+          "NEW-002",
+          "NEW-003",
+          "NEW-004",
+          "NEW-005",
+          "NEW-006"
+        ],
+        "timeline": [
+          "EVT-001",
+          "EVT-008",
+          "EVT-010",
+          "EVT-004",
+          "EVT-011",
+          "EVT-005",
+          "NEW-003",
+          "NEW-004",
+          "NEW-005",
+          "NEW-006",
+          "NEW-001",
+          "NEW-002"
+        ],
+        "claims": [
+          {
+            "kind": "observation",
+            "text": "رصدت دخولًا ناجحًا على الجهاز من المصدر نفسه بعد فشل سابق.",
+            "evidenceIds": [
+              "EVT-001",
+              "EVT-004"
+            ]
+          },
+          {
+            "kind": "inference",
+            "text": "النشاط المصرح لا يفسر المهمة المجدولة؛ يلزم تصعيد النشاط اللاحق للتحقق.",
+            "evidenceIds": [
+              "NEW-001",
+              "NEW-003",
+              "NEW-004"
+            ]
+          },
+          {
+            "kind": "assumption",
+            "text": "نفترض تزامن ساعات المصادر لحين التحقق من إعداداتها وسجل الوقت.",
+            "evidenceIds": []
+          }
+        ],
+        "scope": [
+          {
+            "host": "WS-27",
+            "account": "lab.noura",
+            "basis": "observed",
+            "evidenceIds": [
+              "EVT-004"
+            ]
+          }
+        ],
+        "eventReferences": [
+          {
+            "id": "EVT-001",
+            "reference": "burhan:soc-triage:v1/EVT-001",
+            "record": {
+              "id": "EVT-001",
+              "time": "2026-11-10T09:00:02Z",
+              "source": "Windows Security",
+              "type": "4625",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "فشل تسجيل دخول بعيد؛ كلمة مرور غير صحيحة.",
+              "fields": {
+                "sourceIp": "192.0.2.44",
+                "destinationIp": "192.0.2.27",
+                "logonType": "10",
+                "status": "0xC000006D",
+                "subStatus": "0xC000006A",
+                "domain": "RIWAQ-LAB"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-004",
+            "reference": "burhan:soc-triage:v1/EVT-004",
+            "record": {
+              "id": "EVT-004",
+              "time": "2026-11-10T09:01:12Z",
+              "source": "Windows Security",
+              "type": "4624",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "دخول بعيد ناجح للحساب نفسه؛ المصدر الظاهر نفسه.",
+              "fields": {
+                "sourceIp": "192.0.2.44",
+                "logonType": "10",
+                "logonId": "0x7A31",
+                "authentication": "Negotiate"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-005",
+            "reference": "burhan:soc-triage:v1/EVT-005",
+            "record": {
+              "id": "EVT-005",
+              "time": "2026-11-10T09:02:00Z",
+              "source": "EDR",
+              "type": "process-start",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "بدأ PowerShell سكربت فحص من ProgramData؛ لا يتوفر اعتماد التغيير بعد.",
+              "fields": {
+                "processId": "6032",
+                "parent": "explorer.exe",
+                "image": "powershell.exe",
+                "commandLine": "powershell.exe -NoProfile -File C:\\ProgramData\\Riwaq\\collect-health.ps1",
+                "logonId": "0x7A31",
+                "hashLabel": "SYNTHETIC-HASH-HEALTH-01",
+                "signature": "لم تصل نتيجة التحقق بعد"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-008",
+            "reference": "burhan:soc-triage:v1/EVT-008",
+            "record": {
+              "id": "EVT-008",
+              "time": "2026-11-10T09:00:03Z",
+              "source": "Windows Security",
+              "type": "4625",
+              "host": "BKP-02",
+              "account": "svc.backup",
+              "summary": "فشل دخول شبكة لحساب خدمة النسخ الاحتياطي.",
+              "fields": {
+                "sourceIp": "192.0.2.30",
+                "logonType": "3",
+                "status": "0xC000006D",
+                "subStatus": "0xC000006A",
+                "job": "backup-nightly"
+              },
+              "alert": "ALERT-102",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-010",
+            "reference": "burhan:soc-triage:v1/EVT-010",
+            "record": {
+              "id": "EVT-010",
+              "time": "2026-11-10T09:01:03Z",
+              "source": "Windows Security",
+              "type": "4624",
+              "host": "BKP-02",
+              "account": "svc.backup",
+              "summary": "دخول شبكة ناجح، مختلف عن جلسة WS-27.",
+              "fields": {
+                "sourceIp": "192.0.2.30",
+                "logonType": "3",
+                "logonId": "0xB102"
+              },
+              "alert": "ALERT-102",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "EVT-011",
+            "reference": "burhan:soc-triage:v1/EVT-011",
+            "record": {
+              "id": "EVT-011",
+              "time": "2026-11-10T09:01:20Z",
+              "source": "EDR",
+              "type": "process-start",
+              "host": "BKP-02",
+              "account": "svc.backup",
+              "summary": "عامل نسخ احتياطي معروف بدأ عمله اليومي.",
+              "fields": {
+                "image": "backup-agent.exe",
+                "processId": "4100",
+                "publisher": "Riwaq Lab Software",
+                "job": "backup-nightly",
+                "logonId": "0xB102"
+              },
+              "alert": "ALERT-102",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "NEW-001",
+            "reference": "burhan:soc-triage:v1/NEW-001",
+            "record": {
+              "id": "NEW-001",
+              "time": "2026-11-10T09:07:00Z",
+              "source": "EDR",
+              "type": "investigation-context",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "تحقق فريق الدعم: جلسة 0x7A31 معتمدة تحت CHG-104، و192.0.2.44 بوابة VPN مشتركة. فشل كلمة المرور لا يحدد الشخص وحده.",
+              "fields": {
+                "ticket": "CHG-104",
+                "mfa": "أُكد نجاح MFA للجلسة من فريق الهوية",
+                "approvedActivity": "collect-health.ps1 فقط",
+                "processId": "6032",
+                "hashLabel": "SYNTHETIC-HASH-HEALTH-01",
+                "signature": "توقيع مختبر معتمد؛ البصمة تطابق السكربت المصرح"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "context"
+            }
+          },
+          {
+            "id": "NEW-002",
+            "reference": "burhan:soc-triage:v1/NEW-002",
+            "record": {
+              "id": "NEW-002",
+              "time": "2026-11-10T09:07:10Z",
+              "source": "EDR",
+              "type": "investigation-context",
+              "host": "BKP-02",
+              "account": "svc.backup",
+              "summary": "أكد مسؤول النسخ تبديل سر الخدمة قبل الفشل، وتطابق المهمة اليومية مع CHG-105. لا علاقة جلسة أو جهاز بتنبيه WS-27 وفق المتاح.",
+              "fields": {
+                "ticket": "CHG-105",
+                "job": "backup-nightly",
+                "logonId": "0xB102",
+                "ownerVerified": "فريق النسخ الاحتياطي"
+              },
+              "alert": "ALERT-102",
+              "recordKind": "context"
+            }
+          },
+          {
+            "id": "NEW-003",
+            "reference": "burhan:soc-triage:v1/NEW-003",
+            "record": {
+              "id": "NEW-003",
+              "time": "2026-11-10T09:03:10Z",
+              "source": "Windows Security",
+              "type": "4698",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "وصل سجل متأخر لإنشاء مهمة مجدولة باسم CacheUpdate في الجلسة 0x7A31؛ غير مشمولة بنطاق CHG-104.",
+              "fields": {
+                "subjectLogonId": "0x7A31",
+                "taskName": "\\Riwaq\\CacheUpdate",
+                "taskAction": "wscript.exe C:\\Users\\lab.noura\\AppData\\Roaming\\Cache\\update.vbs",
+                "changeCoverage": "غير مشمولة بـ CHG-104",
+                "ingestion": "وصلت الدفعة متأخرة؛ رتب حسب وقت الحدث"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "NEW-004",
+            "reference": "burhan:soc-triage:v1/NEW-004",
+            "record": {
+              "id": "NEW-004",
+              "time": "2026-11-10T09:03:12Z",
+              "source": "EDR",
+              "type": "process-start",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "بدأ wscript من مجلد المستخدم؛ مختلف عن PowerShell المعتمد.",
+              "fields": {
+                "image": "wscript.exe",
+                "processId": "7216",
+                "parent": "taskeng.exe",
+                "commandLine": "wscript.exe C:\\Users\\lab.noura\\AppData\\Roaming\\Cache\\update.vbs",
+                "logonId": "0x7A31",
+                "signature": "لا توقيع موثوق للسكربت؛ محتواه غير متاح"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "NEW-005",
+            "reference": "burhan:soc-triage:v1/NEW-005",
+            "record": {
+              "id": "NEW-005",
+              "time": "2026-11-10T09:03:15Z",
+              "source": "DNS",
+              "type": "dns-query",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "استعلام من العملية 7216 إلى اسم لم يظهر في الدفعة الأولى.",
+              "fields": {
+                "processId": "7216",
+                "query": "sync-gateway.example",
+                "answer": "203.0.113.90",
+                "clientIp": "192.0.2.27",
+                "reputation": "لم تُقدم بيانات سمعة"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          },
+          {
+            "id": "NEW-006",
+            "reference": "burhan:soc-triage:v1/NEW-006",
+            "record": {
+              "id": "NEW-006",
+              "time": "2026-11-10T09:03:16Z",
+              "source": "Firewall",
+              "type": "connection-allowed",
+              "host": "WS-27",
+              "account": "lab.noura",
+              "summary": "اتصال مسموح يطابق عنوان الاستعلام الجديد؛ حجم النقل لا يثبت تسريب بيانات.",
+              "fields": {
+                "sourceIp": "192.0.2.27",
+                "destinationIp": "203.0.113.90",
+                "destinationPort": "443",
+                "bytesOut": "4096",
+                "observer": "FW-LAB",
+                "contentInspection": "غير متاح"
+              },
+              "alert": "ALERT-101",
+              "recordKind": "event"
+            }
+          }
+        ]
+      }
+    ],
+    "decisionChange": {
+      "severity": {
+        "before": "medium",
+        "after": "high"
+      },
+      "primary": {
+        "before": "suspicious",
+        "after": "incident"
+      },
+      "backup": {
+        "before": "inconclusive",
+        "after": "benign"
+      },
+      "addedEvidence": [
+        "NEW-001",
+        "NEW-002",
+        "NEW-003",
+        "NEW-004",
+        "NEW-005",
+        "NEW-006"
+      ],
+      "removedEvidence": []
+    },
+    "reportChecks": [
+      {
+        "id": "versions",
+        "label": "وجود نسختين مستقلتين",
+        "passed": true
+      },
+      {
+        "id": "checks",
+        "label": "إعادة حساب الفحوص من النسخ المسجلة",
+        "passed": true
+      }
+    ],
+    "humanReview": {
+      "status": "required",
+      "automaticSemanticReview": "not-implemented",
+      "criteria": [
+        "دقة ربط الجلسات والعمليات ومناقشة البدائل",
+        "تجنب الإيجابيات الكاذبة والتمييز بين ما رُصد وما استُنتج",
+        "تناسب الخطورة والاحتواء والتصعيد مع الأدلة ودور L1",
+        "تفسير المستجد والمعلومات الناقصة وحدود الثقة"
+      ]
+    },
+    "limits": [
+      "الفحوص حتمية للمعرفات والروابط والترتيب واكتمال الحقول فقط. لا تقيس جودة التحقيق أو صحة التبرير أو ملاءمة الاستجابة؛ المراجعة المهنية بشرية.",
+      "جميع الأسماء والسجلات اصطناعية؛ عناوين IP للتوثيق ونطاقات .example. لا اتصال بالأجهزة أو النطاقات ولا تنفيذ لأوامر الاحتواء.",
+      "الأوقات UTC كما وردت في السجلات؛ تزامن ساعات المصادر غير مثبت، والترابط الزمني وحده لا يثبت السببية أو هوية الفاعل.",
+      "الحفظ المحلي قابل للتعديل والمحاكاة غير مراقبة. بيانات المستجد محلية وليست سر اختبار محميًا من فحص الشيفرة. لا شهادة أو إثبات هوية أو قرار توظيف.",
+      "لا تُجمع سجلات حقيقية ولا ترسل البيانات إلى Gemini. حفظ الحساب اختياري بعد مراجعتك؛ لا تدخل أسرارًا أو بيانات شخصية."
+    ]
+  },
+  "notice": "أدلة قابلة للتعديل من محاولة غير مراقبة؛ ليست شهادة كفاءة ولا قرار توظيف."
+}
