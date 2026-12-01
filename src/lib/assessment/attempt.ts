@@ -7,9 +7,11 @@ export const sourceSchema = z
 export const artifactSchema = z
   .object({
     kind: z.string().min(1).max(60),
+    // SOC uses 16 bounded evidence fields. Task-specific schemas still enforce
+    // exact keys; the shared 300-line, 10k-character and cloud byte limits remain.
     files: z
       .record(z.string().min(1).max(60), sourceSchema)
-      .refine((v) => Object.keys(v).length <= 10),
+      .refine((v) => Object.keys(v).length <= 20),
   })
   .strict();
 export const checkSchema = z

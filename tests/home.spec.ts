@@ -25,8 +25,8 @@ test("home: multi-track identity, honest availability, navigation, SEO and respo
     .getByRole("region", { name: "مسارات بُرهان" })
     .getByRole("article");
   await expect(cards).toHaveCount(7);
-  await expect(cards.getByText("متاح", { exact: true })).toHaveCount(4);
-  await expect(cards.getByText("قيد التطوير", { exact: true })).toHaveCount(3);
+  await expect(cards.getByText("متاح", { exact: true })).toHaveCount(5);
+  await expect(cards.getByText("قيد التطوير", { exact: true })).toHaveCount(2);
   await expect(
     page.getByText(
       /لوحة الشركات وحسابات المؤسسات والمشاركة المصرح بها غير متاحة حاليًا/,

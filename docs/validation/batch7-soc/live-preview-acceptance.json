@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Riyadh",
+  "testedCommit": "44a6a53194e3e08e1d7b6a7d8621f2f6345747cf",
+  "deployment": "dpl_Gv9d28JZkwKZP4TVronjqycV8Qf5",
+  "preview": "https://burhan-app-git-codex-batch7-soc-triage-ammar-aikan.vercel.app",
+  "connectivity": {
+    "browserStatus": 200,
+    "dnsResolved": true,
+    "runtimeHttpsStatus": 200,
+    "runtimeBytes": 14576,
+    "tlsAuthorized": true,
+    "tlsProtocol": "TLSv1.3",
+    "certificateHost": "*.apis.google.com",
+    "configurationChanged": false
+  },
+  "fixtureId": "29e864d8-e5f6-47bd-a790-848dfe3e042e",
+  "revision": 1,
+  "cloudState": "complete",
+  "googleOAuth": "user-completed real Google on approved existing test account",
+  "initialCloudItems": 0,
+  "liveAttemptsCreated": 1,
+  "guestRead": {
+    "status": 401,
+    "error": "unauthenticated",
+    "recordReturned": false,
+    "cacheControl": "no-store"
+  },
+  "forgedOwnerRejected": true,
+  "ownerMatchesSession": true,
+  "savedPayloadMatches": true,
+  "reloadedRecordMatches": true,
+  "restoredPayloadMatches": true,
+  "restoreBackupPreserved": true,
+  "reportSnapshotsMatch": true,
+  "reportVersions": 2,
+  "reportChecksPassed": true,
+  "pageErrors": [],
+  "consoleErrorCount": 3,
+  "apiStatuses": [
+    {
+      "route": "/api/account/attempts",
+      "status": 400
+    },
+    {
+      "route": "/api/account/attempts",
+      "status": 200
+    },
+    {
+      "route": "/api/account/attempts",
+      "status": 200
+    },
+    {
+      "route": "/api/account/attempts",
+      "status": 200
+    },
+    {
+      "route": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "route": "/api/account/attempts/[synthetic-id]",
+      "status": 200
+    },
+    {
+      "route": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "route": "/api/account/attempts/[synthetic-id]",
+      "status": 401
+    },
+    {
+      "route": "/api/account/attempts/[synthetic-id]",
+      "status": 401
+    }
+  ],
+  "leftSignedOut": true,
+  "syntheticAttemptRetained": true,
+  "isolationScope": "Live: forged owner rejected, session owner matched, signed-out read denied. Different-authenticated-UID access was previously verified on Emulator; no second live identity or another user's records were used.",
+  "consoleAssessment": "Three expected failed-resource messages correspond to the forged-owner POST 400 and two signed-out GET 401 responses. The first signed-out probe used Response.status() incorrectly, then was corrected to Response.status; no application code changed.",
+  "applicationCodeChanged": false,
+  "previousSocSuitesRerun": false,
+  "firebaseSettingsChanged": false,
+  "iamChanged": false,
+  "productionChanged": false
+}

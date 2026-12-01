@@ -15,6 +15,7 @@ import {
 import { createAssessment } from "../../src/lib/assessment/attempt";
 import { emptyData, dataTask } from "../../src/lib/data-task/task";
 import { cloudReport } from "../../src/lib/cloud/codec";
+import { socCompleted } from "../soc-fixtures";
 const base = "http://localhost/api/account/",
   id = "44444444-4444-4444-8444-444444444444";
 async function login(name: string) {
@@ -45,6 +46,80 @@ function req(path: string, token?: string, method = "GET", body?: unknown) {
   });
 }
 const context = { params: Promise.resolve({ id }) };
+test("SOC real emulator API: save/report/restore, other UID isolation and invalid payload rejection", async () => {
+  const a = await login("soc-owner"),
+    b = await login("soc-other");
+  const payload = socCompleted(),
+    context = { params: Promise.resolve({ id: payload.id }) };
+  const body = { id: payload.id, kind: "soc", payload, expectedRevision: 0 };
+  const result = await save(req("attempts", a.idToken, "POST", body));
+  assert.equal(result.status, 200);
+  const first = (await result.json()).record;
+  assert.equal(first.ownerUid, a.localId);
+  assert.equal(first.state, "complete");
+  const restored = await get(req("attempts/" + payload.id, a.idToken), context);
+  assert.deepEqual(
+    JSON.parse((await restored.json()).record.payloadJson),
+    payload,
+  );
+  assert.equal(
+    (cloudReport(first) as { report: { complete: boolean } }).report.complete,
+    true,
+  );
+  assert.equal(
+    (await get(req("attempts/" + payload.id, b.idToken), context)).status,
+    404,
+  );
+  const listB = await (await list(req("attempts", b.idToken))).json();
+  assert.equal(listB.items.length, 0);
+  // Same id in another UID's namespace must never overwrite the owner's record.
+  assert.equal(
+    (
+      await save(
+        req("attempts", b.idToken, "POST", { ...body, expectedRevision: 1 }),
+      )
+    ).status,
+    409,
+  );
+  assert.equal(
+    (
+      await save(
+        req("attempts", a.idToken, "POST", { ...body, ownerUid: b.localId }),
+      )
+    ).status,
+    400,
+  );
+  const invalid = structuredClone(payload);
+  invalid.artifacts[0].artifact.files.evidence = "NEW-003";
+  assert.equal(
+    (
+      await save(
+        req("attempts", a.idToken, "POST", {
+          ...body,
+          payload: invalid,
+          expectedRevision: 1,
+        }),
+      )
+    ).status,
+    400,
+  );
+  assert.equal(
+    (
+      await save(
+        req("attempts", a.idToken, "POST", {
+          ...body,
+          payload: { ...payload, extra: "x".repeat(180001) },
+        }),
+      )
+    ).status,
+    400,
+  );
+  const unchanged = (
+    await (await save(req("attempts", a.idToken, "POST", body))).json()
+  ).record;
+  assert.equal(unchanged.revision, 1);
+  assert.deepEqual(JSON.parse(unchanged.payloadJson), payload);
+});
 test("API + real Auth/Firestore emulators: owner isolation, restore, conflict, protected schema, deletion", async () => {
   const a = await login("alice"),
     b = await login("bob"),
