@@ -1,0 +1,38 @@
+
+Running 3 tests using 1 worker
+
+node.exe : (node:13688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:2 char:89
++ ... +$env:PATH; & 'C:/Users/ZBOOK/.codex/tools/burhan-node24/node_modules ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:13688) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop] › tests\english-four.spec.ts:8:1 › four skills: guarded reading/writing, no early transcript or audio, stale checks (1.7s)
+  x  2 [desktop] › tests\english-four.spec.ts:35:1 › four skills: complete, wrong listening, validate/replace/delete local audio, reload and JSON (6.6s)
+(node:19604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [desktop] › tests\english-four.spec.ts:80:1 › four skills: quota/storage failure retries without losing locked work (2.5s)
+
+
+  1) [desktop] › tests\english-four.spec.ts:35:1 › four skills: complete, wrong listening, validate/replace/delete local audio, reload and JSON
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "da0fca788b248d0eeb479253b1458f962471122544586a09962c9190ed10e5b9"
+
+      61 |   const firstMeta = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).speaking, fourStorageKey);
+      62 |   await addVoice(page, 660);
+    > 63 |   expect((await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).speaking, fourStorageKey)).sha256).not.toBe(firstMeta.sha256);
+         |                                                                                                                    ^
+      64 |   await page.getByRole("button", { name: "اعتمد الأدلة واعرض التقرير", exact: true }).click();
+      65 |   await expect(page.getByRole("region", { name: "Four skills evidence report", exact: true })).toBeVisible();
+      66 |   const downloading = page.waitForEvent("download");await page.getByRole("button", { name: "تنزيل تقرير JSON", exact: true }).click();
+        at C:\Users\ZBOOK\Desktop\فعاليات الجامعة & Profile\Falak-EMC\burhan-app\tests\english-four.spec.ts:63:116
+
+    Error Context: ..\..\..\..\AppData\Local\Temp\burhan-playwright-results\english-four-four-skills-c-f665d-local-audio-reload-and-JSON-desktop\error-context.md
+
+  1 failed
+    [desktop] › tests\english-four.spec.ts:35:1 › four skills: complete, wrong listening, validate/replace/delete local audio, reload and JSON
+  2 passed (14.0s)

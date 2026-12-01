@@ -1,4 +1,11 @@
+export { profilePreference, profileSchema, type Profile } from "./profile";
 import { z } from "zod";
+import {
+  fourAttemptSchema,
+  fourStorageKey,
+  fourRoute,
+  buildFourReport,
+} from "../english-four/task";
 import {
   socAttemptSchema,
   socStorageKey,
@@ -30,6 +37,7 @@ import { cases, revisedLimits } from "../adaptive/cases";
 export const kinds = [
   "web",
   "english",
+  "english-four-skills",
   "data",
   "soc",
   "marketing-adaptive",
@@ -38,6 +46,12 @@ export const kinds = [
 export type AttemptKind = (typeof kinds)[number];
 export const kindSchema = z.enum(kinds);
 export const adapters = {
+  "english-four-skills": {
+    key: fourStorageKey,
+    schema: fourAttemptSchema,
+    title: "الإنجليزية المهنية — المهارات الأربع",
+    route: fourRoute,
+  },
   soc: {
     key: socStorageKey,
     schema: socAttemptSchema,
@@ -88,6 +102,8 @@ export function payloadComplete(kind: AttemptKind, raw: unknown): boolean {
     return sessionSchema.parse(p).step === "report";
   if (kind === "marketing-adaptive")
     return !!adaptiveSchema.parse(p).completedAt;
+  if (kind === "english-four-skills")
+    return fourAttemptSchema.parse(p).phase === "report";
   return (p as AssessmentAttempt).artifacts.length === 2;
 }
 export const recordSchema = z
@@ -128,29 +144,13 @@ export const saveRequestSchema = z
     expectedRevision: z.number().int().nonnegative(),
   })
   .strict();
-export const profilePreference = z.enum([
-  "candidate",
-  "learner",
-  "company-representative",
-]);
-export const profileSchema = z
-  .object({
-    schemaVersion: z.literal(1),
-    uid: z.string().min(1).max(128),
-    displayName: z.string().max(200),
-    photoURL: z.string().max(2000),
-    email: z.string().max(320),
-    createdAt: z.iso.datetime(),
-    updatedAt: z.iso.datetime(),
-    preference: profilePreference,
-  })
-  .strict();
-export type Profile = z.infer<typeof profileSchema>;
 export function cloudReport(record: CloudRecord): object {
   const r = recordSchema.parse(record),
     raw = JSON.parse(r.payloadJson);
   let report: object;
-  if (r.kind === "web")
+  if (r.kind === "english-four-skills")
+    report = buildFourReport(fourAttemptSchema.parse(raw));
+  else if (r.kind === "web")
     report = buildEvidenceReport(webAttemptSchema.parse(raw), webTask);
   else if (r.kind === "english")
     report = buildEnglishReport(englishAttemptSchema.parse(raw));

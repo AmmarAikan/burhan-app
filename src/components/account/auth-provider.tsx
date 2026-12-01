@@ -14,7 +14,7 @@ import {
   publicConfig,
   redirectAvailable,
 } from "@/lib/firebase/client";
-import { profileSchema, type Profile } from "@/lib/cloud/codec";
+import { profileSchema, type Profile } from "@/lib/cloud/profile";
 type AuthState = {
   user: User | null;
   profile: Profile | null;
