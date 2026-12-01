@@ -58,3 +58,11 @@ MCP final reload showed no horizontal page overflow, no Console errors and no gu
 ## Delivery continuation
 
 Implementation and local/Emulator acceptance are complete. Push verification, open an independent PR, record CI and the existing project's Preview status, then smoke-test guest Preview if access permits. If Vercel owner authentication is required while the user is away, record the gate without changing protection, extracting sessions or configuring Firebase.
+
+## PR / Preview checkpoint
+
+- Independent [PR #8](https://github.com/AmmarAikan/burhan-app/pull/8) is open. Verification commit `0a1c00a` was pushed; subsequent changes are limited to catalogue regression expectations and this delivery note.
+- Its Preview deployment `dpl_AWoYVyCvvKUAh7ktpthYdNLVnwkj` reached READY at `0a1c00a`: [UI/UX Preview](https://burhan-fcczpl57r-ammar-aikan.vercel.app/tracks/design/tasks/event-registration). Opening it through Playwright MCP redirected to Vercel owner login. Remote browser acceptance is therefore incomplete; READY is a successful deployment, not evidence of application acceptance on that host. No protection or sharing setting was changed. An owner login in the existing MCP Preview tab is the only human input needed for that check.
+- GitHub Actions run [46744735921](https://github.com/AmmarAikan/burhan-app/actions/runs/46744735921) was still running when this note was saved. Final CI/deployment status is reported in PR #8; do not infer success from this checkpoint note.
+- During final regression review, `tests/tracks.spec.ts` still listed Design as planned. Updated that affected catalogue/detail expectation to six available tracks and only Projects planned; added the actual Design detail → task entry assertion. The two affected cases passed on both Desktop and Mobile (4 passed, 11.7s). No product-code change was needed and no unrelated scenario suite was rerun locally.
+- PR #4 remains OPEN at `530f323caf40a16bbdbf9ad07280b7093d740719`; main remains `9b7d4a5`. Local logs and the protected Preview tab are retained for resumption. No credentials or session data were extracted.
