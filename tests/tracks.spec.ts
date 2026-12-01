@@ -1,12 +1,9 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const plannedTracks = [
-  { id: "design", name: "التصميم وتجربة المستخدم" },
-  { id: "projects", name: "إدارة المشاريع" },
-];
+const plannedTracks = [{ id: "projects", name: "إدارة المشاريع" }];
 
-test("الكتالوج يعرض سبعة مسارات مع خمسة مسارات عملية متاحة", async ({
+test("الكتالوج يعرض سبعة مسارات مع ستة مسارات عملية متاحة", async ({
   page,
 }) => {
   await page.goto("/tracks");
@@ -21,9 +18,15 @@ test("الكتالوج يعرض سبعة مسارات مع خمسة مسارات
     "rgb(255, 255, 255)",
   );
   const marketing = page.getByRole("article", { name: "التسويق الرقمي" });
-  const cyber = page.getByRole("article", { name: "الأمن السيبراني", exact: true });
+  const cyber = page.getByRole("article", {
+    name: "الأمن السيبراني",
+    exact: true,
+  });
   await expect(cyber.getByText("متاح", { exact: true })).toBeVisible();
-  await expect(cyber.getByRole("link")).toHaveAttribute("href", "/tracks/cyber/tasks/soc-triage");
+  await expect(cyber.getByRole("link")).toHaveAttribute(
+    "href",
+    "/tracks/cyber/tasks/soc-triage",
+  );
   const web = page.getByRole("article", { name: "تطوير الويب", exact: true });
   const english = page.getByRole("article", {
     name: "اللغة الإنجليزية المهنية",
@@ -53,6 +56,15 @@ test("الكتالوج يعرض سبعة مسارات مع خمسة مسارات
     "href",
     "/simulation",
   );
+  const design = page.getByRole("article", {
+    name: "التصميم وتجربة المستخدم",
+    exact: true,
+  });
+  await expect(design.getByText("متاح", { exact: true })).toBeVisible();
+  await expect(design.getByRole("link")).toHaveAttribute(
+    "href",
+    "/tracks/design/tasks/event-registration",
+  );
 
   for (const track of plannedTracks) {
     const card = page.getByRole("article", { name: track.name, exact: true });
@@ -78,11 +90,18 @@ test("الكتالوج يعرض سبعة مسارات مع خمسة مسارات
   await expect(
     page.getByRole("heading", { name: "محاكاة العمل التكيفية" }),
   ).toBeVisible();
+  await page.goto("/tracks/design");
+  await expect(page.getByText("متاح", { exact: true })).toBeVisible();
+  await page
+    .getByRole("link", { name: "ابدأ مهمة UI/UX", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/tracks\/design\/tasks\/event-registration$/);
+  await expect(
+    page.getByRole("button", { name: "ابدأ مهمة UI/UX", exact: true }),
+  ).toBeVisible();
 });
 
-test("صفحتا الخطط تعرضان المتطلبات دون أدوات لتنفيذ مهمة", async ({
-  page,
-}) => {
+test("المسار المخطط يعرض المتطلبات دون أدوات لتنفيذ مهمة", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 

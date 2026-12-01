@@ -1,0 +1,48 @@
+[
+  {
+    "route": "/simulation",
+    "status": 200
+  },
+  {
+    "route": "/tracks/web-development/tasks/registration",
+    "status": 200
+  },
+  {
+    "route": "/tracks/data/tasks/operations-analysis",
+    "status": 200
+  },
+  {
+    "route": "/tracks/english/tasks/four-skills",
+    "status": 200
+  },
+  {
+    "route": "/tracks/cyber/tasks/soc-triage",
+    "status": 200
+  },
+  {
+    "route": "/demo",
+    "status": 200
+  },
+  {
+    "route": "/tracks/projects",
+    "status": 200
+  },
+  {
+    "route": "/burhan-overview-narrated.mp4",
+    "status": 200,
+    "type": "video/mp4",
+    "bytes": "7010398"
+  },
+  {
+    "route": "/burhan-overview-ar.vtt",
+    "status": 200,
+    "type": "text/vtt; charset=UTF-8",
+    "bytes": "5895"
+  },
+  {
+    "route": "/burhan-demo-narrated.mp4",
+    "status": 200,
+    "type": "video/mp4",
+    "bytes": "1647800"
+  }
+]

@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "attemptId": "6369dea9-944c-49f2-942f-66f38ab5f64e",
+  "trackId": "design",
+  "taskId": "event-registration",
+  "taskVersion": 1,
+  "difficulty": "beginner",
+  "scenarioData": {
+    "company": "مَلتقى — شركة فعاليات افتراضية",
+    "role": "UI/UX Designer",
+    "problem": "نموذج طويل، زر غير واضح، ترتيب مربك، أخطاء مبهمة وغياب تأكيد التسجيل.",
+    "initialEvidence": "[{\"id\":\"E1\",\"text\":\"دفعة اصطناعية: 100 جلسة بدأت التسجيل؛ 46 وصلت إلى تأكيد النجاح. لا تثبت هذه النسبة سبب المغادرة.\"},{\"id\":\"E2\",\"text\":\"28 جلسة غادرت في جزء البيانات الإضافية: العنوان البريدي والمسمى الوظيفي واسم الشركة. البيانات مجمعة وليست تجربة سببية.\"},{\"id\":\"E3\",\"text\":\"17 جلسة ضغطت زر الإرسال مرة أخرى بعد الإرسال الأول. لم تعرض النسخة الحالية تأكيدًا واضحًا.\"},{\"id\":\"E4\",\"text\":\"12 جلسة أظهرت رسالة «بيانات غير صالحة» بجوار النموذج، دون تحديد الحقل الذي يحتاج إلى تصحيح.\"},{\"id\":\"E5\",\"text\":\"مقتطفات مقابلات اصطناعية مع 8 أشخاص: «أين أكمل؟»، «لماذا تحتاجون عنواني؟»، «هل سُجلت فعلًا؟». قد تتداخل الفئات والجلسات؛ لا تجمع الأرقام كأشخاص مختلفين.\"}]"
+  },
+  "requirements": [
+    "حلل المشكلات واربطها بالأدلة ورتب الأولويات والافتراضات.",
+    "ابنِ User Flow وWireframe بنفسك ثم جرّبهما.",
+    "ثبّت نسختين مستقلتين مع تفسير المراجعة."
+  ],
+  "constraints": [
+    "بيانات اصطناعية ومحاولة غير مراقبة؛ لا إثبات هوية أو كفاءة مهنية.",
+    "المعاينة منخفضة الدقة وسلوكها موحد؛ لا تسجيل حقيقي أو إرسال بيانات من النموذج.",
+    "الفحوص بنيوية؛ الإبداع ووضوح التصميم وجودة البحث والوصول تحتاج مراجعة بشرية."
+  ],
+  "evaluationRules": [
+    {
+      "id": "analysis",
+      "label": "مشكلات واحتياجات وتحسينات وافتراضات موثقة"
+    },
+    {
+      "id": "evidence",
+      "label": "مراجع أدلة معروفة ومسموحة في هذه المرحلة"
+    },
+    {
+      "id": "priority",
+      "label": "أولويات مرتبة دون تكرار"
+    },
+    {
+      "id": "flow",
+      "label": "تدفق مترابط من البداية إلى النجاح والخطأ، دون مسار مسدود"
+    },
+    {
+      "id": "widgets",
+      "label": "عناصر تسجيل معنونة مع تأكيد نجاح وخطأ مرتبط بحقل"
+    },
+    {
+      "id": "reason",
+      "label": "تبرير التصميم من 30 حرفًا على الأقل"
+    },
+    {
+      "id": "mobile",
+      "label": "إعداد جوال بعمود واحد وعناصر تفاعلية مريحة (48px)",
+      "revisedOnly": true
+    },
+    {
+      "id": "revision",
+      "label": "ربط المراجعة بدليل جديد وإجراء تعديل محفوظ",
+      "revisedOnly": true
+    }
+  ],
+  "unexpectedEvent": {
+    "id": "mobile-test-v1",
+    "text": "أظهرت بيانات الاختبار أن غالبية الزوار يستخدمون الهواتف، وأن بعضهم لا يستطيع إكمال التسجيل بسبب الحقول الصغيرة ورسائل الخطأ غير الواضحة.",
+    "requirements": [
+      "راجع التدفق والتصميم ورسائل الخطأ، وفسر ما تغير استنادًا إلى N1/N2."
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "6369dea9-944c-49f2-942f-66f38ab5f64e:initial",
+      "stage": "initial",
+      "artifact": {
+        "kind": "uiux-design",
+        "files": {
+          "analysis": "[{\"id\":\"3ccf6001\",\"problem\":\"الحقول الإضافية ورسالة الخطأ المبهمة تعوق إكمال التسجيل.\",\"evidence\":[\"E2\",\"E4\"],\"priority\":1,\"need\":\"تسجيل قصير وفهم واضح لما يحتاج إلى تصحيح.\",\"proposal\":\"أطلب الاسم والبريد فقط وأربط الخطأ بحقل البريد لتقليل الغموض.\",\"assumption\":\"أختبر مع مستخدمين حقيقيين إن كانت البيانات المطلوبة مفهومة وكافية.\"}]",
+          "flow": "[{\"id\":\"step-44aff169\",\"label\":\"فتح الفعالية\",\"kind\":\"start\",\"next\":\"step-d4cc9549\",\"alternate\":\"\"},{\"id\":\"step-d4cc9549\",\"label\":\"إدخال بيانات التسجيل\",\"kind\":\"step\",\"next\":\"step-7ef05f4c\",\"alternate\":\"\"},{\"id\":\"step-7ef05f4c\",\"label\":\"التحقق من البيانات\",\"kind\":\"decision\",\"next\":\"step-6612a834\",\"alternate\":\"step-53740ab0\"},{\"id\":\"step-53740ab0\",\"label\":\"تصحيح الحقل وإعادة المحاولة\",\"kind\":\"error\",\"next\":\"step-d4cc9549\",\"alternate\":\"\"},{\"id\":\"step-6612a834\",\"label\":\"تأكيد التسجيل\",\"kind\":\"success\",\"next\":\"\",\"alternate\":\"\"}]",
+          "wireframe": "[{\"id\":\"el-c135095d\",\"type\":\"heading\",\"label\":\"ملتقى التعلم\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-08865591\",\"type\":\"text\",\"label\":\"فعالية افتراضية للتعلم وتبادل الخبرات\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-5d152b85\",\"type\":\"input\",\"label\":\"الاسم\",\"required\":true,\"inputType\":\"text\",\"width\":\"half\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-53583c8c\",\"type\":\"input\",\"label\":\"البريد\",\"required\":true,\"inputType\":\"email\",\"width\":\"half\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-c75ed4cf\",\"type\":\"checkbox\",\"label\":\"تلقي تذكير بالفعالية\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-8d108e2a\",\"type\":\"button\",\"label\":\"إرسال\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-1971f158\",\"type\":\"error\",\"label\":\"راجع بيانات البريد\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"el-53583c8c\"},{\"id\":\"el-8e56dd01\",\"type\":\"success\",\"label\":\"تم استلام التسجيل\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"}]",
+          "mobileColumns": "2",
+          "explanation": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين."
+        }
+      },
+      "rationale": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين.",
+      "checks": [
+        {
+          "id": "analysis",
+          "label": "مشكلات واحتياجات وتحسينات وافتراضات موثقة",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "evidence",
+          "label": "مراجع أدلة معروفة ومسموحة في هذه المرحلة",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "priority",
+          "label": "أولويات مرتبة دون تكرار",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "flow",
+          "label": "تدفق مترابط من البداية إلى النجاح والخطأ، دون مسار مسدود",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "widgets",
+          "label": "عناصر تسجيل معنونة مع تأكيد نجاح وخطأ مرتبط بحقل",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "reason",
+          "label": "تبرير التصميم من 30 حرفًا على الأقل",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        }
+      ],
+      "checkedAt": "2026-12-01T20:55:32.344Z",
+      "savedAt": "2026-12-01T20:55:32.416Z"
+    },
+    {
+      "id": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised",
+      "stage": "revised",
+      "artifact": {
+        "kind": "uiux-design",
+        "files": {
+          "analysis": "[{\"id\":\"3ccf6001\",\"problem\":\"الحقول الإضافية ورسالة الخطأ المبهمة تعوق إكمال التسجيل.\",\"evidence\":[\"E2\",\"E4\",\"N1\",\"N2\"],\"priority\":1,\"need\":\"تسجيل قصير وفهم واضح لما يحتاج إلى تصحيح.\",\"proposal\":\"أطلب الاسم والبريد فقط وأربط الخطأ بحقل البريد لتقليل الغموض.\",\"assumption\":\"أختبر مع مستخدمين حقيقيين إن كانت البيانات المطلوبة مفهومة وكافية.\"}]",
+          "flow": "[{\"id\":\"step-44aff169\",\"label\":\"فتح الفعالية\",\"kind\":\"start\",\"next\":\"step-d4cc9549\",\"alternate\":\"\"},{\"id\":\"step-d4cc9549\",\"label\":\"إدخال بيانات التسجيل\",\"kind\":\"step\",\"next\":\"step-7ef05f4c\",\"alternate\":\"\"},{\"id\":\"step-7ef05f4c\",\"label\":\"التحقق من البيانات\",\"kind\":\"decision\",\"next\":\"step-2033f763\",\"alternate\":\"step-53740ab0\"},{\"id\":\"step-53740ab0\",\"label\":\"تصحيح الحقل وإعادة المحاولة\",\"kind\":\"error\",\"next\":\"step-d4cc9549\",\"alternate\":\"\"},{\"id\":\"step-2033f763\",\"label\":\"مراجعة التفاصيل قبل التأكيد\",\"kind\":\"step\",\"next\":\"step-6612a834\",\"alternate\":\"\"},{\"id\":\"step-6612a834\",\"label\":\"تأكيد التسجيل\",\"kind\":\"success\",\"next\":\"\",\"alternate\":\"\"}]",
+          "wireframe": "[{\"id\":\"el-c135095d\",\"type\":\"heading\",\"label\":\"ملتقى التعلم\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-08865591\",\"type\":\"text\",\"label\":\"فعالية افتراضية للتعلم وتبادل الخبرات\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-5d152b85\",\"type\":\"input\",\"label\":\"الاسم\",\"required\":true,\"inputType\":\"text\",\"width\":\"half\",\"height\":\"comfortable\",\"forField\":\"\"},{\"id\":\"el-53583c8c\",\"type\":\"input\",\"label\":\"البريد\",\"required\":true,\"inputType\":\"email\",\"width\":\"half\",\"height\":\"comfortable\",\"forField\":\"\"},{\"id\":\"el-c75ed4cf\",\"type\":\"checkbox\",\"label\":\"تلقي تذكير بالفعالية\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"comfortable\",\"forField\":\"\"},{\"id\":\"el-8d108e2a\",\"type\":\"button\",\"label\":\"تأكيد التسجيل في الفعالية\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"comfortable\",\"forField\":\"\"},{\"id\":\"el-1971f158\",\"type\":\"error\",\"label\":\"أدخل بريدًا صحيحًا مثل name@example.test ثم أعد المحاولة\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"el-53583c8c\"},{\"id\":\"el-8e56dd01\",\"type\":\"success\",\"label\":\"تم استلام التسجيل\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"}]",
+          "mobileColumns": "1",
+          "explanation": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين. استجبت إلى N1 وN2 بعمود واحد وأهداف لمس 48px ورسالة أوضح ومراجعة قبل التأكيد."
+        }
+      },
+      "rationale": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين. استجبت إلى N1 وN2 بعمود واحد وأهداف لمس 48px ورسالة أوضح ومراجعة قبل التأكيد.",
+      "checks": [
+        {
+          "id": "analysis",
+          "label": "مشكلات واحتياجات وتحسينات وافتراضات موثقة",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "evidence",
+          "label": "مراجع أدلة معروفة ومسموحة في هذه المرحلة",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "priority",
+          "label": "أولويات مرتبة دون تكرار",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "flow",
+          "label": "تدفق مترابط من البداية إلى النجاح والخطأ، دون مسار مسدود",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "widgets",
+          "label": "عناصر تسجيل معنونة مع تأكيد نجاح وخطأ مرتبط بحقل",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "reason",
+          "label": "تبرير التصميم من 30 حرفًا على الأقل",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "mobile",
+          "label": "إعداد جوال بعمود واحد وعناصر تفاعلية مريحة (48px)",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        },
+        {
+          "id": "revision",
+          "label": "ربط المراجعة بدليل جديد وإجراء تعديل محفوظ",
+          "passed": true,
+          "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا."
+        }
+      ],
+      "checkedAt": "2026-12-01T20:55:33.015Z",
+      "savedAt": "2026-12-01T20:55:33.064Z"
+    }
+  ],
+  "attemptHistory": [
+    {
+      "type": "started",
+      "at": "2026-12-01T20:54:58.397Z",
+      "reference": "event-registration"
+    },
+    {
+      "type": "initial-submitted",
+      "at": "2026-12-01T20:55:32.416Z",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:initial"
+    },
+    {
+      "type": "event-revealed",
+      "at": "2026-12-01T20:55:32.416Z",
+      "reference": "mobile-test-v1"
+    },
+    {
+      "type": "revised-submitted",
+      "at": "2026-12-01T20:55:33.064Z",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised"
+    }
+  ],
+  "complete": true,
+  "differences": [
+    {
+      "file": "analysis",
+      "lines": [
+        {
+          "kind": "added",
+          "text": "[{\"id\":\"3ccf6001\",\"problem\":\"الحقول الإضافية ورسالة الخطأ المبهمة تعوق إكمال التسجيل.\",\"evidence\":[\"E2\",\"E4\",\"N1\",\"N2\"],\"priority\":1,\"need\":\"تسجيل قصير وفهم واضح لما يحتاج إلى تصحيح.\",\"proposal\":\"أطلب الاسم والبريد فقط وأربط الخطأ بحقل البريد لتقليل الغموض.\",\"assumption\":\"أختبر مع مستخدمين حقيقيين إن كانت البيانات المطلوبة مفهومة وكافية.\"}]"
+        },
+        {
+          "kind": "removed",
+          "text": "[{\"id\":\"3ccf6001\",\"problem\":\"الحقول الإضافية ورسالة الخطأ المبهمة تعوق إكمال التسجيل.\",\"evidence\":[\"E2\",\"E4\"],\"priority\":1,\"need\":\"تسجيل قصير وفهم واضح لما يحتاج إلى تصحيح.\",\"proposal\":\"أطلب الاسم والبريد فقط وأربط الخطأ بحقل البريد لتقليل الغموض.\",\"assumption\":\"أختبر مع مستخدمين حقيقيين إن كانت البيانات المطلوبة مفهومة وكافية.\"}]"
+        }
+      ]
+    },
+    {
+      "file": "flow",
+      "lines": [
+        {
+          "kind": "added",
+          "text": "[{\"id\":\"step-44aff169\",\"label\":\"فتح الفعالية\",\"kind\":\"start\",\"next\":\"step-d4cc9549\",\"alternate\":\"\"},{\"id\":\"step-d4cc9549\",\"label\":\"إدخال بيانات التسجيل\",\"kind\":\"step\",\"next\":\"step-7ef05f4c\",\"alternate\":\"\"},{\"id\":\"step-7ef05f4c\",\"label\":\"التحقق من البيانات\",\"kind\":\"decision\",\"next\":\"step-2033f763\",\"alternate\":\"step-53740ab0\"},{\"id\":\"step-53740ab0\",\"label\":\"تصحيح الحقل وإعادة المحاولة\",\"kind\":\"error\",\"next\":\"step-d4cc9549\",\"alternate\":\"\"},{\"id\":\"step-2033f763\",\"label\":\"مراجعة التفاصيل قبل التأكيد\",\"kind\":\"step\",\"next\":\"step-6612a834\",\"alternate\":\"\"},{\"id\":\"step-6612a834\",\"label\":\"تأكيد التسجيل\",\"kind\":\"success\",\"next\":\"\",\"alternate\":\"\"}]"
+        },
+        {
+          "kind": "removed",
+          "text": "[{\"id\":\"step-44aff169\",\"label\":\"فتح الفعالية\",\"kind\":\"start\",\"next\":\"step-d4cc9549\",\"alternate\":\"\"},{\"id\":\"step-d4cc9549\",\"label\":\"إدخال بيانات التسجيل\",\"kind\":\"step\",\"next\":\"step-7ef05f4c\",\"alternate\":\"\"},{\"id\":\"step-7ef05f4c\",\"label\":\"التحقق من البيانات\",\"kind\":\"decision\",\"next\":\"step-6612a834\",\"alternate\":\"step-53740ab0\"},{\"id\":\"step-53740ab0\",\"label\":\"تصحيح الحقل وإعادة المحاولة\",\"kind\":\"error\",\"next\":\"step-d4cc9549\",\"alternate\":\"\"},{\"id\":\"step-6612a834\",\"label\":\"تأكيد التسجيل\",\"kind\":\"success\",\"next\":\"\",\"alternate\":\"\"}]"
+        }
+      ]
+    },
+    {
+      "file": "wireframe",
+      "lines": [
+        {
+          "kind": "added",
+          "text": "[{\"id\":\"el-c135095d\",\"type\":\"heading\",\"label\":\"ملتقى التعلم\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-08865591\",\"type\":\"text\",\"label\":\"فعالية افتراضية للتعلم وتبادل الخبرات\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-5d152b85\",\"type\":\"input\",\"label\":\"الاسم\",\"required\":true,\"inputType\":\"text\",\"width\":\"half\",\"height\":\"comfortable\",\"forField\":\"\"},{\"id\":\"el-53583c8c\",\"type\":\"input\",\"label\":\"البريد\",\"required\":true,\"inputType\":\"email\",\"width\":\"half\",\"height\":\"comfortable\",\"forField\":\"\"},{\"id\":\"el-c75ed4cf\",\"type\":\"checkbox\",\"label\":\"تلقي تذكير بالفعالية\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"comfortable\",\"forField\":\"\"},{\"id\":\"el-8d108e2a\",\"type\":\"button\",\"label\":\"تأكيد التسجيل في الفعالية\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"comfortable\",\"forField\":\"\"},{\"id\":\"el-1971f158\",\"type\":\"error\",\"label\":\"أدخل بريدًا صحيحًا مثل name@example.test ثم أعد المحاولة\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"el-53583c8c\"},{\"id\":\"el-8e56dd01\",\"type\":\"success\",\"label\":\"تم استلام التسجيل\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"}]"
+        },
+        {
+          "kind": "removed",
+          "text": "[{\"id\":\"el-c135095d\",\"type\":\"heading\",\"label\":\"ملتقى التعلم\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-08865591\",\"type\":\"text\",\"label\":\"فعالية افتراضية للتعلم وتبادل الخبرات\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-5d152b85\",\"type\":\"input\",\"label\":\"الاسم\",\"required\":true,\"inputType\":\"text\",\"width\":\"half\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-53583c8c\",\"type\":\"input\",\"label\":\"البريد\",\"required\":true,\"inputType\":\"email\",\"width\":\"half\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-c75ed4cf\",\"type\":\"checkbox\",\"label\":\"تلقي تذكير بالفعالية\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-8d108e2a\",\"type\":\"button\",\"label\":\"إرسال\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"},{\"id\":\"el-1971f158\",\"type\":\"error\",\"label\":\"راجع بيانات البريد\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"el-53583c8c\"},{\"id\":\"el-8e56dd01\",\"type\":\"success\",\"label\":\"تم استلام التسجيل\",\"required\":false,\"inputType\":\"text\",\"width\":\"full\",\"height\":\"compact\",\"forField\":\"\"}]"
+        }
+      ]
+    },
+    {
+      "file": "mobileColumns",
+      "lines": [
+        {
+          "kind": "added",
+          "text": "1"
+        },
+        {
+          "kind": "removed",
+          "text": "2"
+        }
+      ]
+    },
+    {
+      "file": "explanation",
+      "lines": [
+        {
+          "kind": "added",
+          "text": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين. استجبت إلى N1 وN2 بعمود واحد وأهداف لمس 48px ورسالة أوضح ومراجعة قبل التأكيد."
+        },
+        {
+          "kind": "removed",
+          "text": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين."
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "analysis",
+      "label": "مشكلات واحتياجات وتحسينات وافتراضات موثقة",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:initial/analysis"
+    },
+    {
+      "id": "evidence",
+      "label": "مراجع أدلة معروفة ومسموحة في هذه المرحلة",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:initial/evidence"
+    },
+    {
+      "id": "priority",
+      "label": "أولويات مرتبة دون تكرار",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:initial/priority"
+    },
+    {
+      "id": "flow",
+      "label": "تدفق مترابط من البداية إلى النجاح والخطأ، دون مسار مسدود",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:initial/flow"
+    },
+    {
+      "id": "widgets",
+      "label": "عناصر تسجيل معنونة مع تأكيد نجاح وخطأ مرتبط بحقل",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:initial/widgets"
+    },
+    {
+      "id": "reason",
+      "label": "تبرير التصميم من 30 حرفًا على الأقل",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:initial/reason"
+    },
+    {
+      "id": "analysis",
+      "label": "مشكلات واحتياجات وتحسينات وافتراضات موثقة",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised/analysis"
+    },
+    {
+      "id": "evidence",
+      "label": "مراجع أدلة معروفة ومسموحة في هذه المرحلة",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised/evidence"
+    },
+    {
+      "id": "priority",
+      "label": "أولويات مرتبة دون تكرار",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised/priority"
+    },
+    {
+      "id": "flow",
+      "label": "تدفق مترابط من البداية إلى النجاح والخطأ، دون مسار مسدود",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised/flow"
+    },
+    {
+      "id": "widgets",
+      "label": "عناصر تسجيل معنونة مع تأكيد نجاح وخطأ مرتبط بحقل",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised/widgets"
+    },
+    {
+      "id": "reason",
+      "label": "تبرير التصميم من 30 حرفًا على الأقل",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised/reason"
+    },
+    {
+      "id": "mobile",
+      "label": "إعداد جوال بعمود واحد وعناصر تفاعلية مريحة (48px)",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised/mobile"
+    },
+    {
+      "id": "revision",
+      "label": "ربط المراجعة بدليل جديد وإجراء تعديل محفوظ",
+      "passed": true,
+      "detail": "فحص بنيوي وإعدادات معلنة فقط؛ جودة التحليل والتصميم والوصول لا تُحسم آليًا.",
+      "reference": "6369dea9-944c-49f2-942f-66f38ab5f64e:revised/revision"
+    }
+  ],
+  "sourceData": [
+    {
+      "id": "E1",
+      "text": "دفعة اصطناعية: 100 جلسة بدأت التسجيل؛ 46 وصلت إلى تأكيد النجاح. لا تثبت هذه النسبة سبب المغادرة."
+    },
+    {
+      "id": "E2",
+      "text": "28 جلسة غادرت في جزء البيانات الإضافية: العنوان البريدي والمسمى الوظيفي واسم الشركة. البيانات مجمعة وليست تجربة سببية."
+    },
+    {
+      "id": "E3",
+      "text": "17 جلسة ضغطت زر الإرسال مرة أخرى بعد الإرسال الأول. لم تعرض النسخة الحالية تأكيدًا واضحًا."
+    },
+    {
+      "id": "E4",
+      "text": "12 جلسة أظهرت رسالة «بيانات غير صالحة» بجوار النموذج، دون تحديد الحقل الذي يحتاج إلى تصحيح."
+    },
+    {
+      "id": "E5",
+      "text": "مقتطفات مقابلات اصطناعية مع 8 أشخاص: «أين أكمل؟»، «لماذا تحتاجون عنواني؟»، «هل سُجلت فعلًا؟». قد تتداخل الفئات والجلسات؛ لا تجمع الأرقام كأشخاص مختلفين."
+    },
+    {
+      "id": "N1",
+      "text": "دفعة اختبار مستقلة من 100 جلسة: 72 استخدمت الهاتف. تعثر بعض المشاركين مع عناصر بارتفاع 32px على عرض 360px؛ لا تعمم النتيجة على كل مستخدم."
+    },
+    {
+      "id": "N2",
+      "text": "في جلسات المتابعة، لم يربط 5 من 8 مشاركين رسالة الخطأ بالحقل المتسبب. نحتاج اختبارًا فعليًا للتحقق من الحل الجديد."
+    }
+  ],
+  "draft": null,
+  "designs": [
+    {
+      "stage": "initial",
+      "rationale": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين.",
+      "issues": [
+        {
+          "id": "3ccf6001",
+          "problem": "الحقول الإضافية ورسالة الخطأ المبهمة تعوق إكمال التسجيل.",
+          "evidence": ["E2", "E4"],
+          "priority": 1,
+          "need": "تسجيل قصير وفهم واضح لما يحتاج إلى تصحيح.",
+          "proposal": "أطلب الاسم والبريد فقط وأربط الخطأ بحقل البريد لتقليل الغموض.",
+          "assumption": "أختبر مع مستخدمين حقيقيين إن كانت البيانات المطلوبة مفهومة وكافية."
+        }
+      ],
+      "flow": [
+        {
+          "id": "step-44aff169",
+          "label": "فتح الفعالية",
+          "kind": "start",
+          "next": "step-d4cc9549",
+          "alternate": ""
+        },
+        {
+          "id": "step-d4cc9549",
+          "label": "إدخال بيانات التسجيل",
+          "kind": "step",
+          "next": "step-7ef05f4c",
+          "alternate": ""
+        },
+        {
+          "id": "step-7ef05f4c",
+          "label": "التحقق من البيانات",
+          "kind": "decision",
+          "next": "step-6612a834",
+          "alternate": "step-53740ab0"
+        },
+        {
+          "id": "step-53740ab0",
+          "label": "تصحيح الحقل وإعادة المحاولة",
+          "kind": "error",
+          "next": "step-d4cc9549",
+          "alternate": ""
+        },
+        {
+          "id": "step-6612a834",
+          "label": "تأكيد التسجيل",
+          "kind": "success",
+          "next": "",
+          "alternate": ""
+        }
+      ],
+      "widgets": [
+        {
+          "id": "el-c135095d",
+          "type": "heading",
+          "label": "ملتقى التعلم",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": ""
+        },
+        {
+          "id": "el-08865591",
+          "type": "text",
+          "label": "فعالية افتراضية للتعلم وتبادل الخبرات",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": ""
+        },
+        {
+          "id": "el-5d152b85",
+          "type": "input",
+          "label": "الاسم",
+          "required": true,
+          "inputType": "text",
+          "width": "half",
+          "height": "compact",
+          "forField": ""
+        },
+        {
+          "id": "el-53583c8c",
+          "type": "input",
+          "label": "البريد",
+          "required": true,
+          "inputType": "email",
+          "width": "half",
+          "height": "compact",
+          "forField": ""
+        },
+        {
+          "id": "el-c75ed4cf",
+          "type": "checkbox",
+          "label": "تلقي تذكير بالفعالية",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": ""
+        },
+        {
+          "id": "el-8d108e2a",
+          "type": "button",
+          "label": "إرسال",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": ""
+        },
+        {
+          "id": "el-1971f158",
+          "type": "error",
+          "label": "راجع بيانات البريد",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": "el-53583c8c"
+        },
+        {
+          "id": "el-8e56dd01",
+          "type": "success",
+          "label": "تم استلام التسجيل",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": ""
+        }
+      ],
+      "mobileColumns": 2,
+      "explanation": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين."
+    },
+    {
+      "stage": "revised",
+      "rationale": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين. استجبت إلى N1 وN2 بعمود واحد وأهداف لمس 48px ورسالة أوضح ومراجعة قبل التأكيد.",
+      "issues": [
+        {
+          "id": "3ccf6001",
+          "problem": "الحقول الإضافية ورسالة الخطأ المبهمة تعوق إكمال التسجيل.",
+          "evidence": ["E2", "E4", "N1", "N2"],
+          "priority": 1,
+          "need": "تسجيل قصير وفهم واضح لما يحتاج إلى تصحيح.",
+          "proposal": "أطلب الاسم والبريد فقط وأربط الخطأ بحقل البريد لتقليل الغموض.",
+          "assumption": "أختبر مع مستخدمين حقيقيين إن كانت البيانات المطلوبة مفهومة وكافية."
+        }
+      ],
+      "flow": [
+        {
+          "id": "step-44aff169",
+          "label": "فتح الفعالية",
+          "kind": "start",
+          "next": "step-d4cc9549",
+          "alternate": ""
+        },
+        {
+          "id": "step-d4cc9549",
+          "label": "إدخال بيانات التسجيل",
+          "kind": "step",
+          "next": "step-7ef05f4c",
+          "alternate": ""
+        },
+        {
+          "id": "step-7ef05f4c",
+          "label": "التحقق من البيانات",
+          "kind": "decision",
+          "next": "step-2033f763",
+          "alternate": "step-53740ab0"
+        },
+        {
+          "id": "step-53740ab0",
+          "label": "تصحيح الحقل وإعادة المحاولة",
+          "kind": "error",
+          "next": "step-d4cc9549",
+          "alternate": ""
+        },
+        {
+          "id": "step-2033f763",
+          "label": "مراجعة التفاصيل قبل التأكيد",
+          "kind": "step",
+          "next": "step-6612a834",
+          "alternate": ""
+        },
+        {
+          "id": "step-6612a834",
+          "label": "تأكيد التسجيل",
+          "kind": "success",
+          "next": "",
+          "alternate": ""
+        }
+      ],
+      "widgets": [
+        {
+          "id": "el-c135095d",
+          "type": "heading",
+          "label": "ملتقى التعلم",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": ""
+        },
+        {
+          "id": "el-08865591",
+          "type": "text",
+          "label": "فعالية افتراضية للتعلم وتبادل الخبرات",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": ""
+        },
+        {
+          "id": "el-5d152b85",
+          "type": "input",
+          "label": "الاسم",
+          "required": true,
+          "inputType": "text",
+          "width": "half",
+          "height": "comfortable",
+          "forField": ""
+        },
+        {
+          "id": "el-53583c8c",
+          "type": "input",
+          "label": "البريد",
+          "required": true,
+          "inputType": "email",
+          "width": "half",
+          "height": "comfortable",
+          "forField": ""
+        },
+        {
+          "id": "el-c75ed4cf",
+          "type": "checkbox",
+          "label": "تلقي تذكير بالفعالية",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "comfortable",
+          "forField": ""
+        },
+        {
+          "id": "el-8d108e2a",
+          "type": "button",
+          "label": "تأكيد التسجيل في الفعالية",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "comfortable",
+          "forField": ""
+        },
+        {
+          "id": "el-1971f158",
+          "type": "error",
+          "label": "أدخل بريدًا صحيحًا مثل name@example.test ثم أعد المحاولة",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": "el-53583c8c"
+        },
+        {
+          "id": "el-8e56dd01",
+          "type": "success",
+          "label": "تم استلام التسجيل",
+          "required": false,
+          "inputType": "text",
+          "width": "full",
+          "height": "compact",
+          "forField": ""
+        }
+      ],
+      "mobileColumns": 1,
+      "explanation": "قللت العبء وربطت الخطأ بالحقل مع إبقاء التأكيد ظاهرًا؛ أختبر هذه الافتراضات مع مستخدمين حقيقيين. استجبت إلى N1 وN2 بعمود واحد وأهداف لمس 48px ورسالة أوضح ومراجعة قبل التأكيد."
+    }
+  ],
+  "designChanges": {
+    "issues": {
+      "added": [],
+      "removed": [],
+      "edited": ["3ccf6001"],
+      "orderChanged": false
+    },
+    "flow": {
+      "added": ["step-2033f763"],
+      "removed": [],
+      "edited": ["step-7ef05f4c"],
+      "orderChanged": true
+    },
+    "widgets": {
+      "added": [],
+      "removed": [],
+      "edited": [
+        "el-5d152b85",
+        "el-53583c8c",
+        "el-c75ed4cf",
+        "el-8d108e2a",
+        "el-1971f158"
+      ],
+      "orderChanged": false
+    },
+    "mobileColumns": {
+      "before": 2,
+      "after": 1
+    }
+  },
+  "reportChecks": {
+    "independentVersions": true,
+    "reconstructable": true
+  },
+  "humanReview": {
+    "status": "required",
+    "criteria": [
+      "صحة تفسير الأدلة والتمييز بين الملاحظة والافتراض",
+      "ملاءمة الأولويات والحقول لاحتياجات المستخدم",
+      "وضوح التسميات والأخطاء والتأكيد وتجربة المسار الفعلي",
+      "قابلية الاستخدام والوصول بلوحة المفاتيح والتقنيات المساعدة",
+      "جودة المراجعة والبحث المطلوب مع مستخدمين حقيقيين؛ الإبداع ليس درجة آلية"
+    ]
+  },
+  "notice": "أدلة قابلة للتعديل من محاولة غير مراقبة؛ ليست شهادة كفاءة ولا قرار توظيف."
+}
