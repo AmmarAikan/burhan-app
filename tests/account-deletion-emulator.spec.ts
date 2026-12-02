@@ -40,10 +40,15 @@ test("deletion: official Emulator popup reauthentication can be canceled, then c
   await page
     .getByRole("button", { name: "تأكيد هويتي وحذف حسابي نهائيًا", exact: true })
     .click();
-  await (await popup).close();
+  const canceled = await popup;
+  await canceled.getByText(email, { exact: true }).waitFor();
+  await canceled.close();
+  // Firebase PopupOperation polls closure every 2–10s and deliberately waits
+  // another 8s for an in-flight auth event. The ordinary 10s assertion races
+  // that documented SDK path; allow its 18s maximum plus scheduling margin.
   await expect(
     page.getByRole("alert").filter({ hasText: "لم يُؤكد اكتمال الحذف" }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 20000 });
   expect(deletes).toBe(0);
   await reauthDeletionEmulator(page, email);
   await expect(

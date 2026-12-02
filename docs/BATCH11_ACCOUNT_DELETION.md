@@ -34,6 +34,8 @@ PR: <https://github.com/AmmarAikan/burhan-app/pull/10>. Code/test checkpoint `20
 
 Screenshots under `validation/batch11/`: Desktop/Mobile confirmation, interrupted operation and completion, plus guest Preview. They contain only synthetic `example.test` local accounts. The JSON evidence receipt records exact local/Preview outcomes. CI for the code/test checkpoint is tracked separately from this documentation-only update; see final delivery for latest head/check status. No successful old tests were deliberately rerun locally except shared policy/codec checks affected by integration; the full mandatory CI workflow still runs on GitHub.
 
+The additional official-popup CI case initially failed its 10s cancellation assertion. Source inspection of installed Firebase Auth `PopupOperation.pollUserCancellation` established a 2–10s closure poll plus an intentional 8s auth-event grace interval. The fixture now waits for the actual Emulator account picker before closing and allows 20s specifically for that SDK cancellation path; no application delay or Google protection was changed. Its final CI result is required before claiming popup acceptance.
+
 ## Live read-only audit
 
 Only `burhan-skills` was inspected through the existing operator session. No token, private key, real-user payload, cookie or password was exported. No identity, rule, role, binding or environment setting was changed.
