@@ -59,3 +59,7 @@ Revised: omit optional design; supplier-dependent development 8–20 at 3h/day r
 ## Remaining delivery steps at this committed checkpoint
 
 Push verification commit, open independent PR, inspect its CI and existing-project Vercel Preview, and smoke-test the guest Preview when access permits. Record final CI/Preview status in the PR description without modifying source or retriggering successful suites for a report-only update. If owner Vercel login is required, request that manual login rather than changing protection or extracting sessions. Stop for explicit final approval before merge/Production. Do not repeat local suites already accepted unless affected code changes.
+
+## Final boundary safeguard
+
+After the broader acceptance, added one narrow structural safeguard: requirements/design/development/testing/training must contain actual work tasks, rather than accepting an all-zero-duration milestone-only project. Launch remains a zero-duration milestone. One targeted unit case passed (7 unaffected cases skipped) and also confirms the previously accepted valid fixture still passes all checks. No estimate minimum or model schedule was imposed. Editor help now explains this boundary. The final CI/Preview head supersedes 130395b; exact final status will be recorded in PR #9.

@@ -379,7 +379,12 @@ export function checkProject(a: Artifact, revised: boolean, first?: Artifact) {
     p.tasks.length > 0 &&
       c.references &&
       Object.keys(phases).every((phase) =>
-        p.tasks.some((t) => t.phase === phase && t.scope === "core"),
+        p.tasks.some(
+          (t) =>
+            t.phase === phase &&
+            t.scope === "core" &&
+            (phase === "launch" ? t.milestone : !t.milestone),
+        ),
       ) &&
       p.tasks.some(
         (t) => t.milestone && t.phase === "launch" && t.dependencies.length > 0,

@@ -17,6 +17,24 @@ import {
 import { createAssessment } from "../assessment/attempt";
 import { parsePayload, cloudReport } from "../cloud/codec";
 describe("project planner deterministic accounting", () => {
+  it("does not accept an all-milestone plan in place of actual delivery work", () => {
+    const a = projectFixture(),
+      p = readProject(a);
+    p.tasks = p.tasks.map((t) => ({
+      ...t,
+      milestone: true,
+      days: 0,
+      hours: 0,
+      fixedCost: 0,
+    }));
+    a.files.tasks = JSON.stringify(p.tasks);
+    expect(
+      checkProject(a, false).find((c) => c.id === "structure")?.passed,
+    ).toBe(false);
+    expect(checkProject(projectFixture(), false).every((c) => c.passed)).toBe(
+      true,
+    );
+  });
   it("requires the core deliverables to precede one linked launch milestone", () => {
     const a = projectFixture(),
       p = readProject(a);
