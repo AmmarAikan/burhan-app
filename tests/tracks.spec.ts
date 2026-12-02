@@ -1,11 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const plannedTracks = [{ id: "projects", name: "إدارة المشاريع" }];
-
-test("الكتالوج يعرض سبعة مسارات مع ستة مسارات عملية متاحة", async ({
-  page,
-}) => {
+test("الكتالوج يعرض سبعة مسارات عملية متاحة", async ({ page }) => {
   await page.goto("/tracks");
   const cards = page.getByRole("article");
   await expect(cards).toHaveCount(7);
@@ -66,15 +62,15 @@ test("الكتالوج يعرض سبعة مسارات مع ستة مسارات �
     "/tracks/design/tasks/event-registration",
   );
 
-  for (const track of plannedTracks) {
-    const card = page.getByRole("article", { name: track.name, exact: true });
-    await expect(card.getByText("قيد التطوير", { exact: true })).toBeVisible();
-    await expect(card.getByRole("link")).toHaveAttribute(
-      "href",
-      `/tracks/${track.id}`,
-    );
-    await expect(card.getByRole("paragraph")).not.toBeEmpty();
-  }
+  const projects = page.getByRole("article", {
+    name: "إدارة المشاريع",
+    exact: true,
+  });
+  await expect(projects.getByText("متاح", { exact: true })).toBeVisible();
+  await expect(projects.getByRole("link")).toHaveAttribute(
+    "href",
+    "/tracks/projects/tasks/event-platform",
+  );
 
   expect(
     await page.evaluate(
@@ -101,50 +97,16 @@ test("الكتالوج يعرض سبعة مسارات مع ستة مسارات �
   ).toBeVisible();
 });
 
-test("المسار المخطط يعرض المتطلبات دون أدوات لتنفيذ مهمة", async ({ page }) => {
-  const pageErrors: string[] = [];
-  page.on("pageerror", (error) => pageErrors.push(error.message));
-
-  for (const track of plannedTracks) {
-    await page.goto("/tracks");
-    await page
-      .getByRole("article", { name: track.name, exact: true })
-      .getByRole("link")
-      .click();
-    await expect(page).toHaveURL(new RegExp(`/tracks/${track.id}$`));
-    await expect(
-      page.getByRole("heading", { level: 1, name: track.name, exact: true }),
-    ).toBeVisible();
-    await expect(page).toHaveTitle(`${track.name} | بُرهان`);
-    await expect(page.getByText("قيد التطوير", { exact: true })).toBeVisible();
-    const requirements = page.getByRole("region", {
-      name: "متطلبات المهمة المخطط لها",
-    });
-    await expect(requirements.getByRole("listitem")).toHaveCount(3);
-    await expect(
-      page.getByText(/المهمة العملية والتقييم غير متاحين حاليًا/),
-    ).toBeVisible();
-    await expect(
-      page.locator("main input, main textarea, main button, main iframe"),
-    ).toHaveCount(0);
-    await expect(
-      page.getByRole("link", { name: "جرّب محاكاة التسويق الرقمي" }),
-    ).toHaveAttribute("href", "/simulation");
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-  }
-
-  expect(pageErrors).toEqual([]);
-  await page.goto("/tracks/data");
-  const accessibility = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa"])
-    .analyze();
-  expect(accessibility.violations).toEqual([]);
-  await page.getByRole("link", { name: "جميع المسارات" }).click();
-  await expect(page).toHaveURL(/\/tracks$/);
+test("تفاصيل إدارة المشاريع تفتح المخطط العملي", async ({ page }) => {
+  await page.goto("/tracks/projects");
+  await expect(page.getByText("متاح", { exact: true })).toBeVisible();
+  await page
+    .getByRole("link", { name: "ابدأ تخطيط المشروع", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/tracks\/projects\/tasks\/event-platform$/);
+  await expect(
+    page.getByRole("button", { name: "ابدأ تخطيط المشروع", exact: true }),
+  ).toBeVisible();
 });
 
 test("تفاصيل التسويق تفتح المحاكاة الحالية والمسار المجهول يعيد 404", async ({

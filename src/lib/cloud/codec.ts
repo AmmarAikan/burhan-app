@@ -1,5 +1,6 @@
 export { profilePreference, profileSchema, type Profile } from "./profile";
 import { z } from "zod";
+import { projectAttemptSchema, projectStorageKey, projectRoute, buildProjectReport } from "../project-task/task";
 import { uiuxAttemptSchema, uiuxStorageKey, uiuxRoute, buildUiuxReport } from "../uiux-task/task";
 import {
   fourAttemptSchema,
@@ -36,6 +37,7 @@ import { completedReport, reportFacts } from "../report";
 import { evaluatePlan } from "../adaptive/plan";
 import { cases, revisedLimits } from "../adaptive/cases";
 export const kinds = [
+  "project",
   "uiux",
   "web",
   "english",
@@ -48,6 +50,7 @@ export const kinds = [
 export type AttemptKind = (typeof kinds)[number];
 export const kindSchema = z.enum(kinds);
 export const adapters = {
+  project: { key: projectStorageKey, schema: projectAttemptSchema, title: "إدارة مشروع منصة الفعاليات", route: projectRoute },
   uiux: { key: uiuxStorageKey, schema: uiuxAttemptSchema, title: "تصميم تجربة المستخدم UI/UX", route: uiuxRoute },
   "english-four-skills": {
     key: fourStorageKey,
@@ -151,7 +154,8 @@ export function cloudReport(record: CloudRecord): object {
   const r = recordSchema.parse(record),
     raw = JSON.parse(r.payloadJson);
   let report: object;
-  if (r.kind === "uiux") report = buildUiuxReport(uiuxAttemptSchema.parse(raw));
+  if (r.kind === "project") report = buildProjectReport(projectAttemptSchema.parse(raw));
+  else if (r.kind === "uiux") report = buildUiuxReport(uiuxAttemptSchema.parse(raw));
   else if (r.kind === "english-four-skills")
     report = buildFourReport(fourAttemptSchema.parse(raw));
   else if (r.kind === "web")
