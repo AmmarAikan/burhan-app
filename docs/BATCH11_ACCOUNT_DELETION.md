@@ -47,3 +47,5 @@ Only `burhan-skills` was inspected through the existing operator session. No tok
 ## Remaining limits
 
 No live deletion, live Google reauthentication, live deletion IAM propagation or cross-service live failure was tested. Emulator credentials cannot prove real Google OAuth or IAM enforcement. The strict API intentionally returns 401 after the Auth identity disappears, even if a previous successful response was lost. A residual journal needs the separately approved operator recovery procedure; an Auth deletion cannot be rolled back by Git. Do not call this a Production-approved feature.
+
+Shared Firebase means a new fenced Preview alone is insufficient for a safe destructive pilot: older Production/retained deployments use Admin SDK and may still write without reading the fence. Before live deletion, independently inventory and protect those writers (approved compatible rollout with deletion OFF, or an approved verified account-API block). Firestore read rules alone cannot solve that cross-version write race. The runbook makes this a blocking live-test prerequisite; no block or rollout was applied here.
