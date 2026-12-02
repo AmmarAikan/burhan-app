@@ -1,0 +1,280 @@
+﻿TAP version 13
+# Subtest: future approved SHA passes without moving immutable exception
+ok 1 - future approved SHA passes without moving immutable exception
+  ---
+  duration_ms: 19.9107
+  ...
+# Subtest: compatible rollback uses same gate
+ok 2 - compatible rollback uses same gate
+  ---
+  duration_ms: 1.2381
+  ...
+# Subtest: fail closed: unfenced historical artifact
+ok 3 - fail closed: unfenced historical artifact
+  ---
+  duration_ms: 1.2657
+  ...
+# Subtest: fail closed: missing independent approval
+ok 4 - fail closed: missing independent approval
+  ---
+  duration_ms: 0.8693
+  ...
+# Subtest: fail closed: candidate supplied safe=true
+ok 5 - fail closed: candidate supplied safe=true
+  ---
+  duration_ms: 2.7947
+  ...
+# Subtest: fail closed: wrong source digest
+ok 6 - fail closed: wrong source digest
+  ---
+  duration_ms: 1.1602
+  ...
+# Subtest: fail closed: wrong SHA
+ok 7 - fail closed: wrong SHA
+  ---
+  duration_ms: 1.095
+  ...
+# Subtest: fail closed: wrong project
+ok 8 - fail closed: wrong project
+  ---
+  duration_ms: 1.0965
+  ...
+# Subtest: fail closed: wrong team
+ok 9 - fail closed: wrong team
+  ---
+  duration_ms: 1.1271
+  ...
+# Subtest: fail closed: wrong repository
+ok 10 - fail closed: wrong repository
+  ---
+  duration_ms: 1.4556
+  ...
+# Subtest: fail closed: wrong workflow
+ok 11 - fail closed: wrong workflow
+  ---
+  duration_ms: 1.1605
+  ...
+# Subtest: fail closed: failed CI
+ok 12 - fail closed: failed CI
+  ---
+  duration_ms: 0.7461
+  ...
+# Subtest: fail closed: pending CI
+ok 13 - fail closed: pending CI
+  ---
+  duration_ms: 0.6487
+  ...
+# Subtest: fail closed: stale proof
+ok 14 - fail closed: stale proof
+  ---
+  duration_ms: 0.7599
+  ...
+# Subtest: fail closed: stale snapshot
+ok 15 - fail closed: stale snapshot
+  ---
+  duration_ms: 0.7193
+  ...
+# Subtest: fail closed: future clock
+ok 16 - fail closed: future clock
+  ---
+  duration_ms: 1.0397
+  ...
+# Subtest: fail closed: unknown READY status
+ok 17 - fail closed: unknown READY status
+  ---
+  duration_ms: 0.8109
+  ...
+# Subtest: fail closed: missing flag evidence
+ok 18 - fail closed: missing flag evidence
+  ---
+  duration_ms: 0.8124
+  ...
+# Subtest: fail closed: deletion enabled
+ok 19 - fail closed: deletion enabled
+  ---
+  duration_ms: 0.7029
+  ...
+# Subtest: fail closed: pending deletion freeze
+ok 20 - fail closed: pending deletion freeze
+  ---
+  duration_ms: 0.7111
+  ...
+# Subtest: fail closed: auto promotion still enabled
+ok 21 - fail closed: auto promotion still enabled
+  ---
+  duration_ms: 0.6026
+  ...
+# Subtest: fail closed: independent alias controller
+ok 22 - fail closed: independent alias controller
+  ---
+  duration_ms: 0.7619
+  ...
+# Subtest: fail closed: unknown alias
+ok 23 - fail closed: unknown alias
+  ---
+  duration_ms: 1.1913
+  ...
+# Subtest: fail closed: duplicate alias
+ok 24 - fail closed: duplicate alias
+  ---
+  duration_ms: 1.2108
+  ...
+# Subtest: fail closed: alias to unsafe missing deployment
+ok 25 - fail closed: alias to unsafe missing deployment
+  ---
+  duration_ms: 1.091
+  ...
+# Subtest: fail closed: immutable hostname treated as mutable alias
+ok 26 - fail closed: immutable hostname treated as mutable alias
+  ---
+  duration_ms: 0.9864
+  ...
+# Subtest: fail closed: immutable artifact drift
+ok 27 - fail closed: immutable artifact drift
+  ---
+  duration_ms: 1.1669
+  ...
+# Subtest: fail closed: firewall disabled
+ok 28 - fail closed: firewall disabled
+  ---
+  duration_ms: 1.1678
+  ...
+# Subtest: fail closed: unexpected active rule
+ok 29 - fail closed: unexpected active rule
+  ---
+  duration_ms: 1.2063
+  ...
+# Subtest: fail closed: host rule Log
+ok 30 - fail closed: host rule Log
+  ---
+  duration_ms: 1.8316
+  ...
+# Subtest: fail closed: host rule invalid
+ok 31 - fail closed: host rule invalid
+  ---
+  duration_ms: 0.7855
+  ...
+# Subtest: fail closed: host exception expansion
+ok 32 - fail closed: host exception expansion
+  ---
+  duration_ms: 2.895
+  ...
+# Subtest: fail closed: path condition reintroduced
+ok 33 - fail closed: path condition reintroduced
+  ---
+  duration_ms: 0.9641
+  ...
+# Subtest: fail closed: duplicate proof
+ok 34 - fail closed: duplicate proof
+  ---
+  duration_ms: 0.5033
+  ...
+# Subtest: post-check requires three mutable aliases to converge
+ok 35 - post-check requires three mutable aliases to converge
+  ---
+  duration_ms: 0.7673
+  ...
+# Subtest: source digest binds file names and exact bytes; missing source fails
+ok 36 - source digest binds file names and exact bytes; missing source fails
+  ---
+  duration_ms: 2.428
+  ...
+# Subtest: controller defaults to dry-run and produces zero mutation calls
+ok 37 - controller defaults to dry-run and produces zero mutation calls
+  ---
+  duration_ms: 58.34
+  ...
+# Subtest: mocked valid release writes only the three mutable aliases
+ok 38 - mocked valid release writes only the three mutable aliases
+  ---
+  duration_ms: 7.618
+  ...
+# Subtest: controller rejects an unapproved writer before any mutation
+ok 39 - controller rejects an unapproved writer before any mutation
+  ---
+  duration_ms: 4.1025
+  ...
+# Subtest: API timeout and missing proof fail without mutations
+ok 40 - API timeout and missing proof fail without mutations
+  ---
+  duration_ms: 3.4002
+  ...
+# Subtest: unsafe rollback is refused before mutation
+ok 41 - unsafe rollback is refused before mutation
+  ---
+  duration_ms: 2.5089
+  ...
+# Subtest: fresh pre-check catches a concurrent alias change
+ok 42 - fresh pre-check catches a concurrent alias change
+  ---
+  duration_ms: 4.5149
+  ...
+# Subtest: partial alias failure stops; no automatic unsafe rollback
+ok 43 - partial alias failure stops; no automatic unsafe rollback
+  ---
+  duration_ms: 6.4838
+  ...
+# Subtest: post-promotion metadata drift stops alias writes
+ok 44 - post-promotion metadata drift stops alias writes
+  ---
+  duration_ms: 4.567
+  ...
+# Subtest: exclusive local lock refuses a second controller and releases after failure
+ok 45 - exclusive local lock refuses a second controller and releases after failure
+  ---
+  duration_ms: 4.4656
+  ...
+# Subtest: diagnostic CLI cannot accept execute or missing snapshot
+ok 46 - diagnostic CLI cannot accept execute or missing snapshot
+  ---
+  duration_ms: 3.57
+  ...
+# Subtest: valid diagnostic packet still cannot authorize execution
+ok 47 - valid diagnostic packet still cannot authorize execution
+  ---
+  duration_ms: 7.5856
+  ...
+# Subtest: independent read-only verifier binds deployed bytes, owner review and exact CI
+ok 48 - independent read-only verifier binds deployed bytes, owner review and exact CI
+  ---
+  duration_ms: 2.0978
+  ...
+# Subtest: independent verifier rejects no independent approval
+ok 49 - independent verifier rejects no independent approval
+  ---
+  duration_ms: 0.4505
+  ...
+# Subtest: independent verifier rejects approval for another SHA
+ok 50 - independent verifier rejects approval for another SHA
+  ---
+  duration_ms: 0.3497
+  ...
+# Subtest: independent verifier rejects wrong CI head
+ok 51 - independent verifier rejects wrong CI head
+  ---
+  duration_ms: 0.4488
+  ...
+# Subtest: independent verifier rejects missing Firebase CI job
+ok 52 - independent verifier rejects missing Firebase CI job
+  ---
+  duration_ms: 0.4406
+  ...
+# Subtest: independent verifier rejects changed deployed bytes
+ok 53 - independent verifier rejects changed deployed bytes
+  ---
+  duration_ms: 0.6807
+  ...
+# Subtest: independent verifier rejects owner API unavailable
+ok 54 - independent verifier rejects owner API unavailable
+  ---
+  duration_ms: 0.4402
+  ...
+1..54
+# tests 54
+# suites 0
+# pass 54
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 544.1736

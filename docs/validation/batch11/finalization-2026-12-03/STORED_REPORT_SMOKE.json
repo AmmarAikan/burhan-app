@@ -1,0 +1,15 @@
+{
+  "clientDate": "2026-12-03",
+  "host": "burhan-app-jade.vercel.app",
+  "approvedIdentityVerifiedBeforeRead": true,
+  "method": "GET",
+  "path": "/api/account/attempts/9b01e608-4c58-4fc6-a602-cc9aaa4807c0",
+  "status": 200,
+  "recordId": "9b01e608-4c58-4fc6-a602-cc9aaa4807c0",
+  "reportRendered": true,
+  "jsonDownloadControlsPresent": true,
+  "newCloudSaves": 0,
+  "restoreRepeated": false,
+  "fullJsonComparisonRepeated": false,
+  "note": "Read-only smoke for the new Host rule; accepted save/JSON/restore evidence retained. Existing Google session continued; OAuth popup was not repeated."
+}

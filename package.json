@@ -19,6 +19,7 @@
     "test:e2e": "node node_modules/@playwright/test/cli.js test",
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:spawn": "node --test tests/dependencies/cross-spawn.test.mjs",
+    "check:release": "node --test tests/release-guard.test.mjs",
     "check:demo": "node --import tsx scripts/check-demo.ts",
     "check:overview": "node scripts/check-overview.mjs",
     "test:firebase": "node scripts/run-firebase-tests.mjs",

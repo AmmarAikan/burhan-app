@@ -1,0 +1,17 @@
+{
+  "requestId": "4dzjb-1796254065702-9c4e2741f64b",
+  "xVercelId": "bom1::4dzjb-1796254065702-9c4e2741f64b",
+  "host": "burhan-m4xen65dh-ammar-aikan.vercel.app",
+  "path": "/",
+  "status": 403,
+  "action": "deny",
+  "ruleId": "rule_retire_nonapproved_deployment_hosts_IV2qli",
+  "source": "Vercel CDN Requests Details UI; not application status inference",
+  "logPhase": {
+    "requestId": "gglc7-1796253924400-da86233a328f",
+    "rootStatus": 200,
+    "ruleMatchesVisible": 43,
+    "planVisible": "Hobby",
+    "screenshot": "hobby-log-match.png"
+  }
+}

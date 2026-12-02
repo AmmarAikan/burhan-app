@@ -1,0 +1,82 @@
+{
+  "scope": "Explicit reviewed files only; preserve historical checkpoint folders; no git add .",
+  "evidenceDirectory": "docs/validation/batch11/finalization-2026-12-03",
+  "excludeFromPublication": [
+    "*.png"
+  ],
+  "evidenceScope": "Only sanitized text evidence accompanies the source/governance package; screenshots and historical checkpoints remain local",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "61012bc15ae9cc0ac96727096cef3b2c99d4d096c086bb70cb56ca6d046dd00a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1bff5ead6200bf302e22418ebbc922057dac5939416fbb9b9b131cf64692586d"
+    },
+    {
+      "path": "BATCH_11_RESUME.md",
+      "sha256": "1fbfad6042dabd7b54b869642128b3cd6d225bab1262b28348adee11d238f0fd"
+    },
+    {
+      "path": "BATCH_12_RESUME.md",
+      "sha256": "58f737077d5585c2717aa593bcfd01103d1bf7cd122ac2f4633bee3eccedfac6"
+    },
+    {
+      "path": "package.json",
+      "sha256": "933b451a617ebada72f6df89052bc25b388e43f822a3bebf9d7c9fad43f2e485"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "44c703101e021587bb5c3410b18a2e9275e27c15ca441487c471510959b75ac4"
+    },
+    {
+      "path": "config/release-policy.json",
+      "sha256": "b084697b333701114c1d63e474a12c52a189c87bb514af8c586d95e8c76f98bc"
+    },
+    {
+      "path": "schemas/release-attestation.schema.json",
+      "sha256": "11deed309c44099d65f62defddbf37a09219f4859f810f7f720ccaa3f7310ce1"
+    },
+    {
+      "path": "scripts/lib/release-guard.mjs",
+      "sha256": "ea9c44687a8356a17d107ca48f23b686cda7a9fe7ef6bf6f5eacbc7e401ba8a1"
+    },
+    {
+      "path": "scripts/lib/release-evidence.mjs",
+      "sha256": "285c848002d2bbd2c8b8b46f1b32b9ba7429ccbbda22e4ea21325139d70c653e"
+    },
+    {
+      "path": "scripts/check-release.mjs",
+      "sha256": "e3a09f2dd4f0462ce9b19e7d7aa0f9b9f28626368375d90b19f2f861517b1c45"
+    },
+    {
+      "path": "scripts/controlled-release.mjs",
+      "sha256": "5e54a774389d758d55db13980fbfdcfcb603fdad2ba11453e42fd526cc5ba304"
+    },
+    {
+      "path": "tests/release-guard.test.mjs",
+      "sha256": "afc464258821e1db06265a1feec52c2c7c28edd11d779bd9d0ffa1cb901443d5"
+    },
+    {
+      "path": "docs/RELEASE_RUNBOOK.md",
+      "sha256": "2256806827c73fbd5016bdecb3b50710137214bd917c2a5be151d594e6cdca78"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "667592147d1058a0d524f47676e3d8a049c7b7e32c739cd5c0859876fe495cb6"
+    },
+    {
+      "path": "docs/BACKLOG.md",
+      "sha256": "97fb69409358c6b373c5cf7824b476a4b85ad35e9eebb524f31219f8ad85c94f"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_LOG.md",
+      "sha256": "f5caf7344bfb4201e916a75ca1a168f0fcce968e15c64c6f0e52add8c3f81fb8"
+    },
+    {
+      "path": "docs/BATCH11_ACCOUNT_DELETION.md",
+      "sha256": "0b75291f680d77c1515aefcd84978620b85e5b0931dfa2cf53a2058b998efec0"
+    }
+  ]
+}
