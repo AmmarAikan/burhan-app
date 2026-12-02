@@ -17,6 +17,7 @@ import {
   type LocalCandidate,
 } from "@/lib/cloud/local";
 import { SavedReport } from "./saved-report";
+import { DeleteAccount } from "./delete-account";
 import styles from "./account.module.css";
 export function Dashboard() {
   const account = useAccount();
@@ -87,11 +88,19 @@ export function Dashboard() {
           </p>
         </section>
       ) : (
-        <SignedDashboard key={account.user.uid} />
+        <div key={account.user.uid}>
+          <DeleteAccount />
+          {!account.deletionPending && <SignedDashboard />}
+        </div>
       )}
       {account.error && (
         <p className={styles.error} role="alert">
           {account.error}
+        </p>
+      )}
+      {account.notice && (
+        <p role="status" className={styles.success}>
+          {account.notice}
         </p>
       )}
     </main>
@@ -296,9 +305,8 @@ function SignedDashboard() {
           </button>
         </div>
         <p className={styles.note}>
-          يمكنك حذف محاولاتك السحابية أدناه. حذف الحساب وكل بياناته يحتاج إعادة
-          مصادقة وحذفًا خادميًا مترابطًا؛ هذه الوظيفة غير منفذة ولا يوجد زر يدّعي
-          إتمامها.
+          يمكنك حذف محاولة سحابية منفردة أدناه أو حذف الحساب بالكامل من قسم حذف
+          الحساب.
         </p>
       </section>
       <section className={styles.panel} aria-label="نقل محاولات الجهاز">

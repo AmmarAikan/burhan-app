@@ -5,6 +5,7 @@ import {
   getRedirectResult,
   onAuthStateChanged,
   signInWithPopup,
+  reauthenticateWithPopup,
   signInWithRedirect,
   signOut,
   type User,
@@ -21,11 +22,16 @@ type AuthState = {
   loading: boolean;
   busy: boolean;
   error: string;
+  notice: string;
+  deletionPending: boolean;
   configured: boolean;
   api: (path: string, init?: RequestInit) => Promise<unknown>;
   login: (redirect?: boolean) => Promise<void>;
   logout: () => Promise<void>;
   reloadProfile: () => Promise<void>;
+  reauthenticate: () => Promise<void>;
+  finishDeletion: () => Promise<void>;
+  beginDeletion: () => void;
 };
 export class CloudError extends Error {
   constructor(
@@ -46,6 +52,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [profile, setProfile] = useState<Profile | null>(null),
     [loading, setLoading] = useState(() => !!publicConfig()),
     [busy, setBusy] = useState(false),
+    [deletionPending, setDeletionPending] = useState(false),
+    [notice, setNotice] = useState(""),
     [error, setError] = useState("");
   const current = useRef<User | null>(null),
     controller = useRef<AbortController | null>(null);
@@ -67,8 +75,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const body = await response.json();
     if (current.current?.uid !== owner.uid)
       throw new CloudError(401, "session-changed");
-    if (!response.ok)
+    if (!response.ok) {
+      if (body.error === "account-deleting") setDeletionPending(true);
       throw new CloudError(response.status, body.error ?? "unavailable");
+    }
     return body;
   }
   async function reloadProfile() {
@@ -80,7 +90,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setProfile(p);
         setError("");
       }
-    } catch {
+    } catch (error) {
+      if (error instanceof CloudError && error.code === "account-deleting") {
+        if (current.current?.uid === owner.uid) setDeletionPending(true);
+        return;
+      }
       if (current.current?.uid === owner.uid)
         setError(
           "تعذر فتح ملف الحساب. تحقق من إعداد الخادم وقواعد Firebase؛ الحفظ المحلي يعمل.",
@@ -102,6 +116,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             current.current = next;
             setUser(next);
             setProfile(null);
+            setDeletionPending(false);
             setError("");
             setLoading(false);
             if (next) void reloadProfile();
@@ -137,6 +152,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
   async function login(redirect = false) {
     setBusy(true);
+    setNotice("");
     setError("");
     try {
       const auth = await clientAuth();
@@ -164,6 +180,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setBusy(false);
     }
   }
+  async function reauthenticate() {
+    const owner = current.current;
+    if (!owner) throw new CloudError(401, "unauthenticated");
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({
+      prompt: "select_account",
+      login_hint: owner.email ?? "",
+    });
+    await reauthenticateWithPopup(owner, provider);
+    if (current.current?.uid !== owner.uid)
+      throw new CloudError(401, "session-changed");
+    await owner.getIdToken(true);
+  }
+  async function finishDeletion() {
+    current.current = null;
+    controller.current?.abort();
+    setUser(null);
+    setProfile(null);
+    setDeletionPending(false);
+    setNotice(
+      "حُذف الحساب ومحاولاته السحابية نهائيًا. محاولات هذا الجهاز باقية.",
+    );
+    const auth = await clientAuth();
+    if (auth) await signOut(auth);
+  }
   return (
     <Context.Provider
       value={{
@@ -172,11 +213,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loading,
         busy,
         error,
+        notice,
+        deletionPending,
         configured: !!publicConfig(),
         api,
         login,
         logout,
         reloadProfile,
+        reauthenticate,
+        finishDeletion,
+        beginDeletion: () => setDeletionPending(true),
       }}
     >
       {children}
