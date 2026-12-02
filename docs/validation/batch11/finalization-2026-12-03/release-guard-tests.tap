@@ -1,4 +1,4 @@
-﻿TAP version 13
+TAP version 13
 # Subtest: future approved SHA passes without moving immutable exception
 ok 1 - future approved SHA passes without moving immutable exception
   ---

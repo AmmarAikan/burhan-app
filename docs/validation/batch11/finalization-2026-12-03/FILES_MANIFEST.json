@@ -82,7 +82,7 @@
     {
       "path": "REVIEW_FILES.json",
       "bytes": 2846,
-      "sha256": "cea0ec0a077e2f26f20e58c37c00016d2b5658b1ea4719a9c6f74f5fe162ff5d",
+      "sha256": "819a0a7cacd348832c6ac4e96a3b0add68d4d5f9aa4ee5214033bd4e6b728020",
       "distribution": "reviewed-text"
     },
     {
@@ -105,8 +105,8 @@
     },
     {
       "path": "release-guard-tests.tap",
-      "bytes": 7848,
-      "sha256": "824de3b7064250e0f3dbcaa376bbdd31eb77415315aa5c71ecd99c08ac468a24",
+      "bytes": 7565,
+      "sha256": "aba14e62f028e3d8588b42e77857e84375627b5114cb041822eafafc601f4b7e",
       "distribution": "reviewed-text"
     },
     {
