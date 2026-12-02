@@ -59,6 +59,12 @@ export function ProjectSchedule({
       )}
       <ul className={styles.diagnostics} aria-label="تشخيص قيود المشروع">
         {!c.references && <li>معرّفات أو مراجع اعتماديات غير صالحة.</li>}
+        {!c.deliveryLinks && (
+          <li>
+            اربط جميع المخرجات الأساسية بمعلم إطلاق واحد عبر الاعتماديات، بما
+            فيها الاختبار والتدريب.
+          </li>
+        )}
         {c.cycle && <li>اعتماديات دائرية؛ الجدولة غير قابلة للحساب.</li>}
         {!c.timing && (
           <li>

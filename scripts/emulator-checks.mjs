@@ -4,8 +4,14 @@ import os from "node:os";
 const env = { ...process.env };
 const fourOnly = env.FIREBASE_TEST_SCOPE === "english-four";
 const uiuxOnly = env.FIREBASE_TEST_SCOPE === "uiux";
+const projectOnly = env.FIREBASE_TEST_SCOPE === "project";
 const webPort = env.FIREBASE_TEST_WEB_PORT ?? "3205";
-if (!/^\d{4,5}$/.test(webPort) || Number(webPort) < 1024 || Number(webPort) > 65535) throw new Error("Invalid local emulator web port");
+if (
+  !/^\d{4,5}$/.test(webPort) ||
+  Number(webPort) < 1024 ||
+  Number(webPort) > 65535
+)
+  throw new Error("Invalid local emulator web port");
 const webOrigin = `http://127.0.0.1:${webPort}`;
 async function run(args, extra = {}) {
   return new Promise((resolve, reject) => {
@@ -20,16 +26,20 @@ async function run(args, extra = {}) {
     p.on("error", reject);
   });
 }
-if (env.FIREBASE_TEST_SKIP_API !== "true") await run([
-  "--conditions=react-server",
-  "--import",
-  "tsx",
-  "--test",
-  "--test-concurrency=1",
-  ...(fourOnly || uiuxOnly ? [] : ["tests/firebase/rules.test.ts", "tests/firebase/api.test.ts"]),
-  ...(uiuxOnly ? [] : ["tests/firebase/english-four.test.ts"]),
-  ...(fourOnly ? [] : ["tests/firebase/uiux.test.ts"]),
-]);
+if (env.FIREBASE_TEST_SKIP_API !== "true")
+  await run([
+    "--conditions=react-server",
+    "--import",
+    "tsx",
+    "--test",
+    "--test-concurrency=1",
+    ...(fourOnly || uiuxOnly || projectOnly
+      ? []
+      : ["tests/firebase/rules.test.ts", "tests/firebase/api.test.ts"]),
+    ...(uiuxOnly || projectOnly ? [] : ["tests/firebase/english-four.test.ts"]),
+    ...(fourOnly || projectOnly ? [] : ["tests/firebase/uiux.test.ts"]),
+    ...(fourOnly || uiuxOnly ? [] : ["tests/firebase/project.test.ts"]),
+  ]);
 const webEnv = {
   ...env,
   NEXT_PUBLIC_FIREBASE_API_KEY: "demo-emulator-key",
@@ -66,9 +76,14 @@ try {
     [
       "node_modules/@playwright/test/cli.js",
       "test",
-      ...(fourOnly || uiuxOnly ? [] : ["tests/account-emulator.spec.ts"]),
-      ...(uiuxOnly ? [] : ["tests/english-four-emulator.spec.ts"]),
-      ...(fourOnly ? [] : ["tests/uiux-emulator.spec.ts"]),
+      ...(fourOnly || uiuxOnly || projectOnly
+        ? []
+        : ["tests/account-emulator.spec.ts"]),
+      ...(uiuxOnly || projectOnly
+        ? []
+        : ["tests/english-four-emulator.spec.ts"]),
+      ...(fourOnly || projectOnly ? [] : ["tests/uiux-emulator.spec.ts"]),
+      ...(fourOnly || uiuxOnly ? [] : ["tests/project-emulator.spec.ts"]),
     ],
     {
       ...webEnv,

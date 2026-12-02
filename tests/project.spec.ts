@@ -9,7 +9,9 @@ import {
   projectKey,
   projectRoute,
 } from "./project-ui";
-import { completedProject } from "./project-fixture";
+import { completedProject, projectFixture } from "./project-fixture";
+import { createAssessment } from "../src/lib/assessment/attempt";
+import { emptyProject, projectTask } from "../src/lib/project-task/task";
 test("Project: editable planner, errors, fixed baseline, crisis, revised schedule and report JSON", async ({
   page,
 }) => {
@@ -42,6 +44,14 @@ test("Project: editable planner, errors, fixed baseline, crisis, revised schedul
     "الدورات",
   );
   await page.getByLabel("تعتمد على إطلاق الفعالية", { exact: true }).uncheck();
+  await page.getByRole("button", { name: "تحرير مهمة 6", exact: true }).click();
+  await page.getByLabel("تعتمد على تدريب العمليات", { exact: true }).uncheck();
+  await page.getByLabel("تعتمد على تحليل المتطلبات", { exact: true }).check();
+  await expect(page.getByLabel("تشخيص قيود المشروع")).toContainText(
+    "اربط جميع المخرجات الأساسية",
+  );
+  await page.getByLabel("تعتمد على تحليل المتطلبات", { exact: true }).uncheck();
+  await page.getByLabel("تعتمد على تدريب العمليات", { exact: true }).check();
   await page.getByRole("button", { name: "تحرير مهمة 7", exact: true }).click();
   await page.getByLabel("بداية المهمة", { exact: true }).fill("2");
   await expect(page.getByLabel("تشخيص قيود المشروع")).toContainText(
@@ -125,6 +135,54 @@ test("Project: editable planner, errors, fixed baseline, crisis, revised schedul
       .violations,
   ).toEqual([]);
   expect(errors).toEqual([]);
+});
+test("Project: negotiated deadline is a visible unapproved proposal", async ({
+  page,
+}) => {
+  const draft = projectFixture(),
+    rows = JSON.parse(draft.files.tasks);
+  rows[5].start = 35;
+  draft.files.tasks = JSON.stringify(rows);
+  const a = {
+    ...createAssessment(
+      projectTask,
+      emptyProject,
+      crypto.randomUUID(),
+      new Date().toISOString(),
+    ),
+    draft,
+    rationale: draft.files.explanation,
+  };
+  await page.goto(projectRoute);
+  await page.evaluate(
+    ({ k, a }) => localStorage.setItem(k, JSON.stringify(a)),
+    { k: projectKey, a },
+  );
+  await page.reload();
+  await expect(page.getByLabel("تشخيص قيود المشروع")).toContainText(
+    "موعد الراعي الأصلي غير محقق",
+  );
+  await page
+    .getByLabel("حالة حدود الخطة", { exact: true })
+    .selectOption("proposal");
+  await page.getByLabel("الموعد المقترح", { exact: true }).fill("35");
+  await page
+    .getByLabel("طلب الموافقة والمبرر", { exact: true })
+    .fill(
+      "أطلب موافقة الراعي على تمديد معلن، وأوضح أثره ولا أعتبر الطلب موافقة فعلية.",
+    );
+  await page
+    .getByRole("button", { name: "افحص خطة المشروع", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "ثبّت الخطة الأولى واكشف الأزمة", exact: true })
+    .click();
+  await expect(
+    page.getByRole("complementary", { name: "أزمة المشروع", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("خطة مشروطة بطلب تغيير غير معتمد.", { exact: true }).last(),
+  ).toBeVisible();
 });
 test("Project: corrupt local data preserved until explicit backed-up restart", async ({
   page,

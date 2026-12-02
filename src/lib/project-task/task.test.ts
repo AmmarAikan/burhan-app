@@ -17,6 +17,19 @@ import {
 import { createAssessment } from "../assessment/attempt";
 import { parsePayload, cloudReport } from "../cloud/codec";
 describe("project planner deterministic accounting", () => {
+  it("requires the core deliverables to precede one linked launch milestone", () => {
+    const a = projectFixture(),
+      p = readProject(a);
+    p.tasks[5].dependencies = ["analysis"];
+    a.files.tasks = JSON.stringify(p.tasks);
+    expect(calculateProject(p, false).timing).toBe(true);
+    expect(calculateProject(p, false).deliveryLinks).toBe(false);
+    expect(checkProject(a, false).find((c) => c.id === "graph")?.passed).toBe(
+      false,
+    );
+    p.tasks[5].dependencies = ["training"];
+    expect(calculateProject(p, false).deliveryLinks).toBe(true);
+  });
   it("starts empty and reconstructs exact first/revised budgets, duration and resources", () => {
     expect(checkProject(emptyProject, false).some((c) => !c.passed)).toBe(true);
     const first = calculateProject(readProject(projectFixture()), false),

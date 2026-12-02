@@ -252,6 +252,22 @@ export function calculateProject(p: ProjectPlan, revised: boolean) {
   }
   p.tasks.forEach(visit);
   const readyDay = revised ? 8 : 2;
+  const launches = p.tasks.filter((t) => t.phase === "launch" && t.milestone);
+  const requiredForLaunch = new Set<string>();
+  function includePrerequisites(key: string) {
+    if (requiredForLaunch.has(key)) return;
+    requiredForLaunch.add(key);
+    for (const parent of map.get(key)?.dependencies ?? [])
+      includePrerequisites(parent);
+  }
+  if (launches.length === 1) includePrerequisites(launches[0].id);
+  const deliveryLinks =
+    references &&
+    !cycle &&
+    launches.length === 1 &&
+    p.tasks
+      .filter((t) => t.scope === "core")
+      .every((t) => requiredForLaunch.has(t.id));
   const earliest = new Map<string, number>();
   if (references && !cycle)
     for (const t of ordered)
@@ -307,6 +323,7 @@ export function calculateProject(p: ProjectPlan, revised: boolean) {
     rows,
     references,
     cycle,
+    deliveryLinks,
     timing,
     capacities,
     conflicts,
@@ -321,6 +338,7 @@ export function calculateProject(p: ProjectPlan, revised: boolean) {
       references &&
       !cycle &&
       timing &&
+      deliveryLinks &&
       capacities.every((m) => m.available <= m.maximum) &&
       conflicts.length === 0 &&
       finish <= 30 &&
@@ -374,7 +392,7 @@ export function checkProject(a: Artifact, revised: boolean, first?: Artifact) {
             ? t.days === 0 && t.hours === 0 && t.fixedCost === 0
             : t.days > 0 && t.hours > 0),
       ),
-    c.references && !c.cycle && c.timing,
+    c.references && !c.cycle && c.timing && c.deliveryLinks,
     c.capacities.every((m) => m.available <= m.maximum) &&
       c.conflicts.length === 0,
     c.finish <= p.terms.deadline &&
