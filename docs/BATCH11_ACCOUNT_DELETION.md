@@ -1,5 +1,7 @@
 # Batch 11 — account deletion integration and verification
 
+Latest read-only predeployment audit (2026-12-02): [deployment inventory and staged rollout decision](BATCH11_PREDEPLOY_SECURITY_AUDIT.md). It inventories 52 deployments / 14 aliases, identifies reachable unfenced writers and legacy deletion endpoints, and keeps the live pilot BLOCKED pending independently verified containment. This supplements the local acceptance below; it does not authorize a release or live operation.
+
 Base: `b7c7d99138ef8a2210932d6c9c8a7cb815499392`. Branch: `codex/batch11-account-deletion-integration`.
 Old PR #4 is preserved, not merged. Its selected deletion/UI/fence changes were applied to current main; current codecs, all nine serialized formats for seven tracks, listening validation and strict Firebase Admin token verification remain intact.
 
