@@ -1,0 +1,42 @@
+# Batch 11 — controlled live pilot, recovery and release gates
+
+Nothing in this document authorizes an operation. This batch permits live reads only. No Firebase/IAM/env changes, signing, live deletion, new identities, Production deploy or merge were performed.
+
+## State machine and safe recovery
+
+1. Strict verified owner + recent Google provider + exact phrase + consent → create minimal `accountDeletions/<verified uid>` fence (`attempts`, immutable startedAt).
+2. Delete up to 20 owner attempts per transaction. All API writers read the same fence; direct client writes are denied by rules. A full batch returns pending without deleting Auth.
+3. Last batch deletes profile and changes phase to `auth`. Verify no profile/attempts remain, then delete the same Auth UID.
+4. Private `recoverCompletedDeletion(uid, expectedStartedAt, finalize=false)` reads job/profile/attempts and requires Auth `user-not-found`. It refuses any surviving identity/data, malformed job, phase other than auth or mismatching operation timestamp. Only `finalize=true` removes the exact completed minimal fence, inside a transaction. No HTTP route accepts an operator target UID.
+5. API returns deleted only after the same absence checks and successful journal cleanup. Normal retry needs a still-existing identity and fresh Google token; it cannot accept an expired/revoked token or bypass missing identity verification.
+
+If identity is gone and journal remains: block account writes, record exact UID/start timestamp/phase in a private incident record, verify they match the approved target and approved operation, and compare other-account baseline hashes/versions. Run private recovery in **inspect mode first** in a trusted server/operator environment using existing credentials, never a browser endpoint. Obtain explicit approval for that exact UID/operation before calling finalize. It only removes the completed journal, never deletes residual data or another identity. Missing/malformed jobs, unexpected data or Auth errors require investigation; leave the fence intact. Do not reconstruct an identity or clear a guard to make a UI appear successful. Test fixture residual cleanup is not a live recovery instruction.
+
+If a response was lost but no journal remains, inspect Auth/profile/attempt absence read-only against the recorded approved UID. UI does not infer success from a network error. Operator evidence is required to confirm completion. If identity remains, resume through normal same-owner API after Google reauthentication.
+
+## Exact approval needed for a future live pilot
+
+- Identity: reuse the historical synthetic UID in the private `phase2/live-synthetic-state.json`, currently `burhan-qa-delete-b3f8b42627c2459ab46af08ce463dc43`. It has no Google provider. **A custom token alone is intentionally rejected by the new deletion API.** Do not rerun the old live harness or weaken the provider policy.
+- Before deletion, obtain separate approval to link this existing synthetic UID to a dedicated controlled Google test credential that is not linked to another Firebase UID, with manual Google authentication, preserving this UID and creating no replacement. If no such credential exists, stop and request a revised identity plan. Never merge/unlink the existing test or personal Google accounts. Alternatively a different existing Google test UID would require new explicit deletion approval and is outside the currently approved historical identity scope.
+- If linking requires custom-token access to the old synthetic UID: separately approve an operator-only `iam.serviceAccounts.signBlob` binding on the existing Preview service account, conditional expiry at most 10 minutes, removal immediately after the one signature. No service-account key creation/export or permanent runtime signing grant. No signing is needed merely to run current Emulator tests.
+- Temporarily bind the existing one-permission `firebaseauth.users.delete` custom role to **Preview runtime only**. Use an approved conditional expiry of at most 10 minutes and remove immediately after success or safe stop; verify both project and service-account policies. Production gets no role in the pilot. This IAM permission is project-wide, **not UID-scoped**; the independently checked server allowlist and operator target guards constrain the application pilot.
+- Explicit approval to configure this branch's Preview only with the existing account settings, exact authorized auth domain if necessary, `ACCOUNT_DELETION_ENABLED=true` and `ACCOUNT_DELETION_ALLOWED_UID=<approved exact synthetic uid>`, then rebuild Preview. No wildcard, key creation or Production variable changes are implied. Currently no such configuration was changed.
+- Explicit approval to seed only synthetic profile/attempts under that UID, record aggregate/version/hash baselines for other accounts without exporting their payloads, then run one real Google reauthentication/consent/delete flow. On failure preserve the fence and evidence. Never inject live faults; partial failure exercises stay in Emulator.
+- Verify Auth/profile/all nine attempt formats/journal absent and other-account baselines unchanged, then turn deletion off, remove the temporary binding immediately and verify removal. Expiry is a backstop, not a substitute for explicit cleanup. Retain only redacted audit evidence. No Production approval is implied by pilot success.
+
+## Future release order (requires independent approval)
+
+1. Reverify exact PR head, CI, rules hash, no unknown journals and IAM; get working real Google/Preview pilot evidence and close its limitations. Inventory current persisted namespaces (users/profile, users/attempts and minimal journals); future data collections require revisiting deletion.
+2. Keep deletion disabled. Rules must enforce owner reads plus pending fence and deny all direct writes. Today's published rules already match; do not republish or restore older unfenced rules without a reviewed reason. Validate active-account read/save compatibility on Emulator first.
+3. Merge/deploy the compatible code **only after final approval**, with deletion flag still off. Confirm seven task/report codecs, Google/save/restore, demo/video and account availability. No automatic database migration is needed.
+4. Separately approve the narrow Production deletion permission and activation settings if the feature is to be released; existing Auth viewer and datastore roles are not changed automatically. Pilot with an explicit UID allowlist first. Verify closure and isolation before any wider enablement.
+
+## Failure and rollback order
+
+- Stop initiating deletions first (server flag off / retain fence for operations already started). Disabling the flag stops retries too: inspect existing jobs before choosing any recovery action. Never erase a fence as a rollback.
+- Before reverting to code that does not consult the fence, **block ALL `/api/account/*` at the existing deployment's edge** using an explicitly approved temporary rule, independent of app version. Cover GET (profile can write), POST, PATCH, DELETE and all nested attempts/deletion routes. Verify status 403/503 and no backend writes, while guest tasks and public media still return normally. Do not rely only on hiding a button, removing Auth deletion IAM, or blocking DELETE; the datastore role can still mutate documents.
+- If an independent block is unavailable or cannot be verified, do not roll back to fence-unaware code. Keep the current safe code disabled, document the incident, and request approval. No firewall or environment change was performed during this batch.
+- Preserve journal state. Resolve each known job with the same-owner flow while Auth exists, or approved operation-bound cleanup when Auth/data are absent. Unknown records require investigation.
+- Remove temporary deletion/signing bindings; verify removal. Keep fenced rules. Only after every job is understood and the rollback code is proven compatible may the independent block be removed, with approval. Restoring code cannot recover erased data/identity; no automatic backup restoration is claimed.
+
+Firebase contracts: [verify tokens](https://firebase.google.com/docs/auth/admin/verify-id-tokens), [session revocation](https://firebase.google.com/docs/auth/admin/manage-sessions), [IAM permissions](https://firebase.google.com/docs/projects/iam/permissions). This runbook does not authorize execution of its live steps.

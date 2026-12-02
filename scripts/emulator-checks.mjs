@@ -5,6 +5,7 @@ const env = { ...process.env };
 const fourOnly = env.FIREBASE_TEST_SCOPE === "english-four";
 const uiuxOnly = env.FIREBASE_TEST_SCOPE === "uiux";
 const projectOnly = env.FIREBASE_TEST_SCOPE === "project";
+const deletionOnly = env.FIREBASE_TEST_SCOPE === "deletion";
 const webPort = env.FIREBASE_TEST_WEB_PORT ?? "3205";
 if (
   !/^\d{4,5}$/.test(webPort) ||
@@ -36,9 +37,18 @@ if (env.FIREBASE_TEST_SKIP_API !== "true")
     ...(fourOnly || uiuxOnly || projectOnly
       ? []
       : ["tests/firebase/rules.test.ts", "tests/firebase/api.test.ts"]),
-    ...(uiuxOnly || projectOnly ? [] : ["tests/firebase/english-four.test.ts"]),
-    ...(fourOnly || projectOnly ? [] : ["tests/firebase/uiux.test.ts"]),
-    ...(fourOnly || uiuxOnly ? [] : ["tests/firebase/project.test.ts"]),
+    ...(uiuxOnly || projectOnly || deletionOnly
+      ? []
+      : ["tests/firebase/english-four.test.ts"]),
+    ...(fourOnly || projectOnly || deletionOnly
+      ? []
+      : ["tests/firebase/uiux.test.ts"]),
+    ...(fourOnly || uiuxOnly || deletionOnly
+      ? []
+      : ["tests/firebase/project.test.ts"]),
+    ...(fourOnly || uiuxOnly || projectOnly
+      ? []
+      : ["tests/firebase/deletion.test.ts"]),
   ]);
 const webEnv = {
   ...env,
@@ -76,14 +86,21 @@ try {
     [
       "node_modules/@playwright/test/cli.js",
       "test",
-      ...(fourOnly || uiuxOnly || projectOnly
+      ...(fourOnly || uiuxOnly || projectOnly || deletionOnly
         ? []
         : ["tests/account-emulator.spec.ts"]),
-      ...(uiuxOnly || projectOnly
+      ...(uiuxOnly || projectOnly || deletionOnly
         ? []
         : ["tests/english-four-emulator.spec.ts"]),
-      ...(fourOnly || projectOnly ? [] : ["tests/uiux-emulator.spec.ts"]),
-      ...(fourOnly || uiuxOnly ? [] : ["tests/project-emulator.spec.ts"]),
+      ...(fourOnly || projectOnly || deletionOnly
+        ? []
+        : ["tests/uiux-emulator.spec.ts"]),
+      ...(fourOnly || uiuxOnly || deletionOnly
+        ? []
+        : ["tests/project-emulator.spec.ts"]),
+      ...(fourOnly || uiuxOnly || projectOnly
+        ? []
+        : ["tests/account-deletion-emulator.spec.ts"]),
     ],
     {
       ...webEnv,

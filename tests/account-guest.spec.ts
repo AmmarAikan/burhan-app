@@ -19,6 +19,8 @@ test("guest dashboard: missing Firebase is explicit, tasks remain available, no 
   const responses = await Promise.all([
     request.get("/api/account/attempts"),
     request.get("/api/account/profile"),
+    request.get("/api/account/deletion"),
+    request.delete("/api/account/deletion", {data:{confirmation:"حذف حسابي نهائيًا",consent:true}}),
     request.get("/api/account/attempts/" + id),
     request.post("/api/account/attempts", { data: {} }),
     request.patch("/api/account/profile", {

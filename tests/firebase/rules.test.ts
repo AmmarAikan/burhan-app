@@ -103,3 +103,19 @@ test("rules: no public users, attempts, reports, companies or role escalation", 
     setDoc(doc(db, "users/alice/reports/public"), { public: true }),
   );
 });
+test("rules: deletion fences block owner reads and cannot be read, created or removed by clients", async () => {
+  await env.withSecurityRulesDisabled(async (c) => {
+    await setDoc(doc(c.firestore(), "accountDeletions/alice"), {
+      phase: "attempts",
+      startedAt: new Date().toISOString(),
+    });
+  });
+  const db = env.authenticatedContext("alice").firestore();
+  await assertFails(getDoc(doc(db, "users/alice")));
+  await assertFails(getDoc(doc(db, "users/alice/attempts/attempt-a")));
+  await assertFails(getDocs(collection(db, "users/alice/attempts")));
+  await assertFails(getDoc(doc(db, "accountDeletions/alice")));
+  await assertFails(deleteDoc(doc(db, "accountDeletions/alice")));
+  await assertFails(setDoc(doc(db, "accountDeletions/bob"), { phase: "auth" }));
+  await assertFails(getDocs(collection(db, "accountDeletions")));
+});

@@ -50,8 +50,8 @@ export function DeleteAccount() {
     setBusy(true);
     setFailure("");
     try {
-      // Initial deletion always opens Google's reauthentication UI. A retry may
-      // use the same fresh token to recover even if Auth deletion already ran.
+      // Initial deletion always opens Google's reauthentication UI. User retries
+      // work only while the identity exists; post-Auth cleanup needs an operator.
       if (!started) await reauthenticate();
       setStarted(true);
       beginDeletion();
