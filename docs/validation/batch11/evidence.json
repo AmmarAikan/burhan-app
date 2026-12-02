@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-02",
+  "base": "b7c7d99138ef8a2210932d6c9c8a7cb815499392",
+  "codeCheckpoint": "207f7ade24106a7225bc52b6d19b2ef59c9c4d3d",
+  "vitest": {
+    "files": 16,
+    "passed": 122
+  },
+  "emulator": {
+    "apiRulesPassed": 16,
+    "browserPassed": 4,
+    "mode": "official local Auth/Firestore emulators; fake Google IdP SDK credentials; no real OAuth"
+  },
+  "buildBrowserPassed": 6,
+  "lint": true,
+  "typecheck": true,
+  "build": true,
+  "auditProductionVulnerabilities": 0,
+  "secretScan": true,
+  "desktop": "### Result\n{\"mode\":\"desktop\",\"localEmulator\":true,\"checks\":[\"canceled before final action\",\"real emulator deletion batches completed\",\"localStorage and Speaking IndexedDB retained\"],\"api\":[{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/attempts\",\"status\":200},{\"path\":\"/api/account/attempts\",\"status\":200},{\"path\":\"/api/account/profile\",\"status\":200},{\"path\":\"/api/account/profile\",\"status\":409},{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/attempts\",\"status\":200},{\"path\":\"/api/account/attempts\",\"status\":200},{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/deletion\",\"status\":200}],\"pageErrors\":0,\"overflow\":false,\"realGoogleOAuth\":false}\n",
+  "mobile": "### Result\n{\"mode\":\"mobile\",\"localEmulator\":true,\"checks\":[\"canceled before final action\",\"real emulator deletion batches completed\",\"localStorage and Speaking IndexedDB retained\"],\"api\":[{\"path\":\"/api/account/attempts\",\"status\":200},{\"path\":\"/api/account/profile\",\"status\":200},{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/attempts\",\"status\":200},{\"path\":\"/api/account/profile\",\"status\":409},{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/attempts\",\"status\":200},{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/attempts\",\"status\":200},{\"path\":\"/api/account/deletion\",\"status\":200},{\"path\":\"/api/account/deletion\",\"status\":200}],\"pageErrors\":0,\"overflow\":false,\"realGoogleOAuth\":false}\n",
+  "preview": "### Result\n{\"checks\":[{\"path\":\"/tracks\",\"status\":200,\"heading\":\"اختر مسار المحاكاة\"},{\"path\":\"/simulation\",\"status\":200,\"heading\":\"محاكاة العمل التكيفية\"},{\"path\":\"/tracks/web-development/tasks/registration\",\"status\":200,\"heading\":\"إصلاح وتطوير نموذج تسجيل متجاوب\"},{\"path\":\"/tracks/english/tasks/four-skills\",\"status\":200,\"heading\":\"Professional English Assessment 2.0\"},{\"path\":\"/tracks/data/tasks/operations-analysis\",\"status\":200,\"heading\":\"تحليل أداء الطلبات والمرتجعات\"},{\"path\":\"/tracks/cyber/tasks/soc-triage\",\"status\":200,\"heading\":\"SOC Alert Triage & Incident Investigation\"},{\"path\":\"/tracks/design/tasks/event-registration\",\"status\":200,\"heading\":\"تصميم تجربة التسجيل في فعالية\"},{\"path\":\"/tracks/projects/tasks/event-platform\",\"status\":200,\"heading\":\"إدارة مشروع إطلاق منصة فعاليات\"},{\"path\":\"/demo\",\"status\":200,\"heading\":\"بُرهان 2.0 — من المهارة إلى دليل.\"},{\"path\":\"/dashboard\",\"status\":200,\"heading\":\"حسابي ومحاولاتي\"}],\"pageErrors\":0,\"guestNoFirebase\":true,\"anonymousDeletionStatus\":401,\"noLiveLoginOrDeletion\":true}\n",
+  "liveChanges": false,
+  "liveDeletion": false,
+  "googlePopupVerified": false
+}

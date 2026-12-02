@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import {
   loginDeletionSdk,
+  loginDeletionEmulator,
+  reauthDeletionEmulator,
   prepareDeletion,
   seedPendingDeletion,
   seedLocalPreservation,
@@ -16,6 +18,41 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://apis.google.com/**", (route) =>
     route.abort("internetdisconnected"),
   );
+});
+test("deletion: official Emulator popup reauthentication can be canceled, then confirmed", async ({
+  page,
+}, info) => {
+  test.skip(
+    !process.env.CI,
+    "Local Google loader connectivity is unavailable; CI exercises the genuine Emulator popup path.",
+  );
+  await page.unroute("https://apis.google.com/**");
+  const email = `popup-delete-${info.project.name}-${Date.now()}@example.test`;
+  await page.goto("/dashboard");
+  await loginDeletionEmulator(page, email);
+  await prepareDeletion(page);
+  let deletes = 0;
+  page.on("request", (r) => {
+    if (r.url().endsWith("/api/account/deletion") && r.method() === "DELETE")
+      deletes++;
+  });
+  const popup = page.waitForEvent("popup");
+  await page
+    .getByRole("button", { name: "تأكيد هويتي وحذف حسابي نهائيًا", exact: true })
+    .click();
+  await (await popup).close();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "لم يُؤكد اكتمال الحذف" }),
+  ).toBeVisible();
+  expect(deletes).toBe(0);
+  await reauthDeletionEmulator(page, email);
+  await expect(
+    page.getByText(
+      "حُذف الحساب ومحاولاته السحابية نهائيًا. محاولات هذا الجهاز باقية.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  expect(deletes).toBe(1);
 });
 test("deletion: explicit cancellation then pending Google-provider emulator deletion resumes; device data stays", async ({
   page,
