@@ -1,6 +1,6 @@
 # Batch 12 product and report contract
 
-Local implementation, 2026-12-03. See `validation/batch12/ACCEPTANCE.md` for measured acceptance and remaining limits. No publication or Production change is implied by these files.
+Released and accepted within scope, 2026-12-03, via PR#12. See BATCH_12_CLOSURE.md for live acceptance and remaining limits; local measured evidence is retained separately under validation/batch12 and is not part of the public release package.
 
 ## Journey and progress
 
