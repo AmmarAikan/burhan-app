@@ -1,4 +1,5 @@
 "use client";
+import { AssessmentJourney } from "@/components/assessment/journey";
 import { AccountSaveLink } from "@/components/account/save-link";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
@@ -150,13 +151,6 @@ export function AdaptiveWorkspace() {
   }
 
   const campaign = attempt ? cases[attempt.key.caseId] : null;
-  const step = attempt?.completedAt
-    ? 4
-    : attempt?.second
-      ? 3
-      : attempt?.change
-        ? 2
-        : 1;
   return (
     <main id="main" className="page-width adaptive-workspace">
       <AccountSaveLink kind="marketing-adaptive" />
@@ -189,6 +183,11 @@ export function AdaptiveWorkspace() {
           </button>
         )}
       </header>
+      <AssessmentJourney
+        kind="marketing-adaptive"
+        payload={attempt}
+        storage={storage}
+      />
       <aside className="adaptive-notice">
         <CircleHelp size={18} aria-hidden="true" />
         <p>{limitsNotice} تُحفظ المحاولة في هذا المتصفح.</p>
@@ -232,18 +231,6 @@ export function AdaptiveWorkspace() {
         </section>
       ) : (
         <>
-          <ol className="adaptive-steps" aria-label="مراحل المحاولة">
-            {["الخطة الأولى", "المستجد والتعديل", "المتابعة", "الأدلة"].map(
-              (label, index) => (
-                <li
-                  key={label}
-                  aria-current={index + 1 === step ? "step" : undefined}
-                >
-                  {label}
-                </li>
-              ),
-            )}
-          </ol>
           {!attempt.completedAt && (
             <section className="adaptive-section">
               <div className="adaptive-section-heading">

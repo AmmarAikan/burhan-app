@@ -1,3 +1,4 @@
+import { TrackProgress } from "@/components/assessment/local-activity";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
@@ -71,6 +72,7 @@ export default async function TrackPage({
           aria-labelledby="availability-title"
         >
           <h2 id="availability-title">حالة التوفر</h2>
+          <TrackProgress id={track.id} />
           <p>
             {track.ready
               ? track.id === "web"
@@ -81,11 +83,11 @@ export default async function TrackPage({
                     ? "مهمة تحليل العمليات متاحة بمرحلتين وفحوص حسابية وتقرير أدلة؛ جودة التوصية والتبرير للمراجعة البشرية."
                     : track.id === "projects"
                       ? "مخطط مشروع تفاعلي بحسابات جدول وميزانية وموارد وسجل مخاطر وخطتين؛ جودة القيادة والتفاوض للمراجعة البشرية."
-                    : track.id === "design"
-                      ? "محرر تدفق وWireframe منخفض الدقة مع تحليل أدلة ونسختين وتقرير قابل للاستعادة. جودة التصميم والوصول للمراجعة البشرية."
-                    : track.id === "cyber"
-                      ? "محاكاة SOC L1 متاحة بسجلات اصطناعية وتحقيقين وتقرير أدلة. الفحوص بنيوية؛ جودة التحقيق وملاءمة الاستجابة للمراجعة البشرية."
-                      : "محاكاة التسويق الرقمي متاحة للتجربة الآن."
+                      : track.id === "design"
+                        ? "محرر تدفق وWireframe منخفض الدقة مع تحليل أدلة ونسختين وتقرير قابل للاستعادة. جودة التصميم والوصول للمراجعة البشرية."
+                        : track.id === "cyber"
+                          ? "محاكاة SOC L1 متاحة بسجلات اصطناعية وتحقيقين وتقرير أدلة. الفحوص بنيوية؛ جودة التحقيق وملاءمة الاستجابة للمراجعة البشرية."
+                          : "محاكاة التسويق الرقمي متاحة للتجربة الآن."
               : "هذا المسار قيد التطوير. المهمة العملية والتقييم غير متاحين حاليًا؛ تعرض هذه الصفحة الخطة الأولية فقط."}
           </p>
           {track.ready ? (
@@ -107,11 +109,11 @@ export default async function TrackPage({
                     ? "ابدأ مهمة تحليل العمليات"
                     : track.id === "projects"
                       ? "ابدأ تخطيط المشروع"
-                    : track.id === "design"
-                      ? "ابدأ مهمة UI/UX"
-                    : track.id === "cyber"
-                      ? "ابدأ تحقيق SOC"
-                      : "ابدأ المحاكاة"}{" "}
+                      : track.id === "design"
+                        ? "ابدأ مهمة UI/UX"
+                        : track.id === "cyber"
+                          ? "ابدأ تحقيق SOC"
+                          : "ابدأ المحاكاة"}{" "}
               <ArrowLeft size={17} aria-hidden />
             </Link>
           ) : (

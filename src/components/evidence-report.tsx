@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReportDownload } from "./assessment/evidence-parts";
 import {
   CheckCircle2,
   CircleDashed,
@@ -59,6 +60,17 @@ export function EvidenceReport({
           </Link>
         )}
       </header>
+      <ReportDownload
+        report={{
+          ...report,
+          sample,
+          complete: true,
+          trackId: "marketing",
+          taskId: "marketing-classic",
+          facts: reportFacts(report),
+        }}
+        filename={`burhan-marketing-${sample ? "sample" : report.completedAt.replaceAll(":", "-")}.json`}
+      />
       <div className="report-summary">
         <div>
           <span>الميزانية الأولى</span>

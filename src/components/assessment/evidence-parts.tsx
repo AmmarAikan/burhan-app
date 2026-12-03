@@ -1,4 +1,5 @@
 "use client";
+import { PdfActions } from "./pdf-actions";
 import type {
   AssessmentAttempt,
   buildEvidenceReport,
@@ -41,9 +42,12 @@ export function ReportDownload({
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <button type="button" className="button" onClick={download}>
-      تنزيل تقرير JSON
-    </button>
+    <div className="export-actions">
+      <button type="button" className="button" onClick={download}>
+        تنزيل تقرير JSON
+      </button>
+      <PdfActions report={report} filename={filename} />
+    </div>
   );
 }
 export function AttemptHistory({

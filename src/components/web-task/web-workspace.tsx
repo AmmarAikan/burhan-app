@@ -1,4 +1,5 @@
 "use client";
+import { AssessmentJourney } from "@/components/assessment/journey";
 import { AccountSaveLink } from "@/components/account/save-link";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
@@ -202,6 +203,13 @@ export function WebWorkspace() {
           المتطلبات.
         </p>
       </header>
+      <AssessmentJourney
+        kind="web"
+        payload={attempt}
+        storage={storage}
+        checksFresh={!!currentResults}
+        rationaleReady={!!attempt && attempt.rationale.trim().length >= 20}
+      />
       {storage === "unavailable" && (
         <p role="alert" className={styles.warning}>
           التخزين المحلي غير متاح أو ممتلئ. يمكنك العمل في هذه الجلسة، لكن الحفظ
@@ -240,17 +248,6 @@ export function WebWorkspace() {
         </section>
       ) : (
         <>
-          <ol className={styles.steps} aria-label="مراحل المهمة">
-            <li aria-current={!revised && !complete ? "step" : undefined}>
-              1. النسخة الأولى
-            </li>
-            <li aria-current={revised ? "step" : undefined}>
-              2. المستجد والتعديل
-            </li>
-            <li aria-current={complete ? "step" : undefined}>
-              3. تقرير الأدلة
-            </li>
-          </ol>
           {attempt.artifacts.length > 0 && (
             <section aria-label="مستجد المهمة" className={styles.event}>
               <h2>مستجد المهمة</h2>

@@ -6,6 +6,9 @@ const fourOnly = env.FIREBASE_TEST_SCOPE === "english-four";
 const uiuxOnly = env.FIREBASE_TEST_SCOPE === "uiux";
 const projectOnly = env.FIREBASE_TEST_SCOPE === "project";
 const deletionOnly = env.FIREBASE_TEST_SCOPE === "deletion";
+// Product acceptance keeps the account-deletion kill switch false. Destructive
+// UI scenarios remain in the separate/default Emulator regression, unchanged.
+const productOnly = env.FIREBASE_TEST_SCOPE === "product";
 const webPort = env.FIREBASE_TEST_WEB_PORT ?? "3205";
 if (
   !/^\d{4,5}$/.test(webPort) ||
@@ -88,7 +91,7 @@ try {
       "test",
       ...(fourOnly || uiuxOnly || projectOnly || deletionOnly
         ? []
-        : ["tests/account-emulator.spec.ts"]),
+        : ["tests/account-emulator.spec.ts", "tests/batch12-emulator.spec.ts"]),
       ...(uiuxOnly || projectOnly || deletionOnly
         ? []
         : ["tests/english-four-emulator.spec.ts"]),
@@ -98,7 +101,7 @@ try {
       ...(fourOnly || uiuxOnly || deletionOnly
         ? []
         : ["tests/project-emulator.spec.ts"]),
-      ...(fourOnly || uiuxOnly || projectOnly
+      ...(fourOnly || uiuxOnly || projectOnly || productOnly
         ? []
         : ["tests/account-deletion-emulator.spec.ts"]),
     ],

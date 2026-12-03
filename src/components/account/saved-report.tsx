@@ -38,7 +38,11 @@ export function SavedReport({ record }: { record: CloudRecord }) {
         report={cloudReport(r)}
         filename={"burhan-account-" + r.id + ".json"}
       />
-      {r.kind === "project" ? <ProjectReport attempt={projectAttemptSchema.parse(p)}/> : r.kind === "uiux" ? <UiuxReport attempt={uiuxAttemptSchema.parse(p)}/> : r.kind === "english-four-skills" ? (
+      {r.kind === "project" ? (
+        <ProjectReport attempt={projectAttemptSchema.parse(p)} />
+      ) : r.kind === "uiux" ? (
+        <UiuxReport attempt={uiuxAttemptSchema.parse(p)} />
+      ) : r.kind === "english-four-skills" ? (
         <FourReport attempt={fourAttemptSchema.parse(p)} cloudCopy />
       ) : r.kind === "soc" ? (
         <SocReport attempt={socAttemptSchema.parse(p)} />

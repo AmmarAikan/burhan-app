@@ -244,6 +244,8 @@ export function buildEvidenceReport(
     artifacts: attempt.artifacts,
     attemptHistory: attempt.attemptHistory,
     complete: Boolean(second),
+    draft: second ? null : attempt.draft,
+    rationale: second ? null : attempt.rationale,
     differences:
       first && second
         ? Object.keys(first.artifact.files).map((file) => ({

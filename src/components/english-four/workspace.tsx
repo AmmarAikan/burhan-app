@@ -1,4 +1,5 @@
 "use client";
+import { AssessmentJourney } from "@/components/assessment/journey";
 import Link from "next/link";
 import { useState } from "react";
 import { AccountSaveLink } from "../account/save-link";
@@ -12,7 +13,6 @@ import {
   fourAttemptSchema,
   fourStorageKey,
   fourTask,
-  phases,
   readingQuestions,
   listeningQuestions,
   type FourAttempt,
@@ -104,6 +104,11 @@ export function FourWorkspace() {
         <h1>Professional English Assessment 2.0</h1>
         <p>حالة واحدة، أربع مهارات، وأدلة قابلة للمراجعة.</p>
       </header>
+      <AssessmentJourney
+        kind="english-four-skills"
+        payload={attempt}
+        storage={storage}
+      />
       <p className={styles.notice}>
         بيانات اصطناعية. النتائج منفصلة ولا تعني مستوى لغويًا معتمدًا. لا تُرسل
         إجاباتك إلى AI. الصوت الشخصي محلي فقط؛ الحفظ السحابي اختياري للنص
@@ -152,23 +157,6 @@ export function FourWorkspace() {
       )}
       {attempt && !restart && (
         <>
-          <ol className={styles.steps} aria-label="مراحل التقييم">
-            {[
-              "Reading",
-              "Initial Writing",
-              "Listening",
-              "Revised Writing",
-              "Speaking",
-              "Evidence Report",
-            ].map((label, i) => (
-              <li
-                key={label}
-                aria-current={phases[i] === phase ? "step" : undefined}
-              >
-                {i + 1}. {label}
-              </li>
-            ))}
-          </ol>
           {report || phase === "report" ? (
             <>
               <FourReport

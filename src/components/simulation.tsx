@@ -1,16 +1,15 @@
 "use client";
+import { AssessmentJourney } from "@/components/assessment/journey";
 import { AccountSaveLink } from "@/components/account/save-link";
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
   CheckCircle2,
   CircleDashed,
   LoaderCircle,
   RotateCcw,
-  ShieldCheck,
   TrendingDown,
 } from "lucide-react";
 import { SCENARIO } from "@/lib/scenario";
@@ -30,14 +29,6 @@ import {
 import { BudgetForm } from "./budget-form";
 import { ScenarioTable } from "./scenario-table";
 import { EvidenceReport } from "./evidence-report";
-
-const stepLabels = [
-  "المهمة والبيانات",
-  "القرار الأول",
-  "المستجد والتعديل",
-  "سؤال المتابعة",
-  "تقرير الأدلة",
-];
 
 export function Simulation() {
   const { session, storageAvailable, recoveryWarning } = useSession();
@@ -182,6 +173,11 @@ export function Simulation() {
     return (
       <main id="main" className="page-width report-page">
         <AccountSaveLink kind="marketing-classic" />
+        <AssessmentJourney
+          kind="marketing-classic"
+          payload={session}
+          storage={storageAvailable ? "available" : "unavailable"}
+        />
         <div className="report-toolbar">
           <Link href="/" className="text-link">
             <ArrowRight size={16} aria-hidden />
@@ -207,12 +203,23 @@ export function Simulation() {
   return (
     <main id="main" className="page-width workspace">
       <AccountSaveLink kind="marketing-classic" />
+      <AssessmentJourney
+        kind="marketing-classic"
+        payload={session.step === "brief" ? null : session}
+        storage={storageAvailable ? "available" : "unavailable"}
+      />
       <div className="workspace-topline">
         <Link href="/" className="text-link">
           <ArrowRight size={16} aria-hidden />
           الرئيسية
         </Link>
         <span>محاكاة أخصائي تسويق رقمي</span>
+        {session.step !== "brief" && (
+          <button onClick={reset} className="button subtle">
+            <RotateCcw size={14} aria-hidden />
+            بدء محاكاة جديدة
+          </button>
+        )}
       </div>
       {!storageAvailable ? (
         <div className="notice amber" role="status">
@@ -226,61 +233,7 @@ export function Simulation() {
           التالفة.
         </div>
       ) : null}
-      <div className="workspace-grid">
-        <aside className="step-sidebar" aria-label="تقدم المحاكاة">
-          <div className="sidebar-heading">
-            <span className="section-number">رِواق للتجارة</span>
-            <h2>
-              من القرار
-              <br />
-              إلى الدليل.
-            </h2>
-            <p>حالة عمل اصطناعية</p>
-          </div>
-          <ol className="step-list">
-            {stepLabels.map((label, index) => (
-              <li
-                key={label}
-                className={
-                  index === stepIndex
-                    ? "active"
-                    : index < stepIndex
-                      ? "done"
-                      : ""
-                }
-                aria-current={index === stepIndex ? "step" : undefined}
-              >
-                <span className="step-circle">
-                  {index < stepIndex ? (
-                    <Check size={15} aria-hidden />
-                  ) : (
-                    String(index + 1).padStart(2, "0")
-                  )}
-                </span>
-                <span>{label}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="sidebar-note">
-            <ShieldCheck size={19} aria-hidden />
-            <p>
-              الفحص الآلي للقيود فقط.
-              <br />
-              التقدير المهني للمراجع البشري.
-            </p>
-          </div>
-          <p className="save-status">
-            {storageAvailable
-              ? "يُحفظ تقدمك في هذا المتصفح فقط."
-              : "الحفظ المحلي غير متاح."}
-          </p>
-          {session.step !== "brief" ? (
-            <button onClick={reset} className="button subtle reset-button">
-              <RotateCcw size={14} aria-hidden />
-              بدء محاكاة جديدة
-            </button>
-          ) : null}
-        </aside>
+      <div className="workspace-grid classic-workflow">
         <div className="task-content">
           <header className="task-heading">
             <p className="section-number">

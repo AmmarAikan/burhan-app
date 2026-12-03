@@ -6,7 +6,7 @@
 
 بُرهان منصة متعددة المسارات تتيح للأفراد تنفيذ مهام تحاكي مواقف العمل، والتعامل مع مستجدات واقعية، وتوثيق المخرجات والقرارات والتعديلات في تقارير أدلة قابلة للمراجعة. تهدف المنصة إلى مساعدة المتقدمين على عرض مهاراتهم عمليًا، وتطوير أدوات تقييم مفيدة للشركات ومسؤولي التوظيف.
 
-BURHAN is a multi-track practical skills assessment platform. Candidates complete realistic work simulations and generate evidence reports. Employer assessment tools are in development.
+BURHAN is a multi-track practical skills assessment platform. Candidates complete realistic work simulations and generate evidence reports. Employer assessment tools are planned and unavailable.
 
 [الموقع العام](https://burhan-app-jade.vercel.app/) · [المسارات](https://burhan-app-jade.vercel.app/tracks) · [فيديو التسويق بالصوت والترجمة](https://burhan-app-jade.vercel.app/demo) · [المستودع](https://github.com/AmmarAikan/burhan-app)
 
@@ -28,21 +28,23 @@ BURHAN is a multi-track practical skills assessment platform. Candidates complet
 2. أنجز المهمة وسجّل المخرجات وتبرير القرارات.
 3. شغّل الفحوص الموضوعية واعتمد النسخة الأولى.
 4. تعامل مع مستجد وعدّل عملك في نسخة مستقلة.
-5. راجع النسختين والفروق ونتائج الفحوص وسجل المحاولة، ونزّل تقرير JSON حيث يتاح.
+5. راجع النسختين والفروق ونتائج الفحوص وسجل المحاولة، ونزّل تقرير الأدلة حيث يتاح. تضيف مسودة Batch12 المحلية PDF منسقًا مع الاحتفاظ بـ JSON.
 
 يمكن حفظ نسخة لم تجتز الفحوص مع إبقاء إخفاقاتها في التقرير؛ اعتماد النسخة يسجل تسليمها ولا يمنح شهادة كفاءة.
 
 ## المسارات السبعة وحالتها
 
-| المسار                  | الحالة الفعلية | المهمة والرابط                                                                                                                                                                              |
-| ----------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| التسويق الرقمي          | متاح           | [محاكاة تكيفية](https://burhan-app-jade.vercel.app/simulation) لتوزيع الميزانية والمستجد وسؤال المتابعة؛ [التجربة الكلاسيكية](https://burhan-app-jade.vercel.app/simulation/classic) محفوظة |
-| تطوير الويب             | متاح           | [إصلاح نموذج تسجيل HTML/CSS](https://burhan-app-jade.vercel.app/tracks/web-development/tasks/registration)، ثم تعديله ومعاينته داخل بيئة معزولة                                             |
-| الإنجليزية المهنية      | متاح           | [الرد ببريد مهني على عميل](https://burhan-app-jade.vercel.app/tracks/english/tasks/customer-email)، ثم التعديل بعد تأخير إضافي                                                              |
-| تحليل البيانات          | متاح           | [تحليل الطلبات والمرتجعات](https://burhan-app-jade.vercel.app/tracks/data/tasks/operations-analysis)، ثم مراجعة المؤشرات والأولوية والتوصية بعد تصحيح السجلات                               |
-| الأمن السيبراني         | قيد التطوير    | [خطة المسار](https://burhan-app-jade.vercel.app/tracks/cyber)، دون مهمة عملية                                                                                                               |
-| التصميم وتجربة المستخدم | قيد التطوير    | [خطة المسار](https://burhan-app-jade.vercel.app/tracks/design)، دون مهمة عملية                                                                                                              |
-| إدارة المشاريع          | قيد التطوير    | [خطة المسار](https://burhan-app-jade.vercel.app/tracks/projects)، دون مهمة عملية                                                                                                            |
+| المسار | الحالة الفعلية | المهمة الحالية |
+|---|---|---|
+| التسويق الرقمي | متاح | المحاكاة التكيفية `/simulation`، مع الاحتفاظ بالمحاكاة الكلاسيكية `/simulation/classic` |
+| تطوير الويب | متاح | نموذج التسجيل HTML/CSS في `/tracks/web-development/tasks/registration` |
+| الإنجليزية المهنية | متاح | المهارات الأربع في `/tracks/english/tasks/four-skills`، والبريد القديم في `/tracks/english/tasks/customer-email` |
+| تحليل البيانات | متاح | تحليل العمليات في `/tracks/data/tasks/operations-analysis` |
+| الأمن السيبراني | متاح | تحقيق SOC بسجلات اصطناعية في `/tracks/cyber/tasks/soc-triage` |
+| التصميم وتجربة المستخدم | متاح | تحليل أدلة وتدفق وWireframe في `/tracks/design/tasks/event-registration` |
+| إدارة المشاريع | متاح | تخطيط منصة الفعاليات في `/tracks/projects/tasks/event-platform` |
+
+هذه المهام كانت موجودة قبل Batch12؛ لا تضيف الدفعة مسار اختبار جديدًا. صفحة `/future` تعريفية للرؤية المستقبلية وليست مسارًا أو منصة شركات متاحة.
 
 ## مهمة تحليل البيانات
 
@@ -124,11 +126,13 @@ npm run test:e2e
 
 ## التطوير والنشر
 
+أُغلق نطاق تحصين Batch 11 بالحالة **CLOSED — ACCEPTED SCOPE** بعد دمج [PR #11](https://github.com/AmmarAikan/burhan-app/pull/11) ونجاح CI وقبول Production عند `b6b86ac`. حذف الحسابات **DEFERRED — NOT RELEASED**، وضابط Aliases مدموج ومختبر لكنه غير مفروض على مسار النشر الحي. وثائق الإغلاق بعد النشر محفوظة محليًا؛ Batch 12 قيد القبول المحلي على فرع مستقل؛ لم يُنشر بعد.
+
 تُطوّر التغييرات في فروع مستقلة وتُراجع عبر Pull Request والفحوص المحلية. منذ تحصين Batch 11 تُحجب أسماء الإصدارات القديمة وPreview غير المستثناة؛ لا تُفتح معاينة جديدة دون مراجعة منفصلة. اعتماد الدمج إلى `main` والنشر إلى Production يتطلب موافقة نهائية، مع التحقق من سلامة الأسماء الرسمية. ضابط Aliases منفذ ومختبر محليًا، ولم يُفعّل بعد كبوابة للنشر. راجع [دليل الإصدار](docs/RELEASE_RUNBOOK.md).
 
 إعداد النشر القائم: مستودع `AmmarAikan/burhan-app`، جذر `.` وإطار Next.js. عند نشر إصدار إلى Production، تضبط `GEMINI_API_KEY` كمتغير سري و`GEMINI_MODEL` في البيئة المناسبة ثم يعاد النشر. لا ترفع `.env.local` ولا تنسخ أسرار Production إلى Preview دون حاجة. اختبر النسخة في جلسة جديدة دون اعتماد على تسجيل الدخول.
 
-الحالة الحالية والانتقال إلى Batch 12 موثقان في [Roadmap](docs/ROADMAP.md) و[Backlog](docs/BACKLOG.md). حذف الحساب الشامل مؤجل إلى مرحلة أمنية مستقلة، وهو غير مفعّل وغير مكتمل القبول الحي. متطلبات Batch 12 تنتظر المستخدم؛ لا تُعرض الأعمال المؤجلة كميزات جاهزة.
+الحالة الحالية والانتقال إلى Batch 12 موثقان في [Roadmap](docs/ROADMAP.md) و[Backlog](docs/BACKLOG.md). حذف الحساب الشامل مؤجل إلى مرحلة أمنية مستقلة، وهو غير مفعّل وغير مكتمل القبول الحي. متطلبات Batch 12 مصرح بها محليًا؛ انظر BATCH_12_RESUME.md لحالة القبول. لا تُعرض الأعمال المؤجلة كميزات جاهزة.
 
 ## الوثائق التاريخية وشراع
 
@@ -153,3 +157,9 @@ npm run test:e2e
 - [Gemini structured outputs](https://ai.google.dev/gemini-api/docs/structured-output)
 - [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite) و[الحصص والتسعير](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite)
 - [متغيرات Vercel](https://vercel.com/docs/environment-variables)
+
+## تجربة Batch12 المحلية
+
+تضيف الدفعة إرشاد مراحل مشتركًا وتقدمًا من تسليمات حقيقية، وتطوير «إنجازاتي» داخل لوحة الحساب الحالية، وصفحة مستقبل بُرهان، وتقرير PDF عربي/إنجليزي يُنشأ داخل المتصفح. نسبة التقدم ليست درجة كفاءة، والحفظ السحابي اختياري بموافقة المستخدم. لا تتغير المحاولات القديمة أو Rules/IAM أو حذف الحسابات المؤجل.
+
+التنفيذ والتجربة المحلية لا يعنيان النشر على الرابط الرسمي. [عقد تجربة المستخدم والتقارير](docs/PRODUCT_EXPERIENCE.md) · [نقطة الاستئناف](BATCH_12_RESUME.md) · [أدلة Batch12](docs/validation/batch12/).

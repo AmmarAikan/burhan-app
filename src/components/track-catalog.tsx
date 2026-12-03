@@ -1,10 +1,20 @@
+import { TrackProgress } from "@/components/assessment/local-activity";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { tracks } from "@/lib/tracks";
 import styles from "@/app/tracks/tracks.module.css";
-export function TrackCatalog() {
+export function TrackCatalog({
+  future = false,
+  compact = false,
+}: {
+  future?: boolean;
+  compact?: boolean;
+}) {
   return (
-    <section className={styles.catalog} aria-label="مسارات بُرهان">
+    <section
+      className={`${styles.catalog} ${compact ? styles.compact : ""}`}
+      aria-label="مسارات بُرهان"
+    >
       {tracks.map((track, index) => (
         <article
           key={track.id}
@@ -23,6 +33,7 @@ export function TrackCatalog() {
           </div>
           <h2 id={`track-${track.id}`}>{track.name}</h2>
           <p>{track.brief}</p>
+          <TrackProgress id={track.id} showEmpty={!compact} />
           <Link
             className={`button ${track.ready ? "primary" : ""} ${styles.cardAction}`}
             href={track.href}
@@ -41,6 +52,19 @@ export function TrackCatalog() {
           </Link>
         </article>
       ))}
+      {future && (
+        <article className={`${styles.trackCard} ${styles.futureCard}`}>
+          <span className={styles.badge}>رؤية مستقبلية · ليست اختبارًا</span>
+          <h2>مستقبل بُرهان — Future of BURHAN</h2>
+          <p>
+            كيف تتطور المسارات، وما رؤية بُرهان للشركات؟ تعرّف على المخطط له وحدود
+            ما هو متاح الآن.
+          </p>
+          <Link href="/future" className="button">
+            استكشف مستقبل بُرهان <ArrowLeft size={17} aria-hidden />
+          </Link>
+        </article>
+      )}
     </section>
   );
 }

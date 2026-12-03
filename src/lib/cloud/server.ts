@@ -1,4 +1,5 @@
 import "server-only";
+import { journeyProgress } from "../assessment/progress";
 import { validateFourServer } from "../english-four/listening-server";
 import { createHash } from "node:crypto";
 import { AccountError, accountOwner } from "../firebase/admin";
@@ -92,7 +93,11 @@ export async function listCloud(request: Request) {
       const { payloadJson: _, ...summary } = record;
       void _;
       if (summary.ownerUid !== uid) throw new AccountError(403, "forbidden");
-      return summary;
+      const { completed, total, percent } = journeyProgress(
+        record.kind,
+        JSON.parse(record.payloadJson),
+      );
+      return { ...summary, progress: { completed, total, percent } };
     }),
     cursor: snapshot.size === 20 ? snapshot.docs.at(-1)!.id : null,
   };

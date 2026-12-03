@@ -1,4 +1,5 @@
 "use client";
+import { AssessmentJourney } from "@/components/assessment/journey";
 import Link from "next/link";
 import { useState } from "react";
 import { createAssessment, type Artifact } from "@/lib/assessment/attempt";
@@ -116,6 +117,12 @@ export function UiuxWorkspace() {
         <h1>تصميم تجربة التسجيل في فعالية</h1>
         <p>حلّل الأدلة، وابنِ التدفق والواجهة، ثم راجع تصميمك بناءً على مستجد.</p>
       </header>
+      <AssessmentJourney
+        kind="uiux"
+        payload={attempt}
+        storage={storage}
+        checksFresh={!!fresh}
+      />
       <aside className={styles.notice}>
         شركة وبيانات اصطناعية. لا تدخل بيانات شخصية. العمل محلي كزائر؛ النقل
         للحساب اختياري وبموافقتك. لا تقييم آلي للإبداع أو الجودة أو الوصول، ولا
@@ -162,17 +169,6 @@ export function UiuxWorkspace() {
         </section>
       ) : (
         <>
-          <ol className={styles.steps} aria-label="مراحل UI/UX">
-            <li aria-current={!revised && !complete ? "step" : undefined}>
-              1. التحليل والتصميم الأول
-            </li>
-            <li aria-current={revised ? "step" : undefined}>
-              2. المستجد والتصميم المعدل
-            </li>
-            <li aria-current={complete ? "step" : undefined}>
-              3. تقرير الأدلة
-            </li>
-          </ol>
           {complete || report ? (
             <>
               <UiuxReport attempt={attempt} />

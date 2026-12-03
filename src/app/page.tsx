@@ -35,9 +35,12 @@ export default function Home() {
             >
               ابدأ تجربة عملية
             </Link>
+            <Link className="text-link" href="/dashboard">
+              إنجازاتي ومحاولاتي
+            </Link>
           </div>
           <p className={styles.note}>
-            خمس تجارب متاحة · دون تسجيل دخول · بيانات اصطناعية
+            سبعة مسارات عملية متاحة · دون تسجيل دخول · بيانات اصطناعية
           </p>
         </div>
         <aside className={styles.evidence} aria-label="من العمل إلى الدليل">
@@ -82,9 +85,9 @@ export default function Home() {
               اختر المجال الذي تريد أن تُظهر فيه مهارتك
             </h2>
           </div>
-          <p>المسارات المتاحة تعمل الآن؛ البقية خطط تطوير معلنة.</p>
+          <p>مهام عملية بحدود تقييم واضحة لكل مسار.</p>
         </div>
-        <TrackCatalog />
+        <TrackCatalog compact />
       </section>
       <section className={styles.section} aria-labelledby="how-title">
         <div className={styles.sectionHeading}>

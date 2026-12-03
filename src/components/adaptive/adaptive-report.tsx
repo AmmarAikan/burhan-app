@@ -1,4 +1,5 @@
 import type { Attempt } from "@/lib/adaptive/attempt";
+import { ReportDownload } from "../assessment/evidence-parts";
 import {
   campaignChannels,
   cases,
@@ -63,6 +64,18 @@ export function AdaptiveReport({ attempt }: { attempt: Attempt }) {
     <section className="adaptive-report-stack">
       <div className="adaptive-section">
         <h2>تقرير الأدلة</h2>
+        <ReportDownload
+          report={{
+            attempt,
+            complete: !!attempt.completedAt,
+            checks,
+            scenarioData: campaign,
+            trackId: "marketing",
+            taskId: campaign.title,
+            taskVersion: key.version,
+          }}
+          filename={`burhan-adaptive-${attempt.id}.json`}
+        />
         <p>
           {attempt.completedAt
             ? "الخطة وتعديلها وإجابة المتابعة محفوظة محليًا."
