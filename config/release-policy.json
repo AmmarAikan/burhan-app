@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj_EiylkXbHRoIqFaP3YgldEbmiVR7x",
+  "teamId": "team_Afsla5PrjtuiFISP5mYDTvT7",
+  "repository": "AmmarAikan/burhan-app",
+  "officialHost": "burhan-app-jade.vercel.app",
+  "mutableAliases": [
+    "burhan-app-jade.vercel.app",
+    "burhan-app-ammar-aikan.vercel.app",
+    "burhan-app-git-main-ammar-aikan.vercel.app"
+  ],
+  "immutableException": {
+    "host": "burhan-37snsyr2y-ammar-aikan.vercel.app",
+    "deploymentId": "dpl_4kzxJqJmx1SmosyeJsSh5Y9Qxiq7",
+    "sha": "6137f9f6f48f9bfa666d06a440988f7e873c71d1"
+  },
+  "hostRuleId": "rule_retire_nonapproved_deployment_hosts_IV2qli",
+  "accountRuleId": "rule_deny_account_api_outside_current_fenced_production_uSZ7K8",
+  "minimumFenceVersion": 1,
+  "trustedWorkflow": ".github/workflows/ci.yml",
+  "maxSnapshotAgeSeconds": 120,
+  "maxAttestationAgeDays": 30,
+  "fencePaths": [
+    ".github/workflows/ci.yml",
+    "src/lib/cloud/server.ts",
+    "src/lib/cloud/deletion.ts",
+    "src/lib/cloud/deletion-policy.ts",
+    "src/app/api/account/profile/route.ts",
+    "src/app/api/account/attempts/route.ts",
+    "src/app/api/account/attempts/[id]/route.ts",
+    "src/app/api/account/deletion/route.ts"
+  ]
+}

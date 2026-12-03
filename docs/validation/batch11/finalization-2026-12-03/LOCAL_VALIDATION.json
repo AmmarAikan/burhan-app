@@ -1,0 +1,18 @@
+{
+  "clientDate": "2026-12-03",
+  "status": "PASS",
+  "newGuardTests": 54,
+  "targetedESLint": "PASS (separate recorded command)",
+  "edgeHostsDenied": 64,
+  "excludedHostsHealthy": 4,
+  "officialAuthenticatedReads": 3,
+  "deletionEnabled": false,
+  "wafVersion": 6,
+  "customRules": 2,
+  "additionalCostUSD": 0,
+  "applicationAndFirebaseSourceUnchanged": true,
+  "guardDeliveryActivated": false,
+  "rawWireProof": "DEFERRED",
+  "fullApplicationTests": "not repeated; no application source changes",
+  "commitPushMergeDeploy": "not performed"
+}

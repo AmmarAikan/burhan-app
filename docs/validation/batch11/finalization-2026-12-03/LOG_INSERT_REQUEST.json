@@ -1,0 +1,32 @@
+{
+  "projectId": "prj_EiylkXbHRoIqFaP3YgldEbmiVR7x",
+  "requestBody": {
+    "action": "rules.insert",
+    "value": {
+      "name": "retire-nonapproved-deployment-hosts",
+      "description": "Batch11 approved Host-only containment; preserve four approved hosts and deployment API; no method/route/environment/persistent condition",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            {
+              "type": "host",
+              "op": "ninc",
+              "value": [
+                "burhan-37snsyr2y-ammar-aikan.vercel.app",
+                "burhan-app-ammar-aikan.vercel.app",
+                "burhan-app-git-main-ammar-aikan.vercel.app",
+                "burhan-app-jade.vercel.app"
+              ]
+            }
+          ]
+        }
+      ],
+      "action": {
+        "mitigate": {
+          "action": "log"
+        }
+      }
+    }
+  }
+}

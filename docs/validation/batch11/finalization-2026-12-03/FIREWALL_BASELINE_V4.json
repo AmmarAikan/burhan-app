@@ -1,0 +1,149 @@
+{
+  "id": "waf_PTeSeSaqajjN",
+  "projectKey": "prj_EiylkXbHRoIqFaP3YgldEbmiVR7x#active",
+  "crs": {
+    "gen": {
+      "action": "log",
+      "active": true
+    },
+    "java": {
+      "action": "log",
+      "active": false
+    },
+    "lfi": {
+      "action": "log",
+      "active": false
+    },
+    "ma": {
+      "action": "log",
+      "active": false
+    },
+    "php": {
+      "action": "log",
+      "active": false
+    },
+    "rce": {
+      "action": "log",
+      "active": true
+    },
+    "rfi": {
+      "action": "log",
+      "active": false
+    },
+    "sd": {
+      "action": "log",
+      "active": false
+    },
+    "sf": {
+      "action": "log",
+      "active": false
+    },
+    "sqli": {
+      "action": "log",
+      "active": true
+    },
+    "xss": {
+      "action": "log",
+      "active": true
+    }
+  },
+  "ips": [],
+  "version": 4,
+  "firewallEnabled": true,
+  "changes": [],
+  "updatedAt": "2026-12-02T19:10:56.592Z",
+  "ownerId": "team_Afsla5PrjtuiFISP5mYDTvT7",
+  "rules": [
+    {
+      "action": {
+        "mitigate": {
+          "action": "deny"
+        }
+      },
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            {
+              "op": "ninc",
+              "type": "host",
+              "value": [
+                "burhan-37snsyr2y-ammar-aikan.vercel.app",
+                "burhan-app-ammar-aikan.vercel.app",
+                "burhan-app-git-main-ammar-aikan.vercel.app",
+                "burhan-app-jade.vercel.app"
+              ]
+            },
+            {
+              "op": "eq",
+              "type": "path",
+              "value": "/api/account"
+            }
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "op": "ninc",
+              "type": "host",
+              "value": [
+                "burhan-37snsyr2y-ammar-aikan.vercel.app",
+                "burhan-app-ammar-aikan.vercel.app",
+                "burhan-app-git-main-ammar-aikan.vercel.app",
+                "burhan-app-jade.vercel.app"
+              ]
+            },
+            {
+              "op": "pre",
+              "type": "path",
+              "value": "/api/account/"
+            }
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "op": "ninc",
+              "type": "host",
+              "value": [
+                "burhan-37snsyr2y-ammar-aikan.vercel.app",
+                "burhan-app-ammar-aikan.vercel.app",
+                "burhan-app-git-main-ammar-aikan.vercel.app",
+                "burhan-app-jade.vercel.app"
+              ]
+            },
+            {
+              "op": "eq",
+              "type": "route",
+              "value": "/api/account"
+            }
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "op": "ninc",
+              "type": "host",
+              "value": [
+                "burhan-37snsyr2y-ammar-aikan.vercel.app",
+                "burhan-app-ammar-aikan.vercel.app",
+                "burhan-app-git-main-ammar-aikan.vercel.app",
+                "burhan-app-jade.vercel.app"
+              ]
+            },
+            {
+              "op": "pre",
+              "type": "route",
+              "value": "/api/account/"
+            }
+          ]
+        }
+      ],
+      "description": "Batch11 approved containment; four verified 6137f9f hosts excluded; all methods/environments; no persistent action",
+      "id": "rule_deny_account_api_outside_current_fenced_production_uSZ7K8",
+      "name": "deny-account-api-outside-current-fenced-production",
+      "valid": true,
+      "validationErrors": null
+    }
+  ]
+}

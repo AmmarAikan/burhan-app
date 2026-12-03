@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-02T23:27:21.404Z",
+  "http": 200,
+  "approvedIdentity": true,
+  "cloudAttemptCount": 4,
+  "deletionEnabled": false,
+  "reads": [
+    {
+      "path": "/api/account/deletion",
+      "status": 200
+    },
+    {
+      "path": "/api/account/attempts",
+      "status": 200
+    },
+    {
+      "path": "/api/account/profile",
+      "status": 200
+    }
+  ]
+}

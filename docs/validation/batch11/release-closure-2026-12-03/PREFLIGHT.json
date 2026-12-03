@@ -1,0 +1,26 @@
+{
+  "clientDate": "2026-12-03",
+  "approvedManifestMatched": true,
+  "wafVersion": 6,
+  "ruleIds": [
+    "rule_deny_account_api_outside_current_fenced_production_uSZ7K8",
+    "rule_retire_nonapproved_deployment_hosts_IV2qli"
+  ],
+  "aliases": [
+    {
+      "host": "burhan-app-jade.vercel.app",
+      "deploymentId": "dpl_4kzxJqJmx1SmosyeJsSh5Y9Qxiq7"
+    },
+    {
+      "host": "burhan-app-ammar-aikan.vercel.app",
+      "deploymentId": "dpl_4kzxJqJmx1SmosyeJsSh5Y9Qxiq7"
+    },
+    {
+      "host": "burhan-app-git-main-ammar-aikan.vercel.app",
+      "deploymentId": "dpl_4kzxJqJmx1SmosyeJsSh5Y9Qxiq7"
+    }
+  ],
+  "publication": "Explicit approved text files only; unredacted screenshots and historical local checkpoints excluded",
+  "deletionWork": "DEFERRED — NOT RELEASED",
+  "guardDeliveryActivated": false
+}

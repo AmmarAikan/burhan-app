@@ -1,5 +1,7 @@
 # Batch 11 — account deletion integration and verification
 
+> Current decision, 2026-12-03: account deletion is DEFERRED, not a completed live feature. Keep ACCOUNT_DELETION_ENABLED=false. Google linking, isolated live deletion, live Journal observation and user enablement move to docs/BACKLOG.md. The reviewed implementation below is historical/local evidence, not live deletion acceptance. Host-only containment is now active as WAF v6; see validation/batch11/finalization-2026-12-03/RESULT.md. No destructive operation is authorized by this document.
+
 Latest read-only predeployment audit (2026-12-02): [deployment inventory and staged rollout decision](BATCH11_PREDEPLOY_SECURITY_AUDIT.md). It inventories 52 deployments / 14 aliases, identifies reachable unfenced writers and legacy deletion endpoints, and keeps the live pilot BLOCKED pending independently verified containment. This supplements the local acceptance below; it does not authorize a release or live operation.
 
 Base: `b7c7d99138ef8a2210932d6c9c8a7cb815499392`. Branch: `codex/batch11-account-deletion-integration`.

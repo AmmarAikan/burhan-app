@@ -1,0 +1,119 @@
+{
+  "clientDate": "2026-12-03",
+  "files": [
+    {
+      "path": "APPLICATION_AND_ROLLBACK.md",
+      "bytes": 2200,
+      "sha256": "a046cd4545bb15e47aa099eb2b5412078f5604bc9c11276995e4decf3c477c13",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "CDN_CORRELATION.json",
+      "bytes": 554,
+      "sha256": "67a7b12fb9848550a07b9bc0ecec5047a0d6485baf6dd9fa690bb92012468650",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "DENY_ACTIVE_V6.json",
+      "bytes": 4494,
+      "sha256": "c10edc4933e4dad3ab9712028e87b7bf0bc62a8bf3623f7456240fb308d78d6a",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "EDGE_HOST_DENIALS.json",
+      "bytes": 24495,
+      "sha256": "432f983638182a2d61c4d94c6f434923a5888414ac3caa717b5d006ade31e069",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "EXCLUSIONS_PUBLIC_SMOKE.json",
+      "bytes": 1241,
+      "sha256": "af316acd6a34d08e4cd1d27ed1f1bb156209e5e51dad48402c652ff391b9ac2e",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "FINAL_ACTIVE.json",
+      "bytes": 4494,
+      "sha256": "6f728241a3fe637f43b8788136ca7cf76c3ddbf2685ae3a6411ff01625586dc3",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "FIREWALL_BASELINE_V4.json",
+      "bytes": 3604,
+      "sha256": "fc445b777bf8c026a889ebc5f67aa450b73e7f828521c9517c0de2767353f80e",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "LOCAL_VALIDATION.json",
+      "bytes": 545,
+      "sha256": "0c74b7e93968d9bcfbf06771152f602296ea8a9936591b106e13d7d132be863a",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "LOG_ACTIVE_V5.json",
+      "bytes": 4493,
+      "sha256": "2e065f6f98bb4dae9e7dac7f624d0f9b1537c41ab7c2f77005fc40044cdab31e",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "LOG_INSERT_REQUEST.json",
+      "bytes": 889,
+      "sha256": "334079a750ba6d0d2b452d1beaa17fd6fabc1cdbc381f21dd374cbc6ab6cfd88",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "OFFICIAL_POST_DENY.json",
+      "bytes": 368,
+      "sha256": "8863845831f39ec314ce3a6c9078b2998fd71b9909ad79a687423b1ccb6733fe",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "PREAPPLY_INVENTORY.json",
+      "bytes": 12857,
+      "sha256": "f45e4b05cf7b1130293bc2093e36bf7aa0924543a16835c644770c2626752a16",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "RESULT.md",
+      "bytes": 9310,
+      "sha256": "e21af38ff294fd67a98baeed71e71a4f1ea5b4fa8f08b4ab88e01babd6c445e1",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "REVIEW_FILES.json",
+      "bytes": 2846,
+      "sha256": "819a0a7cacd348832c6ac4e96a3b0add68d4d5f9aa4ee5214033bd4e6b728020",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "STORED_REPORT_SMOKE.json",
+      "bytes": 598,
+      "sha256": "b76e2d66b06445303c982ab6cca6205970fcdc4e44657a06da0297a4f2cd386a",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "cdn-host-deny.png",
+      "bytes": 340826,
+      "sha256": "5ed474dcf19ca94e2c875e3109748f7f21e90fee6db9d502e80f9504d384582e",
+      "distribution": "local-only"
+    },
+    {
+      "path": "hobby-log-match.png",
+      "bytes": 199731,
+      "sha256": "30b98e02ab2638e7ddb8f8cc8a0cfe4f29d384867dcae0164f2e9d1b3185ac22",
+      "distribution": "local-only"
+    },
+    {
+      "path": "release-guard-tests.tap",
+      "bytes": 7565,
+      "sha256": "aba14e62f028e3d8588b42e77857e84375627b5114cb041822eafafc601f4b7e",
+      "distribution": "reviewed-text"
+    },
+    {
+      "path": "verify-finalization.mjs",
+      "bytes": 6072,
+      "sha256": "8e60f399ed40294628637f856888f5a0a5ac4386a35fbe877469a3387dd3b245",
+      "distribution": "reviewed-text"
+    }
+  ]
+}

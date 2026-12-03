@@ -17,3 +17,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Preserve existing Gemini variables when configuring Firebase. Use only Firebase project burhan-skills; never commit credentials.
 - Prepare and verify the change and Production settings first, then obtain the user's final explicit approval before merging to main or deploying Production. Disclose any incomplete test and its impact before asking.
 - After an approved release, verify the official URL and its account/report flows. Preview success alone is not Production acceptance.
+
+## Batch 11 transition decisions (2026-12-03)
+
+- Account deletion is explicitly deferred to a separate security phase, not accepted as a live feature. Keep ACCOUNT_DELETION_ENABLED=false; do not link providers or run live deletion/Journal tests without separate authorization. This deferral does not block unrelated feature preparation.
+- Non-excluded old and Preview hosts are intentionally retired by Host-only WAF; the official URL remains the only public site. A future approved build may be promoted to the existing official aliases without expanding WAF exceptions. Do not silently unblock Preview.
+- Alias Guard is implemented/tested locally; current delivery integration and owner Dashboard operations are not technically gated yet. Follow docs/RELEASE_RUNBOOK.md and retain that distinction in release claims.
+- Final hardening closure requires the user's acceptance of the prepared local diff. Do not commit, push, merge or deploy before final approval. Batch 12 awaits user requirements; deletion work stays in docs/BACKLOG.md.
+- Final approval was received for the reviewed Batch 11 package on 2026-12-03, including commit/push/PR and merge/deploy after successful CI and safe-artifact verification. Closure takes effect only after recorded Production acceptance; use the latest release-closure receipt. This approval does not activate live Alias Guard or authorize deletion.
