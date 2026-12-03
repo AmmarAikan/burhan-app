@@ -21,3 +21,9 @@ Current safe operating state: official account/save/report flows remain accepted
 
 
 Batch12 product limits retained for future scope: no employer organization/test-delivery/report-sharing platform, no new test tracks or unapproved launch dates. PDF/UA tagging/digital signatures and professional human assessment are not implemented. Existing Firebase CLI dependency audit findings are recorded in Batch12 evidence; broader dependency upgrades remain a separate reviewed maintenance change. None of these entries enables account deletion, live Alias Guard delivery or a new Production release.
+
+## DEP-CLI-TAR-01 — development tool archive dependency
+
+2026-12-03 release preflight: the existing audit's high-severity package is `tar@7.5.24`, a dev-only transitive dependency of `firebase-tools@15.37.0` and `node-gyp`. `npm explain tar` confirms both paths; no `node_modules/tar/` entry is present in the final Next server `.nft.json` traces. App/PDF code does not import it. The reviewed CI installs fixed lockfile dependencies and starts Auth/Firestore emulators; it does not process user-supplied tar archives or deploy through Firebase App Hosting. Native build/header tooling can still use tar, so this is a tooling/supply-chain maintenance risk, not a claim that installing dev dependencies is risk-free.
+
+The advisory concerns archive extraction/path containment and related denial-of-service cases; see [GitHub advisory GHSA-mhqm-9wj8-w7r4](https://github.com/advisories/GHSA-mhqm-9wj8-w7r4). No reachable production-request extraction path was identified in the reviewed build. Non-blocking for this approved Vercel release; retain all 16 audit findings for a focused Firebase CLI/node-gyp compatibility update and revalidation. Do not use `npm audit fix --force`, change the lockfile without review, or extract untrusted archives in build/test tooling. No dependency upgrade was performed for Batch12 release.
