@@ -10,6 +10,8 @@ Updated 2026-12-03. This is the current phase-status map; historical reports rem
 | Batch 11 hardening scope closure | CLOSED — ACCEPTED SCOPE | PR#11 merged, PR/main CI successful, Production READY at b6b86ac; account/report acceptance passed |
 | Final release authorization, 2026-12-03 | Executed within approved scope | No new runtime/Firebase/WAF configuration change; post-deployment receipts and closure documentation retained locally |
 | Account deletion | DEFERRED — NOT RELEASED | Flag remains false; no live deletion, Google linking or live Journal acceptance |
-| Batch 12 product/journey/dashboard/PDF | Locally validated; awaiting user review | Independent branch; no commit/push/merge/deployment. See BATCH_12_RESUME.md and validation/batch12 |
+| Batch 12 product/journey/dashboard/PDF | CLOSED — ACCEPTED SCOPE; published | PR#12 merged at b133a4b; PR/main CI passed; READY Production and official-site/Google account acceptance succeeded. See BATCH_12_CLOSURE.md |
 
 No new feature scope is inferred. [Backlog](BACKLOG.md), [release controls](RELEASE_RUNBOOK.md) and [Batch 12 handoff](../BATCH_12_RESUME.md) define the next boundaries. Closure covers only accepted hardening; deferred deletion is not completed acceptance. CI had one failed-job-only Firebase retry per run after a mobile Emulator setup timeout; both final runs passed and QA-CI-01 retains the stability issue.
+
+Batch12 closure preserves all Batch11 deferrals. Desktop/Mobile public acceptance covered22 page/viewport cases; four approved-account cloud attempts remained unchanged, and no cloud save/delete occurred. Employer tools remain informational future vision. No Batch13 work is started or authorized.

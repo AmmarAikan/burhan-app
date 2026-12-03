@@ -29,6 +29,8 @@ Current closure: **CLOSED — ACCEPTED SCOPE** after PR #11 merged at `b6b86acf4
 - Final approval was received for the reviewed Batch 11 package on 2026-12-03, including commit/push/PR and merge/deploy after successful CI and safe-artifact verification. Closure takes effect only after recorded Production acceptance; use the latest release-closure receipt. This approval does not activate live Alias Guard or authorize deletion.
 
 
-## Batch12 local implementation, 2026-12-03
+## Batch12 release closure, 2026-12-03
 
-The user supplied and authorized the full Product Experience / Assessment Journey / Achievements / PDF scope. Work is on `codex/batch12-product-experience`, based on b6b86ac. The earlier NOT STARTED text describes the pre-requirements transition. Read BATCH_12_RESUME.md and docs/PRODUCT_EXPERIENCE.md for current status. Preserve carried Batch11 local evidence and all security deferrals. No commit/push/merge/deployment until final review and approval. Product Emulator tests keep deletion false; do not enable the deferred feature to satisfy destructive-UI tests.
+The owner approved the exact 58-file package and commit/push/PR/merge/deployment. PR#12 merged at b133a4b7be76165661c5c3adafb6ce666f3203f6; PR/main check+firebase CI passed first attempt. The READY production artifact matched the approved tree. Official-site acceptance passed for all existing task routes, Desktop/Mobile, real PDF/JSON/media, milestone progress/local resume, and manual Google OAuth with the owner-confirmed approved test account. Four prior cloud attempts/revisions were unchanged; the known saved report opened and restored locally with no cloud save/delete.
+
+Batch12 is CLOSED — ACCEPTED SCOPE. See docs/BATCH_12_CLOSURE.md and BATCH_12_RESUME.md. Closure-only documentation does not change application/fence bytes. Preserve all carried Batch11 local evidence and deferred security items. WAFv6 unchanged, ACCOUNT_DELETION_ENABLED=false, live Alias Guard NOT ENFORCED. Employer functions remain future vision; Safari/iOS and a new live Gemini invocation are not proven. No Batch13 is authorized. New changes/releases need their own scope and approval.
