@@ -20,8 +20,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Batch 11 transition decisions (2026-12-03)
 
+Current closure: **CLOSED — ACCEPTED SCOPE** after PR #11 merged at `b6b86acf4c983043bae5b3b9f6d0d2db3602a456`, successful PR/main CI and READY Production acceptance. Account deletion is **DEFERRED — NOT RELEASED**. Alias Guard is merged/tested but is not enforced in live delivery. Preserve SEC-EDGE-01, SEC-ALIAS-01/02, SEC-CROSS-01 and QA-CI-01. Post-deployment closure receipts/governance updates are local; no second application deployment is implied. Batch12 remains NOT STARTED until the user supplies requirements. See `docs/validation/batch11/release-closure-2026-12-03/RESULT.md`.
+
 - Account deletion is explicitly deferred to a separate security phase, not accepted as a live feature. Keep ACCOUNT_DELETION_ENABLED=false; do not link providers or run live deletion/Journal tests without separate authorization. This deferral does not block unrelated feature preparation.
 - Non-excluded old and Preview hosts are intentionally retired by Host-only WAF; the official URL remains the only public site. A future approved build may be promoted to the existing official aliases without expanding WAF exceptions. Do not silently unblock Preview.
 - Alias Guard is implemented/tested locally; current delivery integration and owner Dashboard operations are not technically gated yet. Follow docs/RELEASE_RUNBOOK.md and retain that distinction in release claims.
 - Final hardening closure requires the user's acceptance of the prepared local diff. Do not commit, push, merge or deploy before final approval. Batch 12 awaits user requirements; deletion work stays in docs/BACKLOG.md.
 - Final approval was received for the reviewed Batch 11 package on 2026-12-03, including commit/push/PR and merge/deploy after successful CI and safe-artifact verification. Closure takes effect only after recorded Production acceptance; use the latest release-closure receipt. This approval does not activate live Alias Guard or authorize deletion.
+
+
+## Batch12 local implementation, 2026-12-03
+
+The user supplied and authorized the full Product Experience / Assessment Journey / Achievements / PDF scope. Work is on `codex/batch12-product-experience`, based on b6b86ac. The earlier NOT STARTED text describes the pre-requirements transition. Read BATCH_12_RESUME.md and docs/PRODUCT_EXPERIENCE.md for current status. Preserve carried Batch11 local evidence and all security deferrals. No commit/push/merge/deployment until final review and approval. Product Emulator tests keep deletion false; do not enable the deferred feature to satisfy destructive-UI tests.

@@ -19,7 +19,7 @@ export function AccountMenu() {
       : null;
   return (
     <div className={styles.menu}>
-      <Link href="/dashboard">لوحة التحكم</Link>
+      <Link href="/dashboard">إنجازاتي</Link>
       <details>
         <summary>
           {photo && (

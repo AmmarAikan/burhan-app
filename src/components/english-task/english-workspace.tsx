@@ -1,4 +1,5 @@
 "use client";
+import { AssessmentJourney } from "@/components/assessment/journey";
 import { AccountSaveLink } from "@/components/account/save-link";
 import Link from "next/link";
 import { useState } from "react";
@@ -133,6 +134,13 @@ export function EnglishWorkspace() {
         <h1>{englishTask.title}</h1>
         <p>اكتب ردًا عمليًا، ثم تعامل مع تغير حالة الطلب ووثّق تعديلك.</p>
       </header>
+      <AssessmentJourney
+        kind="english"
+        payload={attempt}
+        storage={storage}
+        checksFresh={!!currentResults}
+        rationaleReady={!!attempt && attempt.rationale.trim().length >= 20}
+      />
       <p className={base.notice}>
         الفحوص بنيوية فقط؛ مراجعة اللغة والمعنى بشرية. المراجعة اللغوية الآلية
         غير منفذة، ولا مستوى CEFR معتمد. الحفظ محلي والمحاولة غير مراقبة.
@@ -172,17 +180,6 @@ export function EnglishWorkspace() {
         </section>
       ) : (
         <>
-          <ol className={base.steps} aria-label="مراحل مهمة البريد">
-            <li aria-current={!revised && !complete ? "step" : undefined}>
-              1. الرسالة الأولى
-            </li>
-            <li aria-current={revised ? "step" : undefined}>
-              2. المستجد والتعديل
-            </li>
-            <li aria-current={complete ? "step" : undefined}>
-              3. تقرير الأدلة
-            </li>
-          </ol>
           {attempt.artifacts.length > 0 && !showReport && !complete && (
             <section className={base.event} aria-label="مستجد البريد">
               <h2>مستجد حالة الطلب</h2>

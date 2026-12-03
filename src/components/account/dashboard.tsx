@@ -18,6 +18,8 @@ import {
 } from "@/lib/cloud/local";
 import { SavedReport } from "./saved-report";
 import { DeleteAccount } from "./delete-account";
+import { Achievements } from "./achievements";
+import { useLocalActivity } from "../assessment/local-activity";
 import styles from "./account.module.css";
 export function Dashboard() {
   const account = useAccount();
@@ -25,7 +27,7 @@ export function Dashboard() {
     <main id="main" className={"page-width " + styles.page}>
       <header className={styles.header}>
         <p>بُرهان · حسابك ومساحة عملك</p>
-        <h1>حسابي ومحاولاتي</h1>
+        <h1>إنجازاتي — My Achievements</h1>
         <p>
           جرّب المسارات كزائر، أو اختر حفظ محاولاتك لحسابك واستكمالها بين
           الأجهزة. لا تُنقل محاولات الجهاز تلقائيًا.
@@ -34,8 +36,12 @@ export function Dashboard() {
           استكشف المسارات
         </Link>
       </header>
-      <aside className={styles.panel} aria-label="خصوصية الحساب">
-        <h2>ما الذي يُحفظ؟</h2>
+      <details
+        id={!account.user ? "account-settings" : undefined}
+        className={styles.panel}
+        aria-label="خصوصية الحساب"
+      >
+        <summary>الخصوصية والحفظ: ما الذي يُحفظ؟</summary>
         <p>
           وضع الزائر يحفظ على جهازك فقط، مع تنزيل JSON. بعد تسجيل الدخول يُنشأ
           ملف باسمك وبريدك وصورتك إن توفرت، ويمكنك رفع محاولات تختارها بعد
@@ -45,7 +51,7 @@ export function Dashboard() {
           البيانات اصطناعية؛ تجنب إدخال معلومات شخصية في المهمة. لا تُشارك بيانات
           الحساب أو المحاولات مع شركة تلقائيًا، والتقارير ليست شهادات معتمدة.
         </p>
-      </aside>
+      </details>
       {account.loading ? (
         <p role="status">جارٍ استعادة جلسة الحساب…</p>
       ) : !account.configured ? (
@@ -89,10 +95,11 @@ export function Dashboard() {
         </section>
       ) : (
         <div key={account.user.uid}>
-          <DeleteAccount />
           {!account.deletionPending && <SignedDashboard />}
+          <DeleteAccount />
         </div>
       )}
+      {!account.loading && !account.user && <Achievements />}
       {account.error && (
         <p className={styles.error} role="alert">
           {account.error}
@@ -108,9 +115,14 @@ export function Dashboard() {
 }
 function SignedDashboard() {
   const { user, profile, api, logout, reloadProfile } = useAccount();
-  const [items, setItems] = useState<CloudSummary[]>([]),
-    [cursor, setCursor] = useState<string | null>(null),
-    [local, setLocal] = useState<LocalCandidate[]>([]),
+  const {
+    cloud: items,
+    cursor,
+    cloudLoading: listLoading,
+    cloudError,
+    refreshCloud: refresh,
+  } = useLocalActivity();
+  const [local, setLocal] = useState<LocalCandidate[]>([]),
     [invalid, setInvalid] = useState<string[]>([]);
   const [selected, setSelected] = useState<LocalCandidate | null>(null),
     [conflict, setConflict] = useState<CloudRecord | null>(null),
@@ -120,14 +132,28 @@ function SignedDashboard() {
     [failure, setFailure] = useState(""),
     [confirmRestore, setConfirmRestore] = useState(false),
     [deleting, setDeleting] = useState<CloudSummary | null>(null);
-  async function refresh(more = false) {
-    const data = (await api(
-      "attempts" +
-        (more && cursor ? "?cursor=" + encodeURIComponent(cursor) : ""),
-    )) as { items: CloudSummary[]; cursor: string | null };
-    setItems((current) => (more ? [...current, ...data.items] : data.items));
-    setCursor(data.cursor);
-  }
+  const [query, setQuery] = useState("");
+  const [stateFilter, setStateFilter] = useState("all");
+  const [sort, setSort] = useState("newest");
+  const visibleItems = items
+    .filter(
+      (i) =>
+        (stateFilter === "all" || i.state === stateFilter) &&
+        `${adapters[i.kind].title} ${i.id}`
+          .toLowerCase()
+          .includes(query.toLowerCase()),
+    )
+    .toSorted((a, b) =>
+      sort === "oldest"
+        ? a.updatedAt.localeCompare(b.updatedAt)
+        : b.updatedAt.localeCompare(a.updatedAt),
+    );
+  useEffect(() => {
+    if (opened)
+      document
+        .getElementById("opened-attempt")
+        ?.scrollIntoView({ block: "start" });
+  }, [opened]);
   async function refreshLocal() {
     const data = await scanLocal();
     const preferred = kindSchema.safeParse(
@@ -142,15 +168,9 @@ function SignedDashboard() {
   }
   useEffect(() => {
     let active = true;
-    void Promise.all([api("attempts"), scanLocal()])
-      .then(([response, data]) => {
+    void scanLocal()
+      .then((data) => {
         if (!active) return;
-        const list = response as {
-          items: CloudSummary[];
-          cursor: string | null;
-        };
-        setItems(list.items);
-        setCursor(list.cursor);
         const preferred = kindSchema.safeParse(
           new URLSearchParams(location.search).get("local"),
         );
@@ -171,7 +191,6 @@ function SignedDashboard() {
       active = false;
     };
     // The component remounts for each UID; no attempt upload is performed here.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   async function action(run: () => Promise<void>) {
     if (busy) return;
@@ -224,9 +243,29 @@ function SignedDashboard() {
     }
   }
   if (!user) return null;
+  function openItem(item: CloudSummary) {
+    void action(async () => {
+      const data = (await api("attempts/" + item.id)) as {
+        record: CloudRecord;
+      };
+      setOpened(recordSchema.parse(data.record));
+      setConfirmRestore(false);
+    });
+  }
   return (
     <>
-      <section className={styles.panel} aria-label="الملف الشخصي">
+      <Achievements
+        cloud={items}
+        more={!!cursor}
+        opened={opened}
+        onOpen={openItem}
+        cloudLoading={listLoading}
+      />
+      <section
+        id="account-settings"
+        className={styles.panel}
+        aria-label="الملف الشخصي"
+      >
         <h2>{user.displayName || "حسابك"}</h2>
         <p>
           <bdi>{user.email}</bdi>
@@ -305,8 +344,8 @@ function SignedDashboard() {
           </button>
         </div>
         <p className={styles.note}>
-          يمكنك حذف محاولة سحابية منفردة أدناه أو حذف الحساب بالكامل من قسم حذف
-          الحساب.
+          الحفظ والاستعادة اختياريان. حذف الحسابات مؤجل وغير متاح؛ إدارة
+          المحاولات المحفوظة تبقى وفق الآلية الحالية.
         </p>
       </section>
       <section className={styles.panel} aria-label="نقل محاولات الجهاز">
@@ -435,8 +474,51 @@ function SignedDashboard() {
           </section>
         )}
       </section>
-      <section className={styles.panel} aria-label="المحاولات السحابية">
+      <section
+        className={styles.panel}
+        aria-label="المحاولات السحابية"
+        aria-busy={listLoading}
+      >
         <h2>محاولاتي المحفوظة</h2>
+        {cloudError && (
+          <p role="alert">
+            تعذر تحميل سجل الحساب. بيانات الجهاز باقية؛ استخدم إعادة تحميل
+            الحساب والمحاولات للمحاولة مجددًا.
+          </p>
+        )}
+        <div className={styles.filters}>
+          <label>
+            بحث في المحاولات{" "}
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="المهمة أو معرّف المحاولة"
+            />
+          </label>
+          <label>
+            حالة المحاولة{" "}
+            <select
+              value={stateFilter}
+              onChange={(e) => setStateFilter(e.target.value)}
+            >
+              <option value="all">جميع الحالات</option>
+              <option value="complete">مكتملة</option>
+              <option value="in-progress">قيد الإنجاز</option>
+            </select>
+          </label>
+          <label>
+            الترتيب{" "}
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="newest">الأحدث أولًا</option>
+              <option value="oldest">الأقدم أولًا</option>
+            </select>
+          </label>
+        </div>
+        {listLoading && <p>جارٍ تحميل سجل الحساب…</p>}
+        {!listLoading && items.length > 0 && !visibleItems.length && (
+          <p role="status">لا محاولات تطابق البحث والفلترة.</p>
+        )}
         <p className={styles.note}>
           مؤشر نشاط في الصفحة:{" "}
           {items.filter((i) => i.state === "complete").length} محاولات مكتملة من{" "}
@@ -452,7 +534,7 @@ function SignedDashboard() {
           </p>
         )}
         <div className={styles.cards}>
-          {items.map((item) => (
+          {visibleItems.map((item) => (
             <article key={item.id}>
               <h3>{adapters[item.kind].title}</h3>
               <p>
@@ -545,7 +627,11 @@ function SignedDashboard() {
         </section>
       )}
       {opened && (
-        <section className={styles.panel} aria-label="المحاولة المفتوحة">
+        <section
+          id="opened-attempt"
+          className={styles.panel}
+          aria-label="المحاولة المفتوحة"
+        >
           <h2>{adapters[opened.kind].title} · النسخة المحفوظة</h2>
           <p>
             للاستكمال، تُنقل النسخة إلى مفتاح المهمة المحلي بعد تأكيدك. تُحفظ نسخة

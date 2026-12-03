@@ -1,4 +1,5 @@
 "use client";
+import { AssessmentJourney } from "@/components/assessment/journey";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -150,6 +151,13 @@ export function SocWorkspace() {
           للمراجعة قبل اقتراح التصعيد أو الاحتواء.
         </p>
       </header>
+      <AssessmentJourney
+        kind="soc"
+        payload={attempt}
+        storage={storage}
+        checksFresh={!!current}
+        rationaleReady={!!attempt && attempt.rationale.trim().length >= 20}
+      />
       <p className={styles.notice}>
         بيانات اصطناعية فقط · لا اتصال بأجهزة أو نطاقات ولا تنفيذ أوامر · الفحوص
         بنيوية؛ جودة التحقيق للمراجعة البشرية.
@@ -200,17 +208,6 @@ export function SocWorkspace() {
         </section>
       ) : (
         <>
-          <ol className={styles.nav} aria-label="مراحل التحقيق">
-            <li aria-current={!revised ? "step" : undefined}>
-              1. التحقيق الأول
-            </li>
-            <li aria-current={revised && !complete ? "step" : undefined}>
-              2. المستجد ومراجعة القرار
-            </li>
-            <li aria-current={complete ? "step" : undefined}>
-              3. تقرير الأدلة
-            </li>
-          </ol>
           {revised && !report && !complete && (
             <section
               className={styles.notice + " " + styles.event}

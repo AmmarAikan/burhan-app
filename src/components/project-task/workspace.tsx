@@ -1,4 +1,5 @@
 "use client";
+import { AssessmentJourney } from "@/components/assessment/journey";
 import Link from "next/link";
 import { useState } from "react";
 import { createAssessment, type Artifact } from "@/lib/assessment/attempt";
@@ -116,6 +117,12 @@ export function ProjectWorkspace() {
         <h1>إدارة مشروع إطلاق منصة فعاليات</h1>
         <p>خطّط الجدول والموارد والمخاطر، ثم تعامل مع أزمة وفسّر المفاضلات.</p>
       </header>
+      <AssessmentJourney
+        kind="project"
+        payload={attempt}
+        storage={storage}
+        checksFresh={!!fresh}
+      />
       <aside className={styles.notice}>
         شركة وفريق وبيانات اصطناعية. حفظ محلي كزائر، وسحابي اختياري بموافقتك.
         الفحوص حسابية وبنيوية؛ لا تقييم آلي للقيادة أو جودة القرار ولا إثبات
@@ -178,17 +185,6 @@ export function ProjectWorkspace() {
         </section>
       ) : (
         <>
-          <ol className={styles.steps} aria-label="مراحل تخطيط المشروع">
-            <li aria-current={!revised && !complete ? "step" : undefined}>
-              1. الخطة الأولى
-            </li>
-            <li aria-current={revised ? "step" : undefined}>
-              2. الأزمة والمراجعة
-            </li>
-            <li aria-current={complete ? "step" : undefined}>
-              3. تقرير الأدلة
-            </li>
-          </ol>
           {complete || report ? (
             <>
               <ProjectReport attempt={attempt} />

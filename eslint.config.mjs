@@ -13,6 +13,9 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "deliverables/**",
+    // Preserved historical receipts may contain copied diagnostic scripts.
+    // Application source, scripts/ and tests/ remain fully linted.
+    "docs/validation/**",
   ]),
 ]);
 

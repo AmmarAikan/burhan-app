@@ -1,7 +1,17 @@
 export { profilePreference, profileSchema, type Profile } from "./profile";
 import { z } from "zod";
-import { projectAttemptSchema, projectStorageKey, projectRoute, buildProjectReport } from "../project-task/task";
-import { uiuxAttemptSchema, uiuxStorageKey, uiuxRoute, buildUiuxReport } from "../uiux-task/task";
+import {
+  projectAttemptSchema,
+  projectStorageKey,
+  projectRoute,
+  buildProjectReport,
+} from "../project-task/task";
+import {
+  uiuxAttemptSchema,
+  uiuxStorageKey,
+  uiuxRoute,
+  buildUiuxReport,
+} from "../uiux-task/task";
 import {
   fourAttemptSchema,
   fourStorageKey,
@@ -50,8 +60,18 @@ export const kinds = [
 export type AttemptKind = (typeof kinds)[number];
 export const kindSchema = z.enum(kinds);
 export const adapters = {
-  project: { key: projectStorageKey, schema: projectAttemptSchema, title: "إدارة مشروع منصة الفعاليات", route: projectRoute },
-  uiux: { key: uiuxStorageKey, schema: uiuxAttemptSchema, title: "تصميم تجربة المستخدم UI/UX", route: uiuxRoute },
+  project: {
+    key: projectStorageKey,
+    schema: projectAttemptSchema,
+    title: "إدارة مشروع منصة الفعاليات",
+    route: projectRoute,
+  },
+  uiux: {
+    key: uiuxStorageKey,
+    schema: uiuxAttemptSchema,
+    title: "تصميم تجربة المستخدم UI/UX",
+    route: uiuxRoute,
+  },
   "english-four-skills": {
     key: fourStorageKey,
     schema: fourAttemptSchema,
@@ -141,7 +161,10 @@ export const recordSchema = z
     }
   });
 export type CloudRecord = z.infer<typeof recordSchema>;
-export type CloudSummary = Omit<CloudRecord, "payloadJson">;
+export type CloudSummary = Omit<CloudRecord, "payloadJson"> & {
+  // Derived at read time; optional for older responses, never persisted/migrated.
+  progress?: { completed: number; total: number; percent: number };
+};
 export const saveRequestSchema = z
   .object({
     id: recordSchema.shape.id,
@@ -154,8 +177,10 @@ export function cloudReport(record: CloudRecord): object {
   const r = recordSchema.parse(record),
     raw = JSON.parse(r.payloadJson);
   let report: object;
-  if (r.kind === "project") report = buildProjectReport(projectAttemptSchema.parse(raw));
-  else if (r.kind === "uiux") report = buildUiuxReport(uiuxAttemptSchema.parse(raw));
+  if (r.kind === "project")
+    report = buildProjectReport(projectAttemptSchema.parse(raw));
+  else if (r.kind === "uiux")
+    report = buildUiuxReport(uiuxAttemptSchema.parse(raw));
   else if (r.kind === "english-four-skills")
     report = buildFourReport(fourAttemptSchema.parse(raw));
   else if (r.kind === "web")

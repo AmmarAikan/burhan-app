@@ -1,4 +1,5 @@
 "use client";
+import { AssessmentJourney } from "@/components/assessment/journey";
 import { AccountSaveLink } from "@/components/account/save-link";
 import Link from "next/link";
 import { useState } from "react";
@@ -131,6 +132,13 @@ export function DataWorkspace() {
           مؤشرات وتوصية قابلة للمراجعة.
         </p>
       </header>
+      <AssessmentJourney
+        kind="data"
+        payload={attempt}
+        storage={storage}
+        checksFresh={!!currentResults}
+        rationaleReady={!!attempt && attempt.rationale.trim().length >= 20}
+      />
       <p className={base.notice}>
         الفحوص حسابية وبنيوية؛ جودة التوصية والتبرير للمراجعة البشرية. حفظ محلي
         لا يثبت هوية المرشح أو أصالة البيانات.
@@ -179,17 +187,6 @@ export function DataWorkspace() {
         </section>
       ) : (
         <>
-          <ol className={base.steps} aria-label="مراحل تحليل العمليات">
-            <li aria-current={!revised && !complete ? "step" : undefined}>
-              1. التحليل الأول
-            </li>
-            <li aria-current={revised ? "step" : undefined}>
-              2. المستجد وإعادة التحليل
-            </li>
-            <li aria-current={complete ? "step" : undefined}>
-              3. تقرير الأدلة
-            </li>
-          </ol>
           {revised && !showReport && (
             <section className={base.event} aria-label="مستجد البيانات">
               <h2>تصحيح سجل العمليات</h2>

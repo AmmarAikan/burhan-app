@@ -4,7 +4,10 @@ import AxeBuilder from "@axe-core/playwright";
 test("الكتالوج يعرض سبعة مسارات عملية متاحة", async ({ page }) => {
   await page.goto("/tracks");
   const cards = page.getByRole("article");
-  await expect(cards).toHaveCount(7);
+  await expect(cards).toHaveCount(8);
+  await expect(
+    cards.getByRole("link", { name: "استكشف مستقبل بُرهان" }),
+  ).toHaveAttribute("href", "/future");
   await expect(page.getByRole("region", { name: "مسارات بُرهان" })).toHaveCSS(
     "display",
     "grid",
