@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      PW_CHANNEL: chromium
+      PW_CHANNEL: chrome
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -32,7 +32,8 @@ jobs:
       - run: npm run check:secrets
       - run: npm run check:demo
       - run: npm run check:overview
-      - run: node node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Verify runner-provided Google Chrome
+        run: google-chrome --version
       - name: Test production build without provider credentials
         shell: bash
         run: |
@@ -48,7 +49,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      PW_CHANNEL: chromium
+      PW_CHANNEL: chrome
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -62,5 +63,6 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: npm ci
-      - run: node node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Verify runner-provided Google Chrome
+        run: google-chrome --version
       - run: npm run test:firebase
