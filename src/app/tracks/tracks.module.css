@@ -47,13 +47,12 @@
   gap: 12px;
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--paper);
 }
 
 .availableCard {
-  border-color: var(--green);
-  box-shadow: 0 12px 32px -24px var(--green);
+  border-color: var(--line);
 }
 
 .cardTop {
@@ -123,7 +122,7 @@
 .requirements {
   padding: 30px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--paper);
 }
 
@@ -233,13 +232,14 @@
     padding: 4px 0;
   }
 }
-@media (min-width: 1280px) {
-  .catalog {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
+
 @media (max-width: 1000px) {
   .futureCard {
     grid-column: span 1;
   }
 }
+
+.futureCard {grid-column:1/-1;}
+.trackNumber {display:inline-flex;align-items:center;gap:8px;color:var(--green);}
+.trackCard h2 {font-size:22px;}
+.good {color:var(--success);background:var(--success-bg);}

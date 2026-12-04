@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { buildSync } from "esbuild";
 const fixtureOrigin = new URL(process.env.BASE_URL ?? "http://127.0.0.1:5511");
 if (
@@ -110,15 +110,25 @@ export async function loginDeletionEmulator(page: Page, email: string) {
     .waitFor();
 }
 export async function prepareDeletion(page: Page) {
+  console.log("deletion fixture: opening review");
   await page
     .getByRole("button", { name: "مراجعة حذف الحساب", exact: true })
     .click();
+  console.log("deletion fixture: review opened");
   await page
     .getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true })
     .fill("حذف حسابي نهائيًا");
-  await page
-    .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true })
-    .check();
+  console.log("deletion fixture: confirmation filled");
+  const consent = page
+    .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true });
+  // Native input sizing differs across platforms. No horizontal expansion may
+  // shift mobile pointer coordinates outside the visual viewport.
+  await expect.poll(() => page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )).toBeLessThanOrEqual(1);
+  await consent.check();
+  await expect(consent).toBeChecked();
+  console.log("deletion fixture: consent checked");
 }
 export async function reauthDeletionEmulator(page: Page, email: string) {
   const popupPromise = page.waitForEvent("popup");

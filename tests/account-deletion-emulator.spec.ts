@@ -19,6 +19,18 @@ test.beforeEach(async ({ page }) => {
     route.abort("internetdisconnected"),
   );
 });
+test.afterEach(async ({page},info)=>{
+  if(info.status!==info.expectedStatus){
+    const state=await page.locator('section[aria-label="حذف الحساب بالكامل"]').evaluate(e=>{
+      const input=e.querySelector<HTMLInputElement>('input[type="checkbox"]');
+      if(!input)return {missingCheckbox:true};
+      const r=input.getBoundingClientRect(),label=input.closest('label')!;
+      return {viewport:{innerWidth,innerHeight,scrollX,scrollY,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,visualWidth:visualViewport?.width,scale:visualViewport?.scale},checked:input.checked,disabled:input.disabled,rect:r.toJSON(),labelRect:label.getBoundingClientRect().toJSON(),labelDisplay:getComputedStyle(label).display,hits:document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).slice(0,8).map(x=>({tag:x.tagName,cls:x.className,id:x.id,text:x.textContent?.slice(0,180)}))};
+    }).catch(()=>({unavailable:true}));
+    console.log('EMULATOR_ONLY_CONTROLS',JSON.stringify(state));
+  }
+});
+
 test("deletion: official Emulator popup reauthentication can be canceled, then confirmed", async ({
   page,
 }, info) => {

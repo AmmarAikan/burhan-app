@@ -49,6 +49,25 @@ test("rules: owner can read their profile, attempt and private list", async () =
   await assertSucceeds(getDoc(doc(db, "users/alice/attempts/attempt-a")));
   await assertSucceeds(getDocs(collection(db, "users/alice/attempts")));
 });
+test("rules: certificates are API-only, including for their owner", async () => {
+  await env.withSecurityRulesDisabled(async (c) =>
+    setDoc(doc(c.firestore(), "users/alice/certificates/data-analysis-v1"), {
+      ownerUid: "alice",
+      id: "private-certificate",
+    }),
+  );
+  for (const db of [
+    env.authenticatedContext("alice").firestore(),
+    env.authenticatedContext("bob").firestore(),
+    env.unauthenticatedContext().firestore(),
+  ]) {
+    const ref = doc(db, "users/alice/certificates/data-analysis-v1");
+    await assertFails(getDoc(ref));
+    await assertFails(getDocs(collection(db, "users/alice/certificates")));
+    await assertFails(setDoc(ref, { ownerUid: "alice", eligible: true }));
+    await assertFails(deleteDoc(ref));
+  }
+});
 test("rules: unauthenticated requests cannot read any private data", async () => {
   const db = env.unauthenticatedContext().firestore();
   await assertFails(getDoc(doc(db, "users/alice")));

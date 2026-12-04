@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LocalCandidate } from "@/lib/cloud/local";
 import type { CloudSummary } from "@/lib/cloud/codec";
@@ -225,4 +226,17 @@ export function TrackProgress({
       <progress value={percent} max={100} aria-label="تقدم مهام المسار" />
     </div>
   );
+}
+
+export function ContinueTrack({ id }: { id: string }) {
+  const { candidates } = useLocalActivity();
+  const draft = candidates.find(
+    (c) =>
+      kindTrack[c.kind] === id && !journeyProgress(c.kind, c.payload).complete,
+  );
+  return draft?.route ? (
+    <Link className="track-continue" href={draft.route}>
+      متابعة العمل المحفوظ على الجهاز
+    </Link>
+  ) : null;
 }

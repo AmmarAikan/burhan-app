@@ -52,7 +52,7 @@
 .field select {
   width: 100%;
   min-height: 44px;
-  border: 1px solid #9baeb6;
+  border: 1px solid var(--input-border);
   padding: 12px;
   border-radius: 8px;
   font: inherit;

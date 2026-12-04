@@ -1,4 +1,5 @@
 "use client";
+import { CertificateStatus } from "../certificates/status";
 import { PdfActions } from "./pdf-actions";
 import type {
   AssessmentAttempt,
@@ -18,6 +19,21 @@ export function ReportDownload({
   report: object;
   filename: string;
 }) {
+  const r = report as {
+    report?: object;
+    trackId?: string;
+    attemptId?: string;
+    attempt?: { id?: string };
+    writing?: { trackId?: string };
+  };
+  const body = (r.report ?? r) as typeof r;
+  const certificateTrack = body.trackId ?? body.writing?.trackId;
+  const certificateAttempt =
+    body.attemptId ??
+    body.attempt?.id ??
+    filename.match(
+      /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i,
+    )?.[0];
   function download() {
     const url = URL.createObjectURL(
       new Blob(
@@ -42,11 +58,18 @@ export function ReportDownload({
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <div className="export-actions">
-      <button type="button" className="button" onClick={download}>
-        تنزيل تقرير JSON
-      </button>
-      <PdfActions report={report} filename={filename} />
+    <div className="report-controls">
+      <div className="export-actions">
+        <button type="button" className="button" onClick={download}>
+          تنزيل تقرير JSON
+        </button>
+        <PdfActions report={report} filename={filename} />
+      </div>
+      <CertificateStatus
+        compact
+        trackId={certificateTrack}
+        attemptId={certificateAttempt}
+      />
     </div>
   );
 }

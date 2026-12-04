@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { CertificateStatus } from "../certificates/status";
 import { useState } from "react";
 import { Award, ArrowLeft, FileCheck2, Play, CheckCircle2 } from "lucide-react";
 import {
@@ -66,6 +67,7 @@ export function Achievements({
     ["tracks", "مساراتي", "my-tracks"],
     ["insights", "نتائج وتحسينات", "skills-insights"],
     ["history", "سجل المحاولات", "attempt-history"],
+    ["certificates", "شهاداتي", "my-certificates"],
   ];
   const records = [
     ...candidates.map((c) => ({
@@ -176,13 +178,13 @@ export function Achievements({
             const i = panels.findIndex((p) => p[0] === tab);
             const next =
               e.key === "ArrowLeft"
-                ? (i + 1) % 4
+                ? (i + 1) % panels.length
                 : e.key === "ArrowRight"
-                  ? (i + 3) % 4
+                  ? (i + panels.length - 1) % panels.length
                   : e.key === "Home"
                     ? 0
                     : e.key === "End"
-                      ? 3
+                      ? panels.length - 1
                       : -1;
             if (next >= 0) {
               e.preventDefault();
@@ -209,6 +211,14 @@ export function Achievements({
         </div>
         <a href="#account-settings">الحساب والحفظ</a>
       </div>
+      <section
+        id="my-certificates"
+        role="tabpanel"
+        aria-labelledby="achievement-tab-certificates"
+        hidden={tab !== "certificates"}
+      >
+        <CertificateStatus />
+      </section>
       <section
         id="achievement-overview"
         aria-busy={loading || cloudLoading}

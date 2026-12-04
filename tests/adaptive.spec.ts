@@ -48,7 +48,8 @@ async function choose(
   });
   await page.goto("/");
   await page
-    .getByRole("link", { name: "ابدأ محاكاة التسويق الرقمي", exact: true })
+    .getByRole("article", { name: "التسويق الرقمي", exact: true })
+    .getByRole("link", { name: /ابدأ المحاكاة/ })
     .click();
   await expect(
     page.getByRole("heading", { name: "محاكاة العمل التكيفية" }),

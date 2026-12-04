@@ -47,7 +47,7 @@
   background: var(--green-light);
 }
 .event {
-  background: #fff8e8;
+  background: var(--warning-bg);
   border-inline-start-color: var(--amber);
 }
 .actions,
