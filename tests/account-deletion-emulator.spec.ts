@@ -50,22 +50,22 @@ test("deletion: official Emulator popup reauthentication can be canceled, then c
   });
   const popup = page.waitForEvent("popup");
   await page
-    .getByRole("button", { name: "طھط£ظƒظٹط¯ ظ‡ظˆظٹطھظٹ ظˆط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§", exact: true })
+    .getByRole("button", { name: "تأكيد هويتي وحذف حسابي نهائيًا", exact: true })
     .click();
   const canceled = await popup;
   await canceled.getByText(email, { exact: true }).waitFor();
   await canceled.close();
-  // Firebase PopupOperation polls closure every 2â€“10s and deliberately waits
+  // Firebase PopupOperation polls closure every 2–10s and deliberately waits
   // another 8s for an in-flight auth event. The ordinary 10s assertion races
   // that documented SDK path; allow its 18s maximum plus scheduling margin.
   await expect(
-    page.getByRole("alert").filter({ hasText: "ظ„ظ… ظٹظڈط¤ظƒط¯ ط§ظƒطھظ…ط§ظ„ ط§ظ„ط­ط°ظپ" }),
+    page.getByRole("alert").filter({ hasText: "لم يُؤكد اكتمال الحذف" }),
   ).toBeVisible({ timeout: 20000 });
   expect(deletes).toBe(0);
   await reauthDeletionEmulator(page, email);
   await expect(
     page.getByText(
-      "ط­ظڈط°ظپ ط§ظ„ط­ط³ط§ط¨ ظˆظ…ط­ط§ظˆظ„ط§طھظ‡ ط§ظ„ط³ط­ط§ط¨ظٹط© ظ†ظ‡ط§ط¦ظٹظ‹ط§. ظ…ط­ط§ظˆظ„ط§طھ ظ‡ط°ط§ ط§ظ„ط¬ظ‡ط§ط² ط¨ط§ظ‚ظٹط©.",
+      "حُذف الحساب ومحاولاته السحابية نهائيًا. محاولات هذا الجهاز باقية.",
       { exact: true },
     ),
   ).toBeVisible();
@@ -87,38 +87,38 @@ test("deletion: explicit cancellation then pending Google-provider emulator dele
   });
   await prepareDeletion(page);
   await page
-    .getByRole("button", { name: "ط¥ظ„ط؛ط§ط، ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨", exact: true })
+    .getByRole("button", { name: "إلغاء حذف الحساب", exact: true })
     .click();
   expect(deletes).toBe(0);
   await page
-    .getByRole("button", { name: "ظ…ط±ط§ط¬ط¹ط© ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨", exact: true })
+    .getByRole("button", { name: "مراجعة حذف الحساب", exact: true })
     .click();
   await expect(
-    page.getByLabel("ط§ظƒطھط¨: ط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§", { exact: true }),
+    page.getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true }),
   ).toHaveValue("");
   await expect(
     page.getByRole("button", {
-      name: "طھط£ظƒظٹط¯ ظ‡ظˆظٹطھظٹ ظˆط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§",
+      name: "تأكيد هويتي وحذف حسابي نهائيًا",
       exact: true,
     }),
   ).toBeDisabled();
   await seedPendingDeletion(uid);
   await page.reload();
   await expect(
-    page.getByRole("button", { name: "ط§ط³طھظƒظ…ط§ظ„ ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨", exact: true }),
+    page.getByRole("button", { name: "استكمال حذف الحساب", exact: true }),
   ).toBeVisible();
   await page
-    .getByLabel("ط§ظƒطھط¨: ط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§", { exact: true })
-    .fill("ط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§");
+    .getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true })
+    .fill("حذف حسابي نهائيًا");
   await page
-    .getByLabel("ط£ظپظ‡ظ… ط£ظ† ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨ ط§ظ„ط³ط­ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹ ظˆط£ظˆط§ظپظ‚ ط¹ظ„ظٹظ‡", { exact: true })
+    .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true })
     .check();
   await page
-    .getByRole("button", { name: "ط§ط³طھظƒظ…ط§ظ„ ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨", exact: true })
+    .getByRole("button", { name: "استكمال حذف الحساب", exact: true })
     .click();
   await expect(
     page.getByText(
-      "ط­ظڈط°ظپ ط§ظ„ط­ط³ط§ط¨ ظˆظ…ط­ط§ظˆظ„ط§طھظ‡ ط§ظ„ط³ط­ط§ط¨ظٹط© ظ†ظ‡ط§ط¦ظٹظ‹ط§. ظ…ط­ط§ظˆظ„ط§طھ ظ‡ط°ط§ ط§ظ„ط¬ظ‡ط§ط² ط¨ط§ظ‚ظٹط©.",
+      "حُذف الحساب ومحاولاته السحابية نهائيًا. محاولات هذا الجهاز باقية.",
       { exact: true },
     ),
   ).toBeVisible();
@@ -127,7 +127,7 @@ test("deletion: explicit cancellation then pending Google-provider emulator dele
   await page.reload();
   await verifyLocalPreservation(page);
   await expect(
-    page.getByRole("button", { name: "ط§ظ„ظ…طھط§ط¨ط¹ط© ط¨ط§ط³طھط®ط¯ط§ظ… Google", exact: true }),
+    page.getByRole("button", { name: "المتابعة باستخدام Google", exact: true }),
   ).toBeVisible();
 });
 test("deletion: external reauth failure sends no DELETE; offline retry and lost completed response never claim success", async ({
@@ -150,19 +150,19 @@ test("deletion: external reauth failure sends no DELETE; offline retry and lost 
     r.abort("internetdisconnected"),
   );
   await page
-    .getByRole("button", { name: "طھط£ظƒظٹط¯ ظ‡ظˆظٹطھظٹ ظˆط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§", exact: true })
+    .getByRole("button", { name: "تأكيد هويتي وحذف حسابي نهائيًا", exact: true })
     .click();
   await expect(
-    page.getByRole("alert").filter({ hasText: "ظ„ظ… ظٹظڈط¤ظƒط¯ ط§ظƒطھظ…ط§ظ„ ط§ظ„ط­ط°ظپ" }),
+    page.getByRole("alert").filter({ hasText: "لم يُؤكد اكتمال الحذف" }),
   ).toBeVisible();
   expect(deletes).toBe(0);
   await seedPendingDeletion(uid);
   await page.reload();
   await page
-    .getByLabel("ط§ظƒطھط¨: ط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§", { exact: true })
-    .fill("ط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§");
+    .getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true })
+    .fill("حذف حسابي نهائيًا");
   await page
-    .getByLabel("ط£ظپظ‡ظ… ط£ظ† ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨ ط§ظ„ط³ط­ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹ ظˆط£ظˆط§ظپظ‚ ط¹ظ„ظٹظ‡", { exact: true })
+    .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true })
     .check();
   await page.route("**/api/account/deletion", (r) =>
     r.request().method() === "DELETE"
@@ -170,10 +170,10 @@ test("deletion: external reauth failure sends no DELETE; offline retry and lost 
       : r.continue(),
   );
   await page
-    .getByRole("button", { name: "ط§ط³طھظƒظ…ط§ظ„ ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨", exact: true })
+    .getByRole("button", { name: "استكمال حذف الحساب", exact: true })
     .click();
   await expect(
-    page.getByRole("alert").filter({ hasText: "ظ„ظ… ظٹظڈط¤ظƒط¯ ط§ظƒطھظ…ط§ظ„ ط§ظ„ط­ط°ظپ" }),
+    page.getByRole("alert").filter({ hasText: "لم يُؤكد اكتمال الحذف" }),
   ).toBeVisible();
   await verifyLocalPreservation(page);
   await page.unroute("**/api/account/deletion");
@@ -186,14 +186,14 @@ test("deletion: external reauth failure sends no DELETE; offline retry and lost 
     else await r.fulfill({ response });
   });
   await page
-    .getByRole("button", { name: "ط§ط³طھظƒظ…ط§ظ„ ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨", exact: true })
+    .getByRole("button", { name: "استكمال حذف الحساب", exact: true })
     .click();
   await expect(
-    page.getByRole("alert").filter({ hasText: "ظ„ظ… ظٹظڈط¤ظƒط¯ ط§ظƒطھظ…ط§ظ„ ط§ظ„ط­ط°ظپ" }),
+    page.getByRole("alert").filter({ hasText: "لم يُؤكد اكتمال الحذف" }),
   ).toBeVisible();
   await expect(
     page.getByText(
-      "ط­ظڈط°ظپ ط§ظ„ط­ط³ط§ط¨ ظˆظ…ط­ط§ظˆظ„ط§طھظ‡ ط§ظ„ط³ط­ط§ط¨ظٹط© ظ†ظ‡ط§ط¦ظٹظ‹ط§. ظ…ط­ط§ظˆظ„ط§طھ ظ‡ط°ط§ ط§ظ„ط¬ظ‡ط§ط² ط¨ط§ظ‚ظٹط©.",
+      "حُذف الحساب ومحاولاته السحابية نهائيًا. محاولات هذا الجهاز باقية.",
       { exact: true },
     ),
   ).toHaveCount(0);

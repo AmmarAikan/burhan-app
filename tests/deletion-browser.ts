@@ -45,7 +45,7 @@ export async function loginDeletionSdk(page: Page, email: string) {
     email,
   );
   await page.reload();
-  await page.getByRole("region", { name: "ط§ظ„ظ…ظ„ظپ ط§ظ„ط´ط®طµظٹ" }).waitFor();
+  await page.getByRole("region", { name: "الملف الشخصي" }).waitFor();
   return uid;
 }
 export async function seedPendingDeletion(uid: string) {
@@ -97,37 +97,37 @@ export async function loginDeletionEmulator(page: Page, email: string) {
     );
   const popupPromise = page.waitForEvent("popup");
   await page
-    .getByRole("button", { name: "ط§ظ„ظ…طھط§ط¨ط¹ط© ط¨ط§ط³طھط®ط¯ط§ظ… Google", exact: true })
+    .getByRole("button", { name: "المتابعة باستخدام Google", exact: true })
     .click();
   const popup = await popupPromise;
   await popup.getByRole("button", { name: /Add new account/i }).click();
   await popup.locator("#email-input").fill(email);
   await popup.locator("#display-name-input").fill("Synthetic Local Candidate");
   await popup.getByRole("button", { name: /Sign in/i }).click();
-  await page.getByRole("region", { name: "ط§ظ„ظ…ظ„ظپ ط§ظ„ط´ط®طµظٹ" }).waitFor();
+  await page.getByRole("region", { name: "الملف الشخصي" }).waitFor();
   await page
-    .getByRole("button", { name: "ظ…ط±ط§ط¬ط¹ط© ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨", exact: true })
+    .getByRole("button", { name: "مراجعة حذف الحساب", exact: true })
     .waitFor();
 }
 export async function prepareDeletion(page: Page) {
   console.log("deletion fixture: opening review");
   await page
-    .getByRole("button", { name: "ظ…ط±ط§ط¬ط¹ط© ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨", exact: true })
+    .getByRole("button", { name: "مراجعة حذف الحساب", exact: true })
     .click();
   console.log("deletion fixture: review opened");
   await page
-    .getByLabel("ط§ظƒطھط¨: ط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§", { exact: true })
-    .fill("ط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§");
+    .getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true })
+    .fill("حذف حسابي نهائيًا");
   console.log("deletion fixture: confirmation filled");
   await page
-    .getByLabel("ط£ظپظ‡ظ… ط£ظ† ط­ط°ظپ ط§ظ„ط­ط³ط§ط¨ ط§ظ„ط³ط­ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹ ظˆط£ظˆط§ظپظ‚ ط¹ظ„ظٹظ‡", { exact: true })
-    .check({timeout:5000});
+    .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true })
+    .check({ timeout: 5000 });
   console.log("deletion fixture: consent checked");
 }
 export async function reauthDeletionEmulator(page: Page, email: string) {
   const popupPromise = page.waitForEvent("popup");
   await page
-    .getByRole("button", { name: "طھط£ظƒظٹط¯ ظ‡ظˆظٹطھظٹ ظˆط­ط°ظپ ط­ط³ط§ط¨ظٹ ظ†ظ‡ط§ط¦ظٹظ‹ط§", exact: true })
+    .getByRole("button", { name: "تأكيد هويتي وحذف حسابي نهائيًا", exact: true })
     .click();
   const popup = await popupPromise;
   // Select the same official Auth Emulator identity; no session material read.
