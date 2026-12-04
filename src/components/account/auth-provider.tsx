@@ -25,7 +25,11 @@ type AuthState = {
   notice: string;
   deletionPending: boolean;
   configured: boolean;
-  api: (path: string, init?: RequestInit) => Promise<unknown>;
+  api: (
+    path: string,
+    init?: RequestInit,
+    expectedOwner?: string,
+  ) => Promise<unknown>;
   login: (redirect?: boolean) => Promise<void>;
   logout: () => Promise<void>;
   reloadProfile: () => Promise<void>;
@@ -57,16 +61,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [error, setError] = useState("");
   const current = useRef<User | null>(null),
     controller = useRef<AbortController | null>(null);
-  async function api(path: string, init?: RequestInit) {
+  async function api(path: string, init?: RequestInit, expectedOwner?: string) {
     const owner = current.current;
     if (!owner) throw new CloudError(401, "unauthenticated");
+    if (expectedOwner && owner.uid !== expectedOwner)
+      throw new CloudError(401, "session-changed");
     const token = await owner.getIdToken();
     if (current.current?.uid !== owner.uid)
       throw new CloudError(401, "session-changed");
     const response = await fetch("/api/account/" + path, {
       ...init,
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type":
+          new Headers(init?.headers).get("Content-Type") ?? "application/json",
         Authorization: "Bearer " + token,
       },
       cache: "no-store",

@@ -1,10 +1,10 @@
-# BURHAN certificate system — Batch13 released
+# BURHAN certificate system — Batch13.1
 
-2026-12-04, Asia/Riyadh. **Released and accepted on Production through PR#14.** The owner explicitly authorized release and one controlled live certificate after identity/attempt verification. Five tracks are enabled; two trusted-proof gates remain. See [closure](BATCH_13_CLOSURE.md). Attached PDFs remain design references, not operational authorization.
+2026-12-04, Asia/Riyadh. **Released and accepted on Production through PR#14.** The owner explicitly authorized release and one controlled live certificate after identity/attempt verification. Batch13.1 adds isolated Sandbox proof for the remaining two tracks; all seven use server eligibility. See [verification architecture](BATCH_13_1_VERIFICATION.md) for the current release and acceptance requirements. See [closure](BATCH_13_CLOSURE.md). Attached PDFs remain design references, not operational authorization.
 
 ## Approved completion policy
 
-Policy `b13-completion-1`, track version1. Each current track has ONE primary task. Completing that task and passing every required objective check in both stages qualifies for **شهادة إتمام المسار**. This is platform completion, without a claim of external accreditation or monitored professional competence.
+Policy `b13.1-completion-1`, track version1. Each current track has ONE primary task. Completing that task and passing every required objective check in both stages qualifies for **شهادة إتمام المسار**. This is platform completion, without a claim of external accreditation or monitored professional competence.
 
 | Track | Required primary task | Version | Current issuance |
 | --- | --- | --- | --- |
@@ -13,10 +13,10 @@ Policy `b13-completion-1`, track version1. Each current track has ONE primary ta
 | design | event-registration | 1 | available |
 | data-analysis | operations-analysis | 1 | available |
 | cyber | soc-triage | 1 | available |
-| professional-english | customer-service-four-skills | 2 | blocked: original speaking audio remains device-only; descriptive metadata is insufficient server proof |
-| web-development | responsive-registration | 1 | blocked: actual layout checks require a trusted server browser execution capability |
+| professional-english | customer-service-four-skills | 2 | available after explicit original-file consent and isolated FFmpeg proof |
+| web-development | responsive-registration | 1 | available after isolated Chromium replay of both artifacts |
 
-Classic marketing and legacy English email are alternatives/history, not extra requirements or substitutes for these tasks. The English speaking requirement and web layout requirement are retained. Only those two tracks are blocked; no client flag or environment toggle bypasses them. No new audio upload or headless execution service was added.
+Classic marketing and legacy English email are alternatives/history, not extra requirements or substitutes for these tasks. The English speaking requirement and web layout requirement are retained. These tracks require a matching owner/revision/digest/policy-bound server receipt; no client flag or environment toggle bypasses proof. Audio is transferred only after explicit consent and is destroyed with its temporary VM.
 
 ## Eligibility and saved attempts
 
@@ -36,7 +36,7 @@ The dashboard checks the100 most recently saved attempts to bound reads; opening
 - GET/POST are private, no-store. Missing/other-owner IDs return404 without lookup outside the current UID. Deletion fences prevent reads and issuance; current Auth/revocation and existing account write guards are retained.
 - Existing Firestore catch-all deny keeps direct certificate SDK reads/writes forbidden even to the owner; access is API-only. No Rules/index/IAM change is needed or performed. No public endpoint, QR, verification service or credential is exposed.
 
-Full PDFs, audio and reports are not stored in certificate records. Only certificate data and digest references persist. Retention follows the account data; before the separately deferred deletion feature can be released, its cleanup/recovery logic must be extended and verified for the new certificate subcollection. ACCOUNT_DELETION_ENABLED remains false.
+Full PDFs, audio and reports are not stored in certificate records. Only certificate data and digest references persist. Retention follows the account data; before the separately deferred deletion feature can be released, its cleanup/recovery logic must be extended and verified for certificates, verification receipts/sessions and per-account quota metadata. ACCOUNT_DELETION_ENABLED remains false.
 
 ## Owner-approved visual design
 

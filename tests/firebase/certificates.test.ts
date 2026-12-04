@@ -105,7 +105,9 @@ test("real issuance: five tracks, atomic repeat, private history, stable identit
   );
   assert.equal(
     available.eligibility.filter(
-      (e: { status: string }) => e.status === "blocked",
+      (e: { status: string; trackId: string }) =>
+        e.status === "missing" &&
+        ["web-development", "professional-english"].includes(e.trackId),
     ).length,
     2,
   );

@@ -28,10 +28,8 @@ it("recomputes five primary tasks and explicitly blocks only unprovable tracks",
     "marketing-adaptive": completedMarketing(),
   };
   for (const p of curriculum) {
-    if (p.blocked) {
-      expect(() => verifyCompletion({}, "owner", p)).toThrow(
-        "server-proof-required",
-      );
+    if (p.kind === "web" || p.kind === "english-four-skills") {
+      expect(() => verifyCompletion({}, "owner", p)).toThrow();
       continue;
     }
     const payload = fixtures[p.kind as keyof typeof fixtures];

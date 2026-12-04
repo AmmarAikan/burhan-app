@@ -1,6 +1,6 @@
 // Owner-approved Batch13 completion policy. A track currently has ONE primary task.
 // Historical alternate tasks (classic marketing / legacy email) do not count.
-export const POLICY_VERSION = "b13-completion-1";
+export const POLICY_VERSION = "b13.1-completion-1";
 export const curriculum = [
   {
     trackId: "marketing",
@@ -40,8 +40,7 @@ export const curriculum = [
     taskVersion: 1,
     trackVersion: 1,
     href: "/tracks/web-development/tasks/registration",
-    blocked:
-      "يلزم فحص خادمي موثوق لتخطيط الصفحة في المتصفح؛ نتائج التخطيط المحلية لا تكفي للإصدار.",
+    blocked: "",
   },
   {
     trackId: "data-analysis",
@@ -61,8 +60,7 @@ export const curriculum = [
     taskVersion: 2,
     trackVersion: 1,
     href: "/tracks/english/tasks/four-skills",
-    blocked:
-      "الصوت محفوظ على الجهاز فقط؛ يلزم إثبات خادمي للتسجيل قبل إصدار شهادة المسار. بيانات التسجيل الوصفية وحدها لا تكفي.",
+    blocked: "",
   },
   {
     trackId: "cyber",
@@ -80,7 +78,7 @@ export type Eligibility = {
   trackId: string;
   trackName: string;
   href: string;
-  status: "issued" | "eligible" | "missing" | "blocked";
+  status: "issued" | "eligible" | "missing" | "blocked" | "verification";
   reason: string;
   attemptId?: string;
 };

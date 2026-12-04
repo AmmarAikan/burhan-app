@@ -74,6 +74,25 @@ test("rules: unauthenticated requests cannot read any private data", async () =>
   await assertFails(getDoc(doc(db, "users/alice/attempts/attempt-a")));
   await assertFails(getDocs(collection(db, "users/alice/attempts")));
 });
+test("rules: verification receipts, upload control and platform budgets are API-only", async () => {
+  for (const identity of ["alice", "bob", null]) {
+    const db = identity
+      ? env.authenticatedContext(identity).firestore()
+      : env.unauthenticatedContext().firestore();
+    for (const path of [
+      "users/alice/verificationReceipts/attempt-a",
+      "users/alice/verificationSessions/session-a",
+      "users/alice/verificationControl/quota",
+      "verificationControl/sandbox",
+      "verificationControl/tooling",
+    ]) {
+      const ref = doc(db, path);
+      await assertFails(getDoc(ref));
+      await assertFails(setDoc(ref, { passed: true }));
+      await assertFails(deleteDoc(ref));
+    }
+  }
+});
 test("rules: another user cannot read, update, delete or create in owner namespace", async () => {
   const db = env.authenticatedContext("bob").firestore(),
     ref = doc(db, "users/alice/attempts/attempt-a");
