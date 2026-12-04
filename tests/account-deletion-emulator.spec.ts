@@ -21,6 +21,7 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(async ({page},info)=>{
   if(info.status!==info.expectedStatus){
+    console.log('EMULATOR_ONLY_CONTROLS',await page.locator('section[aria-label="حذف الحساب بالكامل"]').evaluate(e=>({inputs:Array.from(e.querySelectorAll('input')).map(x=>({type:x.type,value:x.type==='checkbox'?undefined:x.value,checked:x.checked,disabled:x.disabled,rect:x.getBoundingClientRect().toJSON()})),buttons:Array.from(e.querySelectorAll('button')).map(x=>({text:x.textContent,disabled:x.disabled,rect:x.getBoundingClientRect().toJSON()}))})).catch(()=>({unavailable:true})));
     const text=await page.locator('main').innerText({timeout:3000}).catch(()=>'(main unavailable)');
     console.log('EMULATOR_ONLY_FAILURE_STATE',text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,'[synthetic email]').replace(/[A-Za-z0-9_-]{28,}/g,'[synthetic identifier]').slice(0,14000));
   }

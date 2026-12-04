@@ -110,15 +110,19 @@ export async function loginDeletionEmulator(page: Page, email: string) {
     .waitFor();
 }
 export async function prepareDeletion(page: Page) {
+  console.log("deletion fixture: opening review");
   await page
     .getByRole("button", { name: "مراجعة حذف الحساب", exact: true })
     .click();
+  console.log("deletion fixture: review opened");
   await page
     .getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true })
     .fill("حذف حسابي نهائيًا");
+  console.log("deletion fixture: confirmation filled");
   await page
     .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true })
     .check();
+  console.log("deletion fixture: consent checked");
 }
 export async function reauthDeletionEmulator(page: Page, email: string) {
   const popupPromise = page.waitForEvent("popup");
