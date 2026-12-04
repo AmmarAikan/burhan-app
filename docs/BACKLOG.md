@@ -28,18 +28,18 @@ Batch12 product limits retained for future scope: no employer organization/test-
 
 The advisory concerns archive extraction/path containment and related denial-of-service cases; see [GitHub advisory GHSA-mhqm-9wj8-w7r4](https://github.com/advisories/GHSA-mhqm-9wj8-w7r4). No reachable production-request extraction path was identified in the reviewed build. Non-blocking for this approved Vercel release; retain all 16 audit findings for a focused Firebase CLI/node-gyp compatibility update and revalidation. Do not use `npm audit fix --force`, change the lockfile without review, or extract untrusted archives in build/test tooling. No dependency upgrade was performed for Batch12 release.
 
-Batch12 closure: all accepted product features are released. Remaining limits are real-device Safari/iOS, PDF/UA tagging/digital signatures, a new live Gemini invocation, DEP-CLI-TAR-01 tooling maintenance, and the existing security deferrals above. The new4December request separately authorizes Batch13 local product work. Security activation and release remain unauthorized.
+Batch12 closure: all accepted product features are released. Remaining limits are real-device Safari/iOS, PDF/UA tagging/digital signatures, a new live Gemini invocation, DEP-CLI-TAR-01 tooling maintenance, and the existing security deferrals above. The new4December request separately authorizes Batch13 local product work. Security activation remains deferred; Batch13 feature release was explicitly authorized separately.
 
 
 ## Batch13 follow-up gates
 
-- CERT-01: DONE LOCALLY: owner-approved b13-completion-1, one current primary task/track; classic marketing and legacy email excluded, verifiable historical attempts accepted. No Production release.
-- CERT-02: DONE LOCALLY for five tracks: server check replay, immutable owner-scoped transaction, name/date/ID snapshots, actual positive Emulator/security/browser acceptance. No live migration/Rules change.
+- CERT-01: RELEASED in Batch13: owner-approved b13-completion-1, one current primary task/track; classic marketing and legacy email excluded, verifiable historical attempts accepted. Production PR#14 accepted.
+- CERT-02: RELEASED for five tracks: server check replay, immutable owner-scoped transaction, name/date/ID snapshots, actual positive Emulator/security/browser acceptance. No live migration/Rules change.
 - CERT-WEB: trusted server browser layout proof before enabling web certificates; retain mandatory layout checks.
 - CERT-ENGLISH: trusted original speaking-file proof before enabling four-skills certificates; metadata alone is insufficient. No silent audio upload.
 - CERT-DELETE: add certificate subcollection to future deletion cleanup/recovery/retention tests before releasing the deferred deletion feature; deletion remains disabled.
 - CERT-03: public verification only after privacy/consent review; no UID/email/answers/private report exposure.
 - BRAND-01: obtain approved editable full/symbol vector masters. Current SVG assets wrap/mask the supplied raster; they are not original vectors.
-- B13-RELEASE: review exact local package and evidence; explicit final approval still required before commit/push/merge/deployment.
+- B13-RELEASE: CLOSED — PR#14, successful exact-head PR/main CI, READY Production and approved live certificate acceptance. See BATCH_13_CLOSURE.md.
 
 No Batch14 work is started. Safari/iOS physical-device acceptance and professional certification remain unimplemented/unverified.
