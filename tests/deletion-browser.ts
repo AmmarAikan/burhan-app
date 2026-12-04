@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { buildSync } from "esbuild";
 const fixtureOrigin = new URL(process.env.BASE_URL ?? "http://127.0.0.1:5511");
 if (
@@ -119,9 +119,12 @@ export async function prepareDeletion(page: Page) {
     .getByLabel("اكتب: حذف حسابي نهائيًا", { exact: true })
     .fill("حذف حسابي نهائيًا");
   console.log("deletion fixture: confirmation filled");
-  await page
-    .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true })
-    .check({ timeout: 5000 });
+  const consent = page
+    .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true });
+  // The associated label is the full mobile touch target. Use a real click
+  // and assert native checked state; never force clicks or inject consent.
+  await consent.locator("..").click();
+  await expect(consent).toBeChecked();
   console.log("deletion fixture: consent checked");
 }
 export async function reauthDeletionEmulator(page: Page, email: string) {

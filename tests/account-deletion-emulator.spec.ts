@@ -25,7 +25,7 @@ test.afterEach(async ({page},info)=>{
       const input=e.querySelector<HTMLInputElement>('input[type="checkbox"]');
       if(!input)return {missingCheckbox:true};
       const r=input.getBoundingClientRect(),label=input.closest('label')!;
-      return {checked:input.checked,disabled:input.disabled,rect:r.toJSON(),labelRect:label.getBoundingClientRect().toJSON(),labelDisplay:getComputedStyle(label).display,hits:document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).slice(0,8).map(x=>({tag:x.tagName,cls:x.className,id:x.id,text:x.textContent?.slice(0,180)}))};
+      return {viewport:{innerWidth,innerHeight,scrollX,scrollY,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,visualWidth:visualViewport?.width,scale:visualViewport?.scale},checked:input.checked,disabled:input.disabled,rect:r.toJSON(),labelRect:label.getBoundingClientRect().toJSON(),labelDisplay:getComputedStyle(label).display,hits:document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).slice(0,8).map(x=>({tag:x.tagName,cls:x.className,id:x.id,text:x.textContent?.slice(0,180)}))};
     }).catch(()=>({unavailable:true}));
     console.log('EMULATOR_ONLY_CONTROLS',JSON.stringify(state));
   }
