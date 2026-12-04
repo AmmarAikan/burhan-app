@@ -127,7 +127,7 @@ export function DeleteAccount() {
               onChange={(e) => setText(e.target.value)}
             />
           </div>
-          <label>
+          <label className={styles.consent}>
             <input
               type="checkbox"
               checked={consent}
