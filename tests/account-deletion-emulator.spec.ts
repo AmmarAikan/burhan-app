@@ -19,6 +19,12 @@ test.beforeEach(async ({ page }) => {
     route.abort("internetdisconnected"),
   );
 });
+test.afterEach(async ({page},info)=>{
+  if(info.status!==info.expectedStatus){
+    const text=await page.locator('main').innerText({timeout:3000}).catch(()=>'(main unavailable)');
+    console.log('EMULATOR_ONLY_FAILURE_STATE',text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,'[synthetic email]').replace(/[A-Za-z0-9_-]{28,}/g,'[synthetic identifier]').slice(0,14000));
+  }
+});
 test("deletion: official Emulator popup reauthentication can be canceled, then confirmed", async ({
   page,
 }, info) => {
