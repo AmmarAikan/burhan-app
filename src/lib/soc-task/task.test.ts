@@ -15,7 +15,7 @@ import {
   MAX_PAYLOAD_BYTES,
 } from "../cloud/codec";
 import { socCompleted, socWork } from "../../../tests/soc-fixtures";
-import { createElement } from "react";
+import { createElement, type ComponentType, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { LogExplorer } from "../../components/soc-task/log-explorer";
 import { SocReport } from "../../components/soc-task/soc-report";
@@ -39,7 +39,7 @@ describe("SOC case and evidence lifecycle", () => {
     expect(html).toContain("&lt;svg");
     expect(html).not.toContain("<svg onload");
     const report = renderToStaticMarkup(
-      createElement(AuthProvider, {children:createElement(SocReport, { attempt: socCompleted() })}),
+      createElement(AuthProvider as ComponentType<{children?:ReactNode}>, null, createElement(SocReport, { attempt: socCompleted() })),
     );
     expect(report).toContain("&lt;img");
     expect(report).not.toContain('<img src="x"');
