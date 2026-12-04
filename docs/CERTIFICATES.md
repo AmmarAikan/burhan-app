@@ -1,6 +1,6 @@
-# BURHAN certificate system — Batch13 final local implementation
+# BURHAN certificate system — Batch13 released
 
-2026-12-04, Asia/Riyadh. **Real issuance implemented and exercised in Auth/Firestore Emulator; NOT deployed or issued in Production.** The owner's final pasted request and inline design decisions supersede the initial demonstration-only scope. Attached PDFs are design references, not operational authorization. No Git/release/live Firebase changes are authorized.
+2026-12-04, Asia/Riyadh. **Released and accepted on Production through PR#14.** The owner explicitly authorized release and one controlled live certificate after identity/attempt verification. Five tracks are enabled; two trusted-proof gates remain. See [closure](BATCH_13_CLOSURE.md). Attached PDFs remain design references, not operational authorization.
 
 ## Approved completion policy
 
@@ -52,4 +52,4 @@ PDF text is selectable/searchable, fonts embedded, background print-safe within 
 
 See `validation/batch13/certificates-final/RESULT.md`. With demo-burhan Auth/Firestore Emulators running, set the same guarded env as `scripts/run-firebase-tests.mjs`, then run Node24 `scripts/certificate-emulator-checks.mjs`. Optional `CERTIFICATE_BROWSER_ORIGIN=http://127.0.0.1:43215` runs the targeted browser acceptance against an app configured for those Emulators. Rules tests reset only the demo Emulator; issuance fixtures are seeded afterward. No Production test target is accepted.
 
-Release remains gated on explicit owner approval of the final reviewed manifest, CI and approved official-site acceptance. Live Google OAuth and Safari/iOS were not rerun for this certificate change.
+The exact-head PR/main CI and official-site acceptance passed. The existing authorized Google session was verified against the approved test-account reference; one historical synthetic project certificate was issued, restored after reload and downloaded identically twice. No new Google OAuth login was necessary. Physical Safari/iOS remains unverified. Private IDs/account receipts and issued files remain local; no live Rules/index/IAM/env change was needed.

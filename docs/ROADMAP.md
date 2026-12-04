@@ -14,6 +14,8 @@ Updated 2026-12-04. This is the current phase-status map; historical reports rem
 
 No new feature scope is inferred. [Backlog](BACKLOG.md), [release controls](RELEASE_RUNBOOK.md) and [Batch 12 handoff](../BATCH_12_RESUME.md) define the next boundaries. Closure covers only accepted hardening; deferred deletion is not completed acceptance. CI had one failed-job-only Firebase retry per run after a mobile Emulator setup timeout; both final runs passed and QA-CI-01 retains the stability issue.
 
-Batch12 closure preserves all Batch11 deferrals. Desktop/Mobile public acceptance covered22 page/viewport cases; four approved-account cloud attempts remained unchanged, and no cloud save/delete occurred. Employer tools remain informational future vision. Batch13 local implementation is authorized by the new4December request; no release is authorized.
+Batch12 closure preserves all Batch11 deferrals. Desktop/Mobile public acceptance covered22 page/viewport cases; four approved-account cloud attempts remained unchanged, and no cloud save/delete occurred. Employer tools remain informational future vision. The later explicit autonomous authorization released Batch13; see the current closure below.
 
-| Batch13 design system/UI/real completion certificates | LOCAL PACKAGE READY FOR REVIEW — NOT RELEASED | Owner-approved primary-task policy and real Emulator issuance/history/PDF; five supported tracks. Web layout and English audio server proof deferred per-track. No commit/push/release; see CERTIFICATES.md and ../BATCH_13_RESUME.md |
+| Batch13 design system/UI/real completion certificates | CLOSED — ACCEPTED SCOPE; published | PR#14 merged at 886a4c09731139f554c606e5a26eea1178fd14f2; PR/main CI passed; READY Production,38 route/viewport checks, one approved real certificate and stable repeat PDF. Five supported tracks; web layout and English audio proof blocked per-track. See BATCH_13_CLOSURE.md |
+
+Batch14 is NOT STARTED. Preserve WAFv6, disabled deletion, deferred live Alias Guard and all security/tooling backlog items. Closure governance changes do not add application scope.
