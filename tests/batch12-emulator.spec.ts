@@ -86,6 +86,8 @@ test("Batch12 Emulator: exact cloud progress, one shared summary read, consented
       }),
   ).toContainText("50%");
   const before = reads;
+  if (info.project.name === "mobile")
+    await page.getByRole("button", { name: "القائمة", exact: true }).click();
   await page
     .getByRole("navigation", { name: "التنقل الرئيسي" })
     .getByRole("link", { name: "المسارات", exact: true })

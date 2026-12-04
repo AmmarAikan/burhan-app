@@ -1,0 +1,157 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-block: 24px;
+  align-items: end;
+}
+.controls label {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+.controls input,
+.controls select {
+  width: 100%;
+  padding: 8px;
+}
+.controls p {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+.paper {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 24px 32px 20px;
+  background:
+    radial-gradient(ellipse at top right, #00536566, transparent 60%),
+    linear-gradient(160deg, #031731, #062a52);
+  color: white;
+  border-radius: 4px;
+  aspect-ratio: 297/210;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  margin-block: 24px;
+  gap: 12px;
+}
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 20px 24px auto;
+  height: 1px;
+  background: linear-gradient(to left, transparent, #00b844, transparent);
+}
+.paper::after {
+  inset: auto 24px 20px;
+}
+.paper img {
+  width: 50px;
+  height: auto;
+  position: relative;
+}
+.paper h2 {
+  font-size: clamp(22px, 3vw, 40px);
+  color: white;
+}
+.paper p {
+  color: #d5e7ed;
+}
+.paper h3 {
+  font-size: clamp(18px, 2.4vw, 28px);
+}
+.name {
+  font-size: clamp(24px, 3vw, 40px);
+  color: #42f59a;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.watermark {
+  position: absolute;
+  border: 12px double #2c728c;
+  border-radius: 50%;
+  width: 50%;
+  aspect-ratio: 1;
+  z-index: -1;
+  opacity: 0.1;
+  top: 15%;
+  background: url("/brand/burhan-symbol.svg") center/contain no-repeat;
+}
+.signoff {
+  display: flex;
+  direction: ltr;
+  justify-content: space-between;
+  align-items: end;
+  width: 85%;
+  margin-top: 8px;
+  gap: 24px;
+}
+.signoff > div {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+}
+.signoff small {
+  font-size: 11px;
+  color: #bcd0db;
+}
+.paper .signoff > div:first-child img {
+  width: 125px;
+  aspect-ratio: 1835/857;
+  object-fit: contain;
+}
+.paper .signoff > div:last-child img {
+  width: 55px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 1px solid #10b8a1;
+  border-radius: 50%;
+  padding: 4px;
+}
+.disclaimer {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  font-size: 14px;
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .controls {
+    padding: 16px;
+  }
+  .controls label {
+    min-width: 100%;
+  }
+  .paper {
+    padding: 24px 16px;
+    aspect-ratio: auto;
+    min-height: 470px;
+    gap: 12px;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .paper .disclaimer {
+    font-size: 12px;
+  }
+  .paper img {
+    width: 45px;
+  }
+}

@@ -4,6 +4,7 @@ export type LocalCandidate = {
   id: string;
   payload: unknown;
   bytes: number;
+  route?: string;
 };
 export async function localCandidate(
   kind: AttemptKind,
@@ -30,6 +31,7 @@ export async function localCandidate(
       : (payload as { id: string }).id;
   return {
     kind,
+    route: adapters[kind].route,
     id,
     payload,
     bytes: new TextEncoder().encode(serialized).length,

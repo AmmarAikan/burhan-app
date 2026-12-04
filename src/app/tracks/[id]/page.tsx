@@ -1,4 +1,5 @@
 import { TrackProgress } from "@/components/assessment/local-activity";
+import { CertificateStatus } from "@/components/certificates/status";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
@@ -73,6 +74,7 @@ export default async function TrackPage({
         >
           <h2 id="availability-title">حالة التوفر</h2>
           <TrackProgress id={track.id} />
+          <CertificateStatus compact trackId={track.id} />
           <p>
             {track.ready
               ? track.id === "web"

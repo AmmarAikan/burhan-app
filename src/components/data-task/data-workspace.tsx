@@ -43,6 +43,23 @@ export function DataWorkspace() {
     result.stage === attempt.artifacts.length &&
     JSON.stringify(result.artifact) === JSON.stringify(attempt.draft),
   );
+  function failedField(field: string) {
+    const id =
+      field === "weightedRate"
+        ? "weighted-rate"
+        : field.replace(/Net$/, "-net").replace(/Rate$/, "-rate");
+    return (
+      !!currentResults && !!result?.checks.some((c) => c.id === id && !c.passed)
+    );
+  }
+  function fieldMessage(field: string) {
+    return failedField(field) ? (
+      <p id={`${field}-check-error`} className="field-error">
+        لم يجتز هذا الحقل فحص القواعد. راجع بيانات المرحلة ومتطلباتها، ثم أعد
+        الفحص.
+      </p>
+    ) : null;
+  }
   function start() {
     saveDataAttempt(() =>
       createAssessment(
@@ -119,7 +136,12 @@ export function DataWorkspace() {
     }
   }
   return (
-    <main id="main" className={`page-width ${base.page} ${styles.page}`}>
+    <main
+      id="main"
+      className={`page-width ${base.page} ${styles.page}`}
+      data-workspace="data"
+      data-active={!!attempt && !complete && !showReport}
+    >
       <AccountSaveLink kind="data" />
       <Link className={base.back} href="/tracks/data">
         العودة إلى مسار تحليل البيانات
@@ -155,303 +177,326 @@ export function DataWorkspace() {
           بعد إغلاق الصفحة غير مضمون.
         </p>
       )}
-      {!showReport && !complete && (
-        <section className={base.panel} aria-label="بيانات العمليات">
-          <h2>سجل العمليات</h2>
-          <p>
-            {dataTask.scenarioData.source}. احسب المؤشرات بنفسك من المصدر؛ لن
-            يعرض الفحص الحل الرقمي.
-          </p>
-          <SourceTable revised={revised} download />
-        </section>
-      )}
-      {!attempt ? (
-        <section className={base.panel} aria-label="متطلبات تحليل العمليات">
-          <h2>متطلبات المهمة</h2>
-          <ul>
-            {dataTask.requirements.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-          <h3>حدود التقييم</h3>
-          <ul>
-            {dataTask.constraints.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-          <button className="button primary" type="button" onClick={start}>
-            {storage === "invalid"
-              ? "بدء محاولة جديدة واستبدال البيانات غير الصالحة"
-              : "ابدأ مهمة تحليل العمليات"}
-          </button>
-        </section>
-      ) : (
-        <>
-          {revised && !showReport && (
-            <section className={base.event} aria-label="مستجد البيانات">
-              <h2>تصحيح سجل العمليات</h2>
-              <p>{dataTask.unexpectedEvent.text}</p>
-              <ul>
-                {dataTask.unexpectedEvent.requirements.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-              <p>النسخة الأولى مثبتة؛ التعديلات التالية في نسخة مستقلة.</p>
-            </section>
-          )}
-          {!showReport && !complete && (
-            <>
-              <details className={base.panel}>
-                <summary>تعريفات الحساب ومتطلبات التحليل</summary>
+      <div className={styles.workspaceLayout} data-active={!!attempt && !complete && !showReport}>
+        {!showReport && !complete && (
+          <section
+            className={base.panel}
+            aria-label="بيانات العمليات"
+            data-reference
+          >
+            <h2>سجل العمليات</h2>
+            <p>
+              {dataTask.scenarioData.source}. احسب المؤشرات بنفسك من المصدر؛ لن
+              يعرض الفحص الحل الرقمي.
+            </p>
+            <SourceTable revised={revised} download />
+          </section>
+        )}
+        {!attempt ? (
+          <section className={base.panel} aria-label="متطلبات تحليل العمليات">
+            <h2>متطلبات المهمة</h2>
+            <ul>
+              {dataTask.requirements.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+            <h3>حدود التقييم</h3>
+            <ul>
+              {dataTask.constraints.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+            <button className="button primary" type="button" onClick={start}>
+              {storage === "invalid"
+                ? "بدء محاولة جديدة واستبدال البيانات غير الصالحة"
+                : "ابدأ مهمة تحليل العمليات"}
+            </button>
+          </section>
+        ) : (
+          <>
+            {revised && !showReport && (
+              <section className={base.event} aria-label="مستجد البيانات">
+                <h2>تصحيح سجل العمليات</h2>
+                <p>{dataTask.unexpectedEvent.text}</p>
                 <ul>
-                  {dataTask.requirements.map((r) => (
+                  {dataTask.unexpectedEvent.requirements.map((r) => (
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
-              </details>
-              <section
-                className={base.panel}
-                aria-labelledby="data-analysis-title"
-              >
-                <div className={base.panelHeading}>
-                  <h2 id="data-analysis-title">مساحة التحليل</h2>
-                  <span>{revised ? "النسخة المعدّلة" : "النسخة الأولى"}</span>
-                </div>
-                <p className={base.note} id="numeric-help">
-                  أدخل الأعداد دون علامة % أو فواصل آلاف، وبحد أقصى منزلتين
-                  عشريتين. تُقبل الأرقام العربية والإنجليزية والفاصل العشري ٫ أو
-                  النقطة.
-                </p>
-                <div className={styles.fields}>
-                  {regions.map((r) => (
-                    <fieldset key={r.id} className={styles.region}>
-                      <legend>{r.name}</legend>
-                      {(["Net", "Rate"] as const).map((metric) => (
-                        <div className={styles.field} key={metric}>
-                          <label htmlFor={r.id + metric}>
-                            {metric === "Net"
-                              ? "صافي الطلبات"
-                              : "معدل المرتجعات (%)"}
-                            : {r.name}
-                          </label>
-                          <input
-                            id={r.id + metric}
-                            dir="ltr"
-                            type="text"
-                            inputMode="decimal"
-                            maxLength={32}
-                            aria-describedby="numeric-help"
-                            value={attempt.draft.files[r.id + metric]}
-                            onChange={(e) =>
-                              edit(r.id + metric, e.target.value)
-                            }
-                          />
-                        </div>
-                      ))}
-                    </fieldset>
-                  ))}
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="weightedRate">
-                    معدل المرتجعات الإجمالي الموزون (%)
-                  </label>
-                  <input
-                    id="weightedRate"
-                    dir="ltr"
-                    inputMode="decimal"
-                    maxLength={32}
-                    aria-describedby="numeric-help"
-                    value={attempt.draft.files.weightedRate}
-                    onChange={(e) => edit("weightedRate", e.target.value)}
-                  />
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="priority">
-                    المنطقة ذات الأولوية (الأعلى معدل مرتجعات)
-                  </label>
-                  <select
-                    id="priority"
-                    value={attempt.draft.files.priority}
-                    onChange={(e) => edit("priority", e.target.value)}
-                  >
-                    <option value="">حدد المنطقة</option>
-                    {regions.map((r) => (
-                      <option key={r.id} value={r.id}>
-                        {r.name}
-                      </option>
+                <p>النسخة الأولى مثبتة؛ التعديلات التالية في نسخة مستقلة.</p>
+              </section>
+            )}
+            {!showReport && !complete && (
+              <>
+                <details className={base.panel}>
+                  <summary>تعريفات الحساب ومتطلبات التحليل</summary>
+                  <ul>
+                    {dataTask.requirements.map((r) => (
+                      <li key={r}>{r}</li>
                     ))}
-                  </select>
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="recommendation">توصية العمليات</label>
-                  <textarea
-                    id="recommendation"
-                    rows={5}
-                    maxLength={2000}
-                    value={attempt.draft.files.recommendation}
-                    onChange={(e) => edit("recommendation", e.target.value)}
-                    aria-describedby="recommendation-help"
-                  />
-                  <small id="recommendation-help">
-                    40–2000 حرف. اقترح إجراءً قابلًا للتنفيذ واربطه بالأدلة؛ جودة
-                    النص للمراجع البشري.
-                  </small>
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="limitations">
-                    حدود الاستنتاج والمعلومات الإضافية
+                  </ul>
+                </details>
+                <section
+                  className={base.panel}
+                  aria-labelledby="data-analysis-title"
+                >
+                  <div className={base.panelHeading}>
+                    <h2 id="data-analysis-title">مساحة التحليل</h2>
+                    <span>{revised ? "النسخة المعدّلة" : "النسخة الأولى"}</span>
+                  </div>
+                  <p className={base.note} id="numeric-help">
+                    أدخل الأعداد دون علامة % أو فواصل آلاف، وبحد أقصى منزلتين
+                    عشريتين. تُقبل الأرقام العربية والإنجليزية والفاصل العشري ٫
+                    أو النقطة.
+                  </p>
+                  <div className={styles.fields}>
+                    {regions.map((r) => (
+                      <fieldset key={r.id} className={styles.region}>
+                        <legend>{r.name}</legend>
+                        {(["Net", "Rate"] as const).map((metric) => (
+                          <div className={styles.field} key={metric}>
+                            <label htmlFor={r.id + metric}>
+                              {metric === "Net"
+                                ? "صافي الطلبات"
+                                : "معدل المرتجعات (%)"}
+                              : {r.name}
+                            </label>
+                            <input
+                              id={r.id + metric}
+                              dir="ltr"
+                              type="text"
+                              inputMode="decimal"
+                              maxLength={32}
+                              aria-invalid={failedField(r.id + metric)}
+                              aria-describedby={`numeric-help${failedField(r.id + metric) ? ` ${r.id + metric}-check-error` : ""}`}
+                              value={attempt.draft.files[r.id + metric]}
+                              onChange={(e) =>
+                                edit(r.id + metric, e.target.value)
+                              }
+                            />
+                            {fieldMessage(r.id + metric)}
+                          </div>
+                        ))}
+                      </fieldset>
+                    ))}
+                  </div>
+                  <div className={styles.field}>
+                    <label htmlFor="weightedRate">
+                      معدل المرتجعات الإجمالي الموزون (%)
+                    </label>
+                    <input
+                      id="weightedRate"
+                      dir="ltr"
+                      inputMode="decimal"
+                      maxLength={32}
+                      aria-invalid={failedField("weightedRate")}
+                      aria-describedby={`numeric-help${failedField("weightedRate") ? " weightedRate-check-error" : ""}`}
+                      value={attempt.draft.files.weightedRate}
+                      onChange={(e) => edit("weightedRate", e.target.value)}
+                    />
+                    {fieldMessage("weightedRate")}
+                  </div>
+                  <div className={styles.field}>
+                    <label htmlFor="priority">
+                      المنطقة ذات الأولوية (الأعلى معدل مرتجعات)
+                    </label>
+                    <select
+                      id="priority"
+                      aria-invalid={failedField("priority")}
+                      aria-describedby={
+                        failedField("priority")
+                          ? "priority-check-error"
+                          : undefined
+                      }
+                      value={attempt.draft.files.priority}
+                      onChange={(e) => edit("priority", e.target.value)}
+                    >
+                      <option value="">حدد المنطقة</option>
+                      {regions.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          {r.name}
+                        </option>
+                      ))}
+                    </select>
+                    {fieldMessage("priority")}
+                  </div>
+                  <div className={styles.field}>
+                    <label htmlFor="recommendation">توصية العمليات</label>
+                    <textarea
+                      id="recommendation"
+                      rows={5}
+                      maxLength={2000}
+                      value={attempt.draft.files.recommendation}
+                      onChange={(e) => edit("recommendation", e.target.value)}
+                      aria-invalid={failedField("recommendation")}
+                      aria-describedby={`recommendation-help${failedField("recommendation") ? " recommendation-check-error" : ""}`}
+                    />
+                    <small id="recommendation-help">
+                      40–2000 حرف. اقترح إجراءً قابلًا للتنفيذ واربطه بالأدلة؛
+                      جودة النص للمراجع البشري.
+                    </small>
+                    {fieldMessage("recommendation")}
+                  </div>
+                  <div className={styles.field}>
+                    <label htmlFor="limitations">
+                      حدود الاستنتاج والمعلومات الإضافية
+                    </label>
+                    <textarea
+                      id="limitations"
+                      rows={4}
+                      maxLength={1000}
+                      value={attempt.draft.files.limitations}
+                      onChange={(e) => edit("limitations", e.target.value)}
+                      aria-invalid={failedField("limitations")}
+                      aria-describedby={`limitations-help${failedField("limitations") ? " limitations-check-error" : ""}`}
+                    />
+                    <small id="limitations-help">
+                      20–1000 حرف. ما الذي لا تثبته هذه البيانات؟ وما المعلومات
+                      التي تحتاجها؟
+                    </small>
+                    {fieldMessage("limitations")}
+                  </div>
+                </section>
+                <section
+                  className={base.panel}
+                  aria-labelledby="data-checks-title"
+                >
+                  <h2 id="data-checks-title">الفحوص الموضوعية</h2>
+                  <p className={base.note}>
+                    الفحوص لا تقيم جودة التوصية أو استنتاج السببية. يمكن اعتماد
+                    نسخة لم تجتز، وتبقى الإخفاقات ظاهرة في تقريرها.
+                  </p>
+                  <button className="button" type="button" onClick={runChecks}>
+                    افحص متطلبات التحليل
+                  </button>
+                  {currentResults && result ? (
+                    <div role="status">
+                      <p>
+                        {result.checks.filter((c) => c.passed).length} من{" "}
+                        {result.checks.length} فحوص ناجحة؛ جودة التوصية للمراجعة
+                        البشرية.
+                      </p>
+                      <ul className={base.checks}>
+                        {result.checks.map((c) => (
+                          <li key={c.id} data-testid={`data-check-${c.id}`}>
+                            <strong
+                              className={c.passed ? base.pass : base.fail}
+                            >
+                              {c.passed ? "اجتاز" : "لم يجتز"}
+                            </strong>
+                            <span>
+                              {c.label}
+                              <small>{c.detail}</small>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : (
+                    <p role="status">
+                      لم تُفحص هذه النسخة بعد. تغيير أي مخرج يتطلب إعادة الفحص.
+                    </p>
+                  )}
+                  <label className={base.rationale} htmlFor="data-rationale">
+                    {revised
+                      ? "تبرير تغير القرار أو بقائه"
+                      : "تبرير القرار الأول"}
                   </label>
                   <textarea
-                    id="limitations"
+                    id="data-rationale"
                     rows={4}
-                    maxLength={1000}
-                    value={attempt.draft.files.limitations}
-                    onChange={(e) => edit("limitations", e.target.value)}
-                    aria-describedby="limitations-help"
+                    maxLength={1200}
+                    value={attempt.rationale}
+                    onChange={(e) =>
+                      change((a) => ({ ...a, rationale: e.target.value }))
+                    }
+                    aria-describedby="rationale-help"
                   />
-                  <small id="limitations-help">
-                    20–1000 حرف. ما الذي لا تثبته هذه البيانات؟ وما المعلومات
-                    التي تحتاجها؟
-                  </small>
-                </div>
-              </section>
-              <section
-                className={base.panel}
-                aria-labelledby="data-checks-title"
-              >
-                <h2 id="data-checks-title">الفحوص الموضوعية</h2>
-                <p className={base.note}>
-                  الفحوص لا تقيم جودة التوصية أو استنتاج السببية. يمكن اعتماد
-                  نسخة لم تجتز، وتبقى الإخفاقات ظاهرة في تقريرها.
-                </p>
-                <button className="button" type="button" onClick={runChecks}>
-                  افحص متطلبات التحليل
-                </button>
-                {currentResults && result ? (
-                  <div role="status">
-                    <p>
-                      {result.checks.filter((c) => c.passed).length} من{" "}
-                      {result.checks.length} فحوص ناجحة؛ جودة التوصية للمراجعة
-                      البشرية.
-                    </p>
-                    <ul className={base.checks}>
-                      {result.checks.map((c) => (
-                        <li key={c.id} data-testid={`data-check-${c.id}`}>
-                          <strong className={c.passed ? base.pass : base.fail}>
-                            {c.passed ? "اجتاز" : "لم يجتز"}
-                          </strong>
-                          <span>
-                            {c.label}
-                            <small>{c.detail}</small>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : (
-                  <p role="status">
-                    لم تُفحص هذه النسخة بعد. تغيير أي مخرج يتطلب إعادة الفحص.
-                  </p>
-                )}
-                <label className={base.rationale} htmlFor="data-rationale">
-                  {revised
-                    ? "تبرير تغير القرار أو بقائه"
-                    : "تبرير القرار الأول"}
-                </label>
-                <textarea
-                  id="data-rationale"
-                  rows={4}
-                  maxLength={1200}
-                  value={attempt.rationale}
-                  onChange={(e) =>
-                    change((a) => ({ ...a, rationale: e.target.value }))
-                  }
-                  aria-describedby="rationale-help"
-                />
-                <p id="rationale-help" className={base.note}>
-                  20–1200 حرف. اشرح سبب اختيارك وكيف أثرت البيانات على قرارك.
-                </p>
-                <div className={base.actions}>
-                  <button
-                    className="button primary"
-                    type="button"
-                    disabled={!currentResults}
-                    onClick={submit}
-                  >
-                    {revised
-                      ? "اعتمد التحليل المعدل واعرض التقرير"
-                      : "اعتمد التحليل الأول وأظهر المستجد"}
-                  </button>
-                  {revised && (
-                    <button
-                      className="button"
-                      type="button"
-                      onClick={() => setShowReport(true)}
-                    >
-                      عرض تقرير التحليل الحالي
-                    </button>
-                  )}
-                </div>
-              </section>
-            </>
-          )}
-          {error && (
-            <p role="alert" className={base.error}>
-              {error}
-            </p>
-          )}
-          {(showReport || complete) && (
-            <>
-              <DataReport attempt={attempt} />
-              {!complete && (
-                <button
-                  className="button"
-                  type="button"
-                  onClick={() => setShowReport(false)}
-                >
-                  العودة إلى إعادة التحليل
-                </button>
-              )}
-            </>
-          )}
-          {complete && (
-            <div className={base.panel}>
-              {restart ? (
-                <>
-                  <p>
-                    بدء محاولة جديدة يستبدل سجل تحليل العمليات فقط. نزّل التقرير
-                    للاحتفاظ به أولًا.
+                  <p id="rationale-help" className={base.note}>
+                    20–1200 حرف. اشرح سبب اختيارك وكيف أثرت البيانات على قرارك.
                   </p>
                   <div className={base.actions}>
                     <button
-                      className="button"
-                      type="button"
-                      onClick={() => setRestart(false)}
-                    >
-                      إلغاء
-                    </button>
-                    <button
                       className="button primary"
                       type="button"
-                      onClick={start}
+                      disabled={!currentResults}
+                      onClick={submit}
                     >
-                      تأكيد بدء محاولة جديدة
+                      {revised
+                        ? "اعتمد التحليل المعدل واعرض التقرير"
+                        : "اعتمد التحليل الأول وأظهر المستجد"}
                     </button>
+                    {revised && (
+                      <button
+                        className="button"
+                        type="button"
+                        onClick={() => setShowReport(true)}
+                      >
+                        عرض تقرير التحليل الحالي
+                      </button>
+                    )}
                   </div>
-                </>
-              ) : (
-                <button
-                  className="button"
-                  type="button"
-                  onClick={() => setRestart(true)}
-                >
-                  بدء محاولة جديدة
-                </button>
-              )}
-            </div>
-          )}
-        </>
-      )}
+                </section>
+              </>
+            )}
+            {error && (
+              <p role="alert" className={base.error}>
+                {error}
+              </p>
+            )}
+            {(showReport || complete) && (
+              <>
+                <DataReport attempt={attempt} />
+                {!complete && (
+                  <button
+                    className="button"
+                    type="button"
+                    onClick={() => setShowReport(false)}
+                  >
+                    العودة إلى إعادة التحليل
+                  </button>
+                )}
+              </>
+            )}
+            {complete && (
+              <div className={base.panel}>
+                {restart ? (
+                  <>
+                    <p>
+                      بدء محاولة جديدة يستبدل سجل تحليل العمليات فقط. نزّل
+                      التقرير للاحتفاظ به أولًا.
+                    </p>
+                    <div className={base.actions}>
+                      <button
+                        className="button"
+                        type="button"
+                        onClick={() => setRestart(false)}
+                      >
+                        إلغاء
+                      </button>
+                      <button
+                        className="button primary"
+                        type="button"
+                        onClick={start}
+                      >
+                        تأكيد بدء محاولة جديدة
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <button
+                    className="button"
+                    type="button"
+                    onClick={() => setRestart(true)}
+                  >
+                    بدء محاولة جديدة
+                  </button>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </main>
   );
 }

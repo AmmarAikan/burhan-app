@@ -19,7 +19,7 @@ function font() {
     }));
 }
 async function logo() {
-  const response = await fetch("/burhan-mark.svg");
+  const response = await fetch("/brand/burhan-on-dark.svg");
   if (!response.ok) throw Error("تعذر تحميل شعار التقرير.");
   const source = URL.createObjectURL(await response.blob());
   try {
@@ -27,13 +27,17 @@ async function logo() {
     img.src = source;
     await img.decode();
     const canvas = document.createElement("canvas");
-    canvas.width = 128;
-    canvas.height = 128;
-    canvas.getContext("2d")!.drawImage(img, 0, 0, 128, 128);
+    canvas.width = 320;
+    canvas.height = 386;
+    canvas.getContext("2d")!.drawImage(img, 0, 0, 320, 386);
     return canvas.toDataURL("image/png");
   } finally {
     URL.revokeObjectURL(source);
   }
+}
+export async function loadPdfAssets() {
+  const [encodedFont, mark] = await Promise.all([font(), logo()]);
+  return { encodedFont, mark };
 }
 // Paragraph direction follows the first strong character. English source/code
 // containing an Arabic phrase must keep its Latin token order.
@@ -93,14 +97,14 @@ export async function createReportPdf(
       pdf.addPage();
       y = 42;
     }
-    pdf.setFillColor("#eaf4ef");
+    pdf.setFillColor("#EAF6F5");
     pdf.roundedRect(16, y, 178, 11, 2, 2, "F");
-    pdf.setTextColor("#196b59");
+    pdf.setTextColor("#006D70");
     text(title, 190, y + 7, 12);
     y += 15;
   };
   heading("تقرير أدلة المهارات العملية");
-  pdf.setTextColor("#182b37");
+  pdf.setTextColor("#062A52");
   text(model.title, 194, y + 4, 15);
   y += 13;
   const intro = pdf.splitTextToSize(
@@ -141,23 +145,23 @@ export async function createReportPdf(
         halign: "right",
         valign: "top",
         overflow: "linebreak",
-        textColor: "#182b37",
-        lineColor: "#dce3e6",
+        textColor: "#062A52",
+        lineColor: "#E2E8EA",
         lineWidth: 0.15,
       },
       headStyles: {
-        fillColor: "#196b59",
+        fillColor: "#006D70",
         textColor: "#ffffff",
         fontStyle: "normal",
       },
-      alternateRowStyles: { fillColor: "#f7f8fa" },
+      alternateRowStyles: { fillColor: "#F6F8FA" },
       columnStyles: { 0: { cellWidth: 124 }, 1: { cellWidth: 54 } },
       willDrawCell(data) {
         // Render each wrapped line with explicit bidi direction. AutoTable still
         // owns measurement, repeated headers, row splitting and pagination.
         const lines = [...data.cell.text];
         data.cell.text = [];
-        pdf.setTextColor(data.section === "head" ? "#ffffff" : "#182b37");
+        pdf.setTextColor(data.section === "head" ? "#ffffff" : "#062A52");
         // Background must precede text, so draw in didDrawCell below instead.
         (data.cell as typeof data.cell & { bidiLines?: string[] }).bidiLines =
           lines;
@@ -186,9 +190,9 @@ export async function createReportPdf(
   const count = pdf.getNumberOfPages();
   for (let i = 1; i <= count; i++) {
     pdf.setPage(i);
-    pdf.setFillColor("#182b37");
+    pdf.setFillColor("#062A52");
     pdf.rect(0, 0, 210, 32, "F");
-    pdf.addImage(mark, "PNG", 181, 8, 13, 13);
+    pdf.addImage(mark, "PNG", 181, 5, 13, 16);
     pdf.setTextColor("#ffffff");
     text("بُرهان | BURHAN", 176, 14, 14);
     text("تقرير أدلة قابل للمراجعة", 176, 23, 9);
@@ -204,9 +208,9 @@ export async function createReportPdf(
       9,
       "left",
     );
-    pdf.setDrawColor("#dce3e6");
+    pdf.setDrawColor("#E2E8EA");
     pdf.line(16, 276, 194, 276);
-    pdf.setTextColor("#60717d");
+    pdf.setTextColor("#475569");
     text(`صفحة ${i} من ${count} · أدلة محاكاة وليست شهادة`, 194, 282, 8);
     text("https://burhan-app-jade.vercel.app/", 16, 288, 8, "left");
     // Long IDs are safely wrapped in the summary; footer only carries a short reference.

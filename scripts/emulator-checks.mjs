@@ -39,7 +39,11 @@ if (env.FIREBASE_TEST_SKIP_API !== "true")
     "--test-concurrency=1",
     ...(fourOnly || uiuxOnly || projectOnly
       ? []
-      : ["tests/firebase/rules.test.ts", "tests/firebase/api.test.ts"]),
+      : [
+          "tests/firebase/rules.test.ts",
+          "tests/firebase/api.test.ts",
+          "tests/firebase/certificates.test.ts",
+        ]),
     ...(uiuxOnly || projectOnly || deletionOnly
       ? []
       : ["tests/firebase/english-four.test.ts"]),
@@ -104,6 +108,9 @@ try {
       ...(fourOnly || uiuxOnly || projectOnly || productOnly
         ? []
         : ["tests/account-deletion-emulator.spec.ts"]),
+      ...(process.env.FIREBASE_BROWSER_LAST_FAILED === "true"
+        ? ["--last-failed"]
+        : []),
     ],
     {
       ...webEnv,

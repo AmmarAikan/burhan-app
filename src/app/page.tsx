@@ -1,99 +1,97 @@
-import Link from "next/link";
-import { ArrowLeft, Check, FileCheck2 } from "lucide-react";
-import { CHANNELS, money } from "@/lib/scenario";
+﻿import Link from "next/link";
+import {
+  ArrowLeft,
+  FileCheck2,
+  Play,
+  CheckCircle2,
+  GitCompareArrows,
+  CircleAlert,
+} from "lucide-react";
 import { TrackCatalog } from "@/components/track-catalog";
 import styles from "./home.module.css";
 const steps = [
-  ["اختر المسار", "ابدأ من مجال مهني يناسب اهتماماتك."],
-  ["استلم مهمة عملية", "اقرأ الحالة والبيانات والمتطلبات وحدود التقييم."],
-  ["نفّذ العمل", "أنجز المخرجات وسجّل أسباب قراراتك."],
-  ["تعامل مع مستجد", "راجع عملك بعد تغير الظروف أو وصول معلومات جديدة."],
-  ["راجع تقرير الأدلة", "قارن النسختين وافهم الفحوص وما يحتاج مراجعة بشرية."],
+  ["اختر المسار", "اقرأ الدور والبيانات ومتطلبات المهمة."],
+  ["أنجز النسخة الأولى", "نفّذ العمل وسجّل تبرير قراراتك."],
+  ["تعامل مع المستجد", "راجع القيد المتغيّر وعدّل مخرجاتك."],
+  ["راجع الأدلة", "قارن النسختين والفحوص وحدود التقييم."],
+];
+const preview = [
+  { icon: FileCheck2, title: "النسخة الأولى", detail: "المخرج وتبرير القرار" },
+  { icon: CircleAlert, title: "المستجد", detail: "قيد يتغيّر ومعلومة جديدة" },
+  {
+    icon: GitCompareArrows,
+    title: "النسخة المعدّلة",
+    detail: "التعديل والفروق عن النسخة الأولى",
+  },
+  {
+    icon: CheckCircle2,
+    title: "الأدلة",
+    detail: "نتائج الفحوص وما يحتاج إلى مراجعة بشرية",
+  },
 ];
 export default function Home() {
   return (
-    <main id="main" className={"page-width " + styles.page}>
+    <main id="main" className={`page-width ${styles.page}`}>
       <section className={styles.hero}>
         <div>
-          <p className={styles.eyebrow}>بُرهان · منصة لإثبات المهارات العملية</p>
           <h1>
-            مهاراتك تُثبتها أعمالك،
-            <br />
-            <span>لا كلمات سيرتك الذاتية.</span>
+            أثبت مهارتك <span>بعملك</span>
           </h1>
           <p className={styles.description}>
-            خُض محاكاة عملية في مجالات مهنية متعددة. أنجز المهمة، تعامل مع
-            التغييرات، وراجع الأدلة التي توضح كيف وصلت إلى النتيجة.
+            أنجز مهمة تحاكي العمل، وتعامل مع المستجد، وراجع تقرير أدائك.
           </p>
           <div className={styles.actions}>
             <Link className="button primary large" href="/tracks">
               استكشف المسارات <ArrowLeft size={18} aria-hidden />
             </Link>
-            <Link
-              className="button large"
-              href="/tracks/data/tasks/operations-analysis"
-            >
-              ابدأ تجربة عملية
-            </Link>
-            <Link className="text-link" href="/dashboard">
-              إنجازاتي ومحاولاتي
+            <Link className="button large" href="/review/sample">
+              شاهد تقريرًا تجريبيًا
             </Link>
           </div>
           <p className={styles.note}>
-            سبعة مسارات عملية متاحة · دون تسجيل دخول · بيانات اصطناعية
+            سبعة مسارات متاحة · ابدأ دون حساب · بيانات اصطناعية
           </p>
         </div>
-        <aside className={styles.evidence} aria-label="من العمل إلى الدليل">
-          <span className="icon-tile">
-            <FileCheck2 size={24} aria-hidden />
-          </span>
-          <h2>قصة عملك، موثّقة.</h2>
-          <p>التقرير يجمع ما أنجزته وكيف عدّلته، مع نتائج الفحوص وحدودها.</p>
+        <aside className={styles.evidence} aria-label="معاينة تقرير الأدلة">
+          <div className={styles.previewTitle}>
+            <span className="icon-tile">
+              <FileCheck2 size={24} aria-hidden />
+            </span>
+            <div>
+              <h2>تقرير الأدلة</h2>
+              <p>مثال توضيحي لطريقة توثيق العمل</p>
+            </div>
+          </div>
           <ol>
-            <li>
-              <span>01</span>
-              <div>
-                <strong>مخرج أول</strong>
-                <p>عملك وتبرير قرارك</p>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <strong>مستجد واقعي</strong>
-                <p>ظروف تتغير، وقرار يُراجع</p>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <strong>نسخة معدّلة + أدلة</strong>
-                <p>فروق واضحة ومراجعة بشرية</p>
-              </div>
-            </li>
+            {preview.map(({ icon: Icon, title, detail }) => (
+              <li key={title}>
+                <Icon size={20} aria-hidden />
+                <div>
+                  <strong>{title}</strong>
+                  <p>{detail}</p>
+                </div>
+              </li>
+            ))}
           </ol>
-          <Link className="text-link" href="/review/sample">
-            استعرض تقرير التسويق التجريبي <ArrowLeft size={16} aria-hidden />
+          <Link href="/review/sample" className="text-link">
+            استعرض المثال الكامل <ArrowLeft size={16} aria-hidden />
           </Link>
         </aside>
       </section>
       <section className={styles.section} aria-labelledby="home-tracks-title">
         <div className={styles.sectionHeading}>
           <div>
-            <p className={styles.eyebrow}>مجالات متعددة، طريقة عمل مشتركة</p>
-            <h2 id="home-tracks-title">
-              اختر المجال الذي تريد أن تُظهر فيه مهارتك
-            </h2>
+            <h2 id="home-tracks-title">المسارات المتاحة</h2>
+            <p>اختر مجالًا وابدأ بمهمة عملية.</p>
           </div>
-          <p>مهام عملية بحدود تقييم واضحة لكل مسار.</p>
+          <Link href="/tracks" className="text-link">
+            مكتبة المسارات <ArrowLeft size={16} aria-hidden />
+          </Link>
         </div>
         <TrackCatalog compact />
       </section>
       <section className={styles.section} aria-labelledby="how-title">
-        <div className={styles.sectionHeading}>
-          <h2 id="how-title">كيف يعمل بُرهان؟</h2>
-          <p>مهمة عملية، ثم فرصة لتوضيح كيف تفكّر وتتكيّف.</p>
-        </div>
+        <h2 id="how-title">كيف يعمل بُرهان؟</h2>
         <ol className={styles.steps}>
           {steps.map(([title, text], i) => (
             <li key={title}>
@@ -104,109 +102,35 @@ export default function Home() {
           ))}
         </ol>
       </section>
-      <section className={styles.section} aria-labelledby="audience-title">
-        <h2 id="audience-title">لمن صُمم بُرهان؟</h2>
-        <div className={styles.audiences}>
-          <article>
-            <h3>المتقدمون للوظائف</h3>
-            <p>
-              اعرض قراراتك وتعديلاتك ومخرجاتك العملية إلى جانب سيرتك الذاتية.
-            </p>
-          </article>
-          <article>
-            <h3>الطلاب والمتعلمون</h3>
-            <p>
-              تعرّف على مواقف العمل ومتطلباته، وراجع نتائج محاولاتك ونقاط
-              التحسين.
-            </p>
-          </article>
-          <article>
-            <span className={styles.planned}>أدوات الشركات قيد التطوير</span>
-            <h3>الشركات ومسؤولو التوظيف</h3>
-            <p>
-              الرؤية: إعداد تقييمات عملية ومراجعة أدلة يصرح المرشح بمشاركتها.
-              لوحة الشركات وحسابات المؤسسات والمشاركة المصرح بها غير متاحة
-              حاليًا؛ قرار التوظيف يبقى للبشر.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section
-        className={styles.marketing}
-        aria-labelledby="marketing-example-title"
-      >
+      <section className={styles.showcase} aria-labelledby="evidence-title">
         <div>
-          <p className={styles.eyebrow}>مثال من المسارات المتاحة</p>
-          <h2 id="marketing-example-title">
-            كيف تتخذ قرارًا تسويقيًا حين تتغير الميزانية؟
-          </h2>
+          <h2 id="evidence-title">العمل، والمستجد، وأثر قرارك.</h2>
           <p>
-            في مسار التسويق الرقمي توزّع الميزانية، ثم تتعامل مع قيد جديد وتشرح
-            تعديلك. محاكاة العمل التكيفية وGemini متاحان ضمن هذا المسار.
+            تقرير واحد يجمع النسختين والتبريرات والفحوص. اجتياز فحص القواعد
+            يختلف عن الحكم على جودة العمل؛ المراجعة المهنية للبشر.
           </p>
-          <div className={styles.actions}>
-            <Link href="/simulation" className="button primary">
-              ابدأ محاكاة التسويق الرقمي <ArrowLeft size={17} aria-hidden />
-            </Link>
-            <Link href="/demo" className="button">
-              شاهد الفيديو بالصوت والترجمة
-            </Link>
-          </div>
+          <Link className="button" href="/review/sample">
+            شاهد تقريرًا تجريبيًا <FileCheck2 size={18} aria-hidden />
+          </Link>
         </div>
-        <div className="hero-evidence" aria-label="مثال توضيحي لتقرير التسويق">
-          <div className="preview-heading">
-            <FileCheck2 size={22} aria-hidden />
-            <div>
-              <strong>من القرار إلى الدليل</strong>
-              <p className="small muted">مثال توضيحي من التسويق الرقمي</p>
-            </div>
-          </div>
-          <div className="preview-budget">
-            <div>
-              <span className="small muted">الميزانية الأولى</span>
-              <strong dir="ltr">
-                1,000 <small>$</small>
-              </strong>
-            </div>
-            <ArrowLeft size={24} aria-hidden />
-            <div>
-              <span className="small muted">بعد المستجد</span>
-              <strong dir="ltr">
-                700 <small>$</small>
-              </strong>
-            </div>
-          </div>
-          <div className="preview-bars">
-            {CHANNELS.map((channel, i) => (
-              <div key={channel.id} className="preview-bar-row">
-                <span>{channel.shortName}</span>
-                <div className="bar-track">
-                  <div
-                    style={{
-                      width: `${[80, 40, 20][i]}%`,
-                      background: channel.color,
-                    }}
-                  />
-                </div>
-                <span dir="ltr">{money([400, 200, 100][i])}</span>
-              </div>
-            ))}
-          </div>
-          <div className="preview-bottom">
-            <Check size={17} aria-hidden />
-            <span>قرار واضح. تبرير محفوظ. دليل قابل للمراجعة.</span>
-          </div>
+        <div className={styles.video}>
+          <Play size={32} aria-hidden />
+          <h3>شاهد بُرهان أثناء العمل</h3>
+          <p>عرض المنصة ومقاطع المحاكاة بالصوت والترجمة العربية.</p>
+          <Link className="button primary" href="/demo">
+            شاهد فيديو العرض <ArrowLeft size={18} aria-hidden />
+          </Link>
         </div>
       </section>
       <div className="trust-strip">
-        <FileCheck2 size={21} aria-hidden />
+        <FileCheck2 size={22} aria-hidden />
         <p>
-          <strong>أدلة من محاكاة تجريبية غير مراقبة.</strong> الفحوص الموضوعية
-          لا تثبت الهوية أو الكفاءة المهنية النهائية. الحفظ محلي أو سحابي
-          اختياري للحساب؛ جودة الاستنتاج وقرار التوظيف للمراجعة البشرية.
+          <strong>محاكاة غير مراقبة وتقارير قابلة للمراجعة.</strong> لا تثبت
+          الهوية أو النزاهة أو اعتمادًا مهنيًا. الحفظ السحابي اختياري ومشاركة
+          البيانات قرارك.
         </p>
-        <Link href="/tracks">
-          استكشف المسارات <ArrowLeft size={16} aria-hidden />
+        <Link href="/future">
+          مستقبل بُرهان <ArrowLeft size={16} aria-hidden />
         </Link>
       </div>
     </main>

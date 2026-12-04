@@ -8,7 +8,7 @@ test("home: multi-track identity, honest availability, navigation, SEO and respo
   await page.goto("/");
   await expect(page).toHaveTitle("بُرهان | منصة تقييم المهارات العملية");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "مهاراتك تُثبتها أعمالك",
+    "أثبت مهارتك بعملك",
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
@@ -28,16 +28,15 @@ test("home: multi-track identity, honest availability, navigation, SEO and respo
   await expect(cards.getByText("متاح", { exact: true })).toHaveCount(7);
   await expect(cards.getByText("قيد التطوير", { exact: true })).toHaveCount(0);
   await expect(
-    page.getByText(
-      /لوحة الشركات وحسابات المؤسسات والمشاركة المصرح بها غير متاحة حاليًا/,
-    ),
+    page.getByRole("link", { name: "مستقبل بُرهان", exact: true }).last(),
   ).toBeVisible();
   const nav = page.getByRole("navigation", { name: "التنقل الرئيسي" });
+  if (info.project.name === "mobile")
+    await page.getByRole("button", { name: "القائمة", exact: true }).click();
   for (const [label, href] of [
     ["المسارات", "/tracks"],
-    ["المحاكاة", "/simulation"],
     ["تقرير تجريبي", "/review/sample"],
-    ["الفيديو", "/demo"],
+    ["العرض", "/demo"],
   ])
     await expect(
       nav.getByRole("link", { name: label, exact: true }),
@@ -53,7 +52,8 @@ test("home: multi-track identity, honest availability, navigation, SEO and respo
   ).toBe(true);
   await page.screenshot({ path: info.outputPath("home.png"), fullPage: true });
   await page
-    .getByRole("link", { name: "ابدأ تجربة عملية", exact: true })
+    .getByRole("article", { name: "تحليل البيانات", exact: true })
+    .getByRole("link", { name: /استعرض المهمة/ })
     .click();
   await expect(page).toHaveURL(/\/tracks\/data\/tasks\/operations-analysis$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(

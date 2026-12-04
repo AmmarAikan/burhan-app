@@ -35,6 +35,8 @@ import {
   followUpContext,
 } from "../src/lib/adaptive/follow-up";
 import type { Plan } from "../src/lib/adaptive/plan";
+const evidenceRoot =
+  process.env.BURHAN_VALIDATION_DIR ?? "docs/validation/batch12";
 const id = "12121212-1212-4212-8212-121212121212";
 const at = (n: number) => `2026-12-01T10:0${n}:00.000Z`;
 function completed(
@@ -166,7 +168,7 @@ test("Batch12: actual progress, reload/resume without duplication, device dashbo
   expect(restored.artifacts).toHaveLength(1);
   await expect(dock).toContainText("50%");
   await page.screenshot({
-    path: `docs/validation/batch12/after/journey-${info.project.name}.png`,
+    path: `${evidenceRoot}/after/journey-${info.project.name}.png`,
     fullPage: true,
   });
   await page.goto("/tracks");
@@ -240,7 +242,7 @@ test("Batch12: original UI downloads real PDFs and JSON for every existing task 
     ],
     ["marketing-adaptive", adaptive()],
   ];
-  const output = path.resolve("docs/validation/batch12/pdf");
+  const output = path.resolve(evidenceRoot, "pdf");
   await fs.mkdir(output, { recursive: true });
   const uploads: string[] = [];
   page.on("request", (r) => {
@@ -281,12 +283,12 @@ test("Batch12: original UI downloads real PDFs and JSON for every existing task 
     page.getByRole("heading", { name: "مساراتي", exact: true }),
   ).toBeVisible();
   await page.screenshot({
-    path: "docs/validation/batch12/after/dashboard-populated-1440.png",
+    path: `${evidenceRoot}/after/dashboard-populated-1440.png`,
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({
-    path: "docs/validation/batch12/after/dashboard-populated-390.png",
+    path: `${evidenceRoot}/after/dashboard-populated-390.png`,
     fullPage: true,
   });
   expect(uploads).toEqual([]);
@@ -299,9 +301,7 @@ test("Batch12: downloadable synthetic sample and print use PDF bytes, no report 
   const downloading = page.waitForEvent("download");
   await page.getByRole("button", { name: "تنزيل PDF", exact: true }).click();
   const pdf = await downloading;
-  await pdf.saveAs(
-    `docs/validation/batch12/pdf/sample-${info.project.name}.pdf`,
-  );
+  await pdf.saveAs(`${evidenceRoot}/pdf/sample-${info.project.name}.pdf`);
   expect(
     (await fs.readFile((await pdf.path())!)).subarray(0, 5).toString(),
   ).toBe("%PDF-");
@@ -356,7 +356,7 @@ test("Batch12: partial long Unicode PDF and recoverable export failure", async (
   await page.getByRole("button", { name: "تنزيل PDF", exact: true }).click();
   await (
     await downloading
-  ).saveAs(`docs/validation/batch12/pdf/partial-long-${info.project.name}.pdf`);
+  ).saveAs(`${evidenceRoot}/pdf/partial-long-${info.project.name}.pdf`);
   await page.route("**/fonts/IBMPlexSansArabic-Regular.ttf", (route) =>
     route.abort(),
   );
