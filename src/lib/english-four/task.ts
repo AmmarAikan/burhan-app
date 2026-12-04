@@ -38,7 +38,7 @@ export const fourTask = {
   ],
   constraints: [
     "محاولة غير مراقبة وقابلة للتعديل محليًا؛ لا إثبات هوية أو شهادة أو CEFR.",
-    "الصوت الشخصي محلي فقط؛ لا ينتقل إلى الحساب أو JSON أو المراجعين.",
+    "الصوت محلي؛ التحقق من أهلية الشهادة يتيح إرسال نسخة مؤقتة بموافقة صريحة، دون تضمينها في الحساب أو JSON أو إرسالها للمراجعين.",
   ],
   evaluationRules: [
     "parts",
@@ -335,7 +335,14 @@ export function lockWriting(
   at: string,
 ) {
   const a = fourAttemptSchema.parse(attempt);
-  const previous = [a.writing.startedAt, a.reading?.result.submittedAt ?? "", a.listening?.result.submittedAt ?? "", ...a.writing.attemptHistory.map(e => e.at)].sort().at(-1)!;
+  const previous = [
+    a.writing.startedAt,
+    a.reading?.result.submittedAt ?? "",
+    a.listening?.result.submittedAt ?? "",
+    ...a.writing.attemptHistory.map((e) => e.at),
+  ]
+    .sort()
+    .at(-1)!;
   checkedAt = [z.iso.datetime().parse(checkedAt), previous].sort().at(-1)!;
   at = [z.iso.datetime().parse(at), checkedAt].sort().at(-1)!;
   if (
@@ -409,7 +416,7 @@ export function buildFourReport(attempt: FourAttempt) {
     listening: a.listening,
     speaking: a.speaking,
     audioAvailability:
-      "local-only; never embedded or uploaded; may be unavailable in this browser/account",
+      "local original; never embedded in reports/account; optional consented temporary certificate verification; may be unavailable in this browser/account",
     humanReview: { status: "pending", criteria: humanCriteria },
     limits: fourTask.constraints,
   };

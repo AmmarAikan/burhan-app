@@ -2,7 +2,26 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import os from "node:os";
 const env = { ...process.env };
+if (env.FIREBASE_TEST_SCOPE === "certificates13-1") {
+  const p = spawn(
+    process.execPath,
+    [
+      "--conditions=react-server",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-concurrency=1",
+      "--test-name-pattern=seven-track|rules: verification",
+      "tests/firebase/rules.test.ts",
+      "tests/firebase/seven-certificates.test.ts",
+    ],
+    { env, stdio: "inherit", shell: false },
+  );
+  const code = await new Promise((resolve) => p.on("exit", resolve));
+  process.exit(Number(code ?? 1));
+}
 const fourOnly = env.FIREBASE_TEST_SCOPE === "english-four";
+const sevenUi = env.FIREBASE_TEST_SCOPE === "certificates13-1-ui";
 const uiuxOnly = env.FIREBASE_TEST_SCOPE === "uiux";
 const projectOnly = env.FIREBASE_TEST_SCOPE === "project";
 const deletionOnly = env.FIREBASE_TEST_SCOPE === "deletion";
@@ -30,7 +49,7 @@ async function run(args, extra = {}) {
     p.on("error", reject);
   });
 }
-if (env.FIREBASE_TEST_SKIP_API !== "true")
+if (!sevenUi && env.FIREBASE_TEST_SKIP_API !== "true")
   await run([
     "--conditions=react-server",
     "--import",
@@ -43,6 +62,7 @@ if (env.FIREBASE_TEST_SKIP_API !== "true")
           "tests/firebase/rules.test.ts",
           "tests/firebase/api.test.ts",
           "tests/firebase/certificates.test.ts",
+          "tests/firebase/seven-certificates.test.ts",
         ]),
     ...(uiuxOnly || projectOnly || deletionOnly
       ? []
@@ -89,38 +109,59 @@ try {
     await new Promise((r) => setTimeout(r, 1000));
   }
   if (!ready) throw new Error("Emulator app did not become ready.");
-  await run(
-    [
-      "node_modules/@playwright/test/cli.js",
-      "test",
-      ...(fourOnly || uiuxOnly || projectOnly || deletionOnly
-        ? []
-        : ["tests/account-emulator.spec.ts", "tests/batch12-emulator.spec.ts"]),
-      ...(uiuxOnly || projectOnly || deletionOnly
-        ? []
-        : ["tests/english-four-emulator.spec.ts"]),
-      ...(fourOnly || projectOnly || deletionOnly
-        ? []
-        : ["tests/uiux-emulator.spec.ts"]),
-      ...(fourOnly || uiuxOnly || deletionOnly
-        ? []
-        : ["tests/project-emulator.spec.ts"]),
-      ...(fourOnly || uiuxOnly || projectOnly || productOnly
-        ? []
-        : ["tests/account-deletion-emulator.spec.ts"]),
-      ...(process.env.FIREBASE_BROWSER_LAST_FAILED === "true"
-        ? ["--last-failed"]
-        : []),
-    ],
-    {
-      ...webEnv,
-      RUN_FIREBASE_EMULATOR: "true",
-      BASE_URL: webOrigin,
-      PW_OUTPUT_DIR:
-        process.env.PW_FIREBASE_OUTPUT_DIR ??
-        path.join(os.tmpdir(), "burhan-firebase-browser"),
-    },
-  );
+  if (sevenUi)
+    await run(
+      [
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "tests/seven-certificates-emulator.spec.ts",
+      ],
+      {
+        ...webEnv,
+        RUN_FIREBASE_EMULATOR: "true",
+        BASE_URL: webOrigin,
+        PW_OUTPUT_DIR:
+          env.PW_FIREBASE_OUTPUT_DIR ??
+          path.join(os.tmpdir(), "burhan-b131-browser"),
+      },
+    );
+  else
+    await run(
+      [
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        ...(fourOnly || uiuxOnly || projectOnly || deletionOnly
+          ? []
+          : [
+              "tests/account-emulator.spec.ts",
+              "tests/batch12-emulator.spec.ts",
+              "tests/seven-certificates-emulator.spec.ts",
+            ]),
+        ...(uiuxOnly || projectOnly || deletionOnly
+          ? []
+          : ["tests/english-four-emulator.spec.ts"]),
+        ...(fourOnly || projectOnly || deletionOnly
+          ? []
+          : ["tests/uiux-emulator.spec.ts"]),
+        ...(fourOnly || uiuxOnly || deletionOnly
+          ? []
+          : ["tests/project-emulator.spec.ts"]),
+        ...(fourOnly || uiuxOnly || projectOnly || productOnly
+          ? []
+          : ["tests/account-deletion-emulator.spec.ts"]),
+        ...(process.env.FIREBASE_BROWSER_LAST_FAILED === "true"
+          ? ["--last-failed"]
+          : []),
+      ],
+      {
+        ...webEnv,
+        RUN_FIREBASE_EMULATOR: "true",
+        BASE_URL: webOrigin,
+        PW_OUTPUT_DIR:
+          process.env.PW_FIREBASE_OUTPUT_DIR ??
+          path.join(os.tmpdir(), "burhan-firebase-browser"),
+      },
+    );
 } finally {
   server.kill("SIGTERM");
 }

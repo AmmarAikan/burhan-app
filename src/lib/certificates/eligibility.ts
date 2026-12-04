@@ -9,10 +9,27 @@ import { cases, revisedLimits } from "../adaptive/cases";
 import { evaluatePlan } from "../adaptive/plan";
 import { caseChanges } from "../adaptive/server-cases";
 import type { Curriculum } from "./policy";
+import { validateFourServer } from "../english-four/listening-server";
+import { validReceipt } from "./verification/model";
 
 // Pure, fail-closed evaluation of the stored evidence, NOT the client progress or
 // the record's state/check flags. Task schemas also recalculate check equality.
 export function verifyCompletion(
+  raw: unknown,
+  uid: string,
+  policy: Curriculum,
+  now = Date.now(),
+  receipt?: unknown,
+): CloudRecord {
+  const r = verifyCompletionEvidence(raw, uid, policy, now);
+  if (
+    (r.kind === "web" || r.kind === "english-four-skills") &&
+    !validReceipt(receipt, r, now)
+  )
+    throw Error("server-proof-required");
+  return r;
+}
+export function verifyCompletionEvidence(
   raw: unknown,
   uid: string,
   policy: Curriculum,
@@ -75,6 +92,25 @@ export function verifyCompletion(
       ].some((c) => !c.pass)
     )
       throw Error("failed-checks");
+  } else if (r.kind === "english-four-skills") {
+    const a = validateFourServer(p);
+    if (a.phase !== "report" || !a.speaking || !a.reading || !a.listening)
+      throw Error("incomplete");
+    if (
+      a.reading.result.outcomes.some((v) => !v) ||
+      a.listening.result.outcomes.some((v) => !v) ||
+      a.writing.artifacts.some((s) => s.checks.some((c) => !c.passed))
+    )
+      throw Error("failed-checks");
+    if (
+      [
+        a.reading.result.submittedAt,
+        a.listening.result.submittedAt,
+        ...a.writing.attemptHistory.map((e) => e.at),
+        a.speaking.savedAt,
+      ].some((t) => Date.parse(t) > completedBy)
+    )
+      throw Error("invalid-time");
   } else {
     const a = p as AssessmentAttempt;
     if (
@@ -87,6 +123,12 @@ export function verifyCompletion(
     if (a.attemptHistory.some((e) => Date.parse(e.at) > completedBy))
       throw Error("invalid-time");
     for (const [i, s] of a.artifacts.entries()) {
+      if (r.kind === "web") {
+        // Saved checks are prerequisites only. Chromium must independently replay
+        // both artifacts before an owner/digest-bound receipt can exist.
+        if (s.checks.some((c) => !c.passed)) throw Error("failed-checks");
+        continue;
+      }
       const checks =
         r.kind === "project"
           ? checkProject(s.artifact, i === 1, a.artifacts[0].artifact)

@@ -19,3 +19,5 @@ Batch12 closure preserves all Batch11 deferrals. Desktop/Mobile public acceptanc
 | Batch13 design system/UI/real completion certificates | CLOSED — ACCEPTED SCOPE; published | PR#14 merged at 886a4c09731139f554c606e5a26eea1178fd14f2; PR/main CI passed; READY Production,38 route/viewport checks, one approved real certificate and stable repeat PDF. Five supported tracks; web layout and English audio proof blocked per-track. See BATCH_13_CLOSURE.md |
 
 Batch14 is NOT STARTED. Preserve WAFv6, disabled deletion, deferred live Alias Guard and all security/tooling backlog items. Closure governance changes do not add application scope.
+
+| Batch13.1 seven-track completion | Implemented; owner-approved release gate | Isolated Chromium/FFmpeg, consented bounded audio uploads, owner-bound reusable receipts, free-Hobby quotas and fail-closed cleanup. See BATCH_13_1_VERIFICATION.md and the release checkpoint for exact CI/Production acceptance. No Batch14. |

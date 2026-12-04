@@ -8,6 +8,7 @@ import {
   type CertificateView,
 } from "@/lib/certificates/model";
 import { canonicalTrack, type Eligibility } from "@/lib/certificates/policy";
+import { CertificateVerification } from "./verification";
 type State = {
   owner: string;
   items: CertificateView[];
@@ -201,6 +202,13 @@ export function CertificateStatus({
                         تنزيل شهادة الإتمام
                       </button>
                     </>
+                  ) : row.status === "verification" && row.attemptId ? (
+                    <CertificateVerification
+                      key={`${uid}:${row.attemptId}`}
+                      attemptId={row.attemptId}
+                      audio={row.trackId === "professional-english"}
+                      onVerified={refresh}
+                    />
                   ) : row.status === "eligible" ? (
                     <button
                       className="button primary"

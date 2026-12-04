@@ -11,6 +11,7 @@ import {
 } from "./model";
 import { curriculum, POLICY_VERSION, type Eligibility } from "./policy";
 import { verifyCompletion } from "./eligibility";
+import { proofRef } from "./verification/model";
 const issueSchema = z
   .object({ trackId: z.string().max(60), attemptId: recordSchema.shape.id })
   .strict();
@@ -58,6 +59,10 @@ export async function listCertificates(request: Request) {
       : attempts.exists
         ? [attempts.data()]
         : [];
+  const proofIds = candidates.flatMap(r=>r && (r.kind === "web" || r.kind === "english-four-skills") ? [r.id as string]:[]);
+  const proofs = proofIds.length
+    ? await db.getAll(...proofIds.map((id) => proofRef(db, uid, id)))
+    : [];
   const eligibility: Eligibility[] = curriculum.map((p) => {
     const base = { trackId: p.trackId, trackName: p.name, href: p.href };
     if (
@@ -69,10 +74,17 @@ export async function listCertificates(request: Request) {
     if (p.blocked) return { ...base, status: "blocked", reason: p.blocked };
     let missingReason =
       "يلزم حفظ محاولة المهمة الأساسية في الحساب بموافقتك. يمكن فتح تقرير محاولة أقدم للتحقق منها مباشرة.";
+    let pending: Eligibility | undefined;
     for (const raw of candidates) {
       if (!raw || raw.kind !== p.kind) continue;
       try {
-        const r = verifyCompletion(raw, uid, p);
+        const r = verifyCompletion(
+          raw,
+          uid,
+          p,
+          Date.now(),
+          proofs.find((d) => d.id === raw.id)?.data(),
+        );
         return {
           ...base,
           status: "eligible",
@@ -82,6 +94,18 @@ export async function listCertificates(request: Request) {
         };
       } catch (error) {
         const code = error instanceof Error ? error.message : "";
+        if (code === "server-proof-required") {
+          pending ??= {
+            ...base,
+            status: "verification",
+            reason:
+              p.kind === "web"
+                ? "المحاولة مكتملة؛ يلزم التحقق المعزول من التخطيط قبل الإصدار."
+                : "المحاولة مكتملة؛ يلزم التحقق المؤقت من ملف التسجيل الأصلي بموافقتك قبل الإصدار.",
+            attemptId: raw.id,
+          };
+          continue;
+        }
         missingReason =
           code === "failed-checks"
             ? "لم تجتز جميع الفحوص المطلوبة. راجع الفحوص الراسبة في التقرير وأكمل المتطلبات قبل إعادة الحفظ."
@@ -91,11 +115,13 @@ export async function listCertificates(request: Request) {
         /* One malformed/ineligible attempt never hides another valid one. */
       }
     }
-    return {
-      ...base,
-      status: "missing",
-      reason: missingReason,
-    };
+    return (
+      pending ?? {
+        ...base,
+        status: "missing",
+        reason: missingReason,
+      }
+    );
   });
   return {
     items,
@@ -121,14 +147,15 @@ export async function issueCertificate(request: Request, body: unknown) {
         unchanged: true,
       };
     if (p.blocked) throw new AccountError(409, "server-proof-required");
-    const [attempt, profile] = await Promise.all([
+    const [attempt, profile, proof] = await Promise.all([
       t.get(db.doc(`users/${uid}/attempts/${input.attemptId}`)),
       t.get(db.doc(`users/${uid}`)),
+      t.get(proofRef(db, uid, input.attemptId)),
     ]);
     if (!attempt.exists) throw new AccountError(409, "saved-attempt-required");
     let r;
     try {
-      r = verifyCompletion(attempt.data(), uid, p);
+      r = verifyCompletion(attempt.data(), uid, p, Date.now(), proof.data());
     } catch {
       throw new AccountError(409, "completion-requirements-not-met");
     }

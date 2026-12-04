@@ -35,8 +35,8 @@ Batch12 closure: all accepted product features are released. Remaining limits ar
 
 - CERT-01: RELEASED in Batch13: owner-approved b13-completion-1, one current primary task/track; classic marketing and legacy email excluded, verifiable historical attempts accepted. Production PR#14 accepted.
 - CERT-02: RELEASED for five tracks: server check replay, immutable owner-scoped transaction, name/date/ID snapshots, actual positive Emulator/security/browser acceptance. No live migration/Rules change.
-- CERT-WEB: trusted server browser layout proof before enabling web certificates; retain mandatory layout checks.
-- CERT-ENGLISH: trusted original speaking-file proof before enabling four-skills certificates; metadata alone is insufficient. No silent audio upload.
+- CERT-WEB: IMPLEMENTED in Batch13.1 through isolated Chromium replay, retaining all mandatory checks; exact release/acceptance evidence in BATCH_13_1_VERIFICATION.md and Batch13.1 checkpoint.
+- CERT-ENGLISH: IMPLEMENTED in Batch13.1 through consented original-file chunks and actual isolated FFmpeg decode; metadata alone cannot authorize issuance. No silent audio upload.
 - CERT-DELETE: add certificate subcollection to future deletion cleanup/recovery/retention tests before releasing the deferred deletion feature; deletion remains disabled.
 - CERT-03: public verification only after privacy/consent review; no UID/email/answers/private report exposure.
 - BRAND-01: obtain approved editable full/symbol vector masters. Current SVG assets wrap/mask the supplied raster; they are not original vectors.
