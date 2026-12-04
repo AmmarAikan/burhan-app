@@ -109,8 +109,13 @@
 }
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-block: 16px;
+}
+.field input {
+  width: 100%;
+  min-width: 0;
 }
 .consent {
   display: flex;

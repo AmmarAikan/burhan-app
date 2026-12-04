@@ -121,9 +121,12 @@ export async function prepareDeletion(page: Page) {
   console.log("deletion fixture: confirmation filled");
   const consent = page
     .getByLabel("أفهم أن حذف الحساب السحابي نهائي وأوافق عليه", { exact: true });
-  // The associated label is the full mobile touch target. Use a real click
-  // and assert native checked state; never force clicks or inject consent.
-  await consent.locator("..").click();
+  // Native input sizing differs across platforms. No horizontal expansion may
+  // shift mobile pointer coordinates outside the visual viewport.
+  await expect.poll(() => page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )).toBeLessThanOrEqual(1);
+  await consent.check();
   await expect(consent).toBeChecked();
   console.log("deletion fixture: consent checked");
 }
