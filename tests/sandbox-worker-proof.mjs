@@ -1,5 +1,7 @@
 // Run ONLY inside the isolated cloud Sandbox, with synthetic fixtures.
-const fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto');
+import fs from 'node:fs';
+import cp from 'node:child_process';
+import crypto from 'node:crypto';
 const root='/vercel/proof',dir='/vercel/verification';
 const fixtures=JSON.parse(fs.readFileSync(root+'/fixtures.json','utf8'));
 let cases=0;
