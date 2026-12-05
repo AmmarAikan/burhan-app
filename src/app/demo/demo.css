@@ -35,3 +35,20 @@
   padding-block: 12px;
   line-height: 2;
 }
+.demo-kicker {
+  color: var(--color-primary, #006d70);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.demo-official-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-block: 20px;
+  color: #475569;
+  font-size: 0.9rem;
+}
+.demo-history-title {
+  margin-top: 36px;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+}
