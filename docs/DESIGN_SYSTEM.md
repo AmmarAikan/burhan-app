@@ -1,6 +1,6 @@
 # BURHAN design system — Batch 13
 
-Local implementation,4December2026. Reference:12-page Design Handoff. Product behavior and historic attempts remain governed by the existing task engines and Batch12 contract.
+Released Batch13 design, 4 December 2026; retained unchanged through accepted Batch13.1 closure, 5 December 2026. Reference: 12-page Design Handoff. Product behavior and historic attempts remain governed by the existing task engines and Batch12 contract.
 
 ## Foundations
 
@@ -36,7 +36,7 @@ PDF deliberately retains the existing embedded IBM Plex Sans Arabic TTF and bidi
 - Existing journey controls, actual milestone projection, checks, save/conflict/restore and report exports are reused. Data workspace has a reference rail on desktop and source-before-inputs on mobile. Failed current checks can annotate fields without showing the correct numerical answer.
 - Reports keep both artifacts, diff/history/checks/human-review boundaries. Retained shared snapshot panels compare side by side on desktop and stack on mobile.
 - Existing Achievements dashboard gains a keyboard-accessible Certificates tab; no duplicate account dashboard.
-- Certificate preview, stable demonstration metadata, download/preparing/error/retry and unavailable real issuance are documented in CERTIFICATES.md.
+- Issued completion certificates are available in 7/7 primary tracks after server eligibility; demo marking is retained only for unissued previews. Signature/seal/design remain unchanged. Preparing/error/retry, immutable issued data and real download acceptance are documented in [CERTIFICATES.md](CERTIFICATES.md) and [Batch13.1 closure](BATCH_13_1_CLOSURE.md).
 - About/Help/FAQ describe actual functions. No email, phone, live contact link or employer functionality is invented.
 
 ## Brand assets and favicon

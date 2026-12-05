@@ -1,6 +1,6 @@
 # BURHAN Backlog — explicit deferred work
 
-Updated 2026-12-03. Additional authorized budget USD 0. No execution authorized by this list.
+Updated 2026-12-05. Batch13.1 is CLOSED — ACCEPTED SCOPE; all seven primary tracks issue real private completion certificates after eligibility verification. The owner accepted final Production results. Development is stopped; Batch14 NOT STARTED. Additional authorized budget USD 0. This backlog does not authorize execution.
 
 Batch11 hardening is **CLOSED — ACCEPTED SCOPE** at merge `b6b86acf4c983043bae5b3b9f6d0d2db3602a456` (PR#11). Account deletion is **DEFERRED — NOT RELEASED**. Live Alias Guard activation is **DEFERRED — NOT ENFORCED IN DELIVERY**; successful local/CI tests do not change that status.
 
@@ -14,7 +14,7 @@ Batch11 hardening is **CLOSED — ACCEPTED SCOPE** at merge `b6b86acf4c983043bae
 | SEC-ALIAS-01 | Activate the locally tested guard in delivery | Review trusted live adapter, independent approvals, workflow lock and Git auto-promotion transition. No live adapter/settings activated; local tests do not enforce Dashboard behavior |
 | SEC-ALIAS-02 | Manual owner actions and immutable-exception retirement policy | Owner can bypass repo scripts on Hobby; operational freeze/gate plus drift check; no claim of absolute free owner restriction |
 | SEC-CROSS-01 | Writers in another project sharing Firebase | Present Host rule covers this Vercel project only; no universal cross-project guarantee or IAM/Rules review is inferred |
-| QA-CI-01 | Intermittent mobile Auth Emulator login setup | Same profile-region timeout occurred on the initial PR/main CI attempts; failed Firebase jobs passed after one retry each. Exact cause is not proven; no fixture/timeout/application change was made. Investigate separately; do not treat retry as a permanent fix |
+| QA-CI-01 | Intermittent mobile Emulator initialization/local-player restoration | Earlier profile-region timeouts and the Batch13.1 main local-player restoration assertion passed after one identical failed-job-only retry. Exact cause is not proven; do not treat retry as a fix. Separate scope required; no new investigation authorized |
 | B12-REVIEW | Batch12 product release | CLOSED — ACCEPTED SCOPE: final approval, PR#12, successful PR/main CI, READY Production and actual official-site/account/PDF acceptance. No new cloud save |
 
 Current safe operating state: official account/save/report flows remain accepted, legacy/Preview non-excluded traffic intentionally retired, deletion off. No unresolved item above authorizes secrets, paid features, data writes, provider changes, deletion or new deployment.
@@ -31,15 +31,15 @@ The advisory concerns archive extraction/path containment and related denial-of-
 Batch12 closure: all accepted product features are released. Remaining limits are real-device Safari/iOS, PDF/UA tagging/digital signatures, a new live Gemini invocation, DEP-CLI-TAR-01 tooling maintenance, and the existing security deferrals above. The new4December request separately authorizes Batch13 local product work. Security activation remains deferred; Batch13 feature release was explicitly authorized separately.
 
 
-## Batch13 follow-up gates
+## Certificate release status and retained follow-up
 
 - CERT-01: RELEASED in Batch13: owner-approved b13-completion-1, one current primary task/track; classic marketing and legacy email excluded, verifiable historical attempts accepted. Production PR#14 accepted.
-- CERT-02: RELEASED for five tracks: server check replay, immutable owner-scoped transaction, name/date/ID snapshots, actual positive Emulator/security/browser acceptance. No live migration/Rules change.
-- CERT-WEB: IMPLEMENTED in Batch13.1 through isolated Chromium replay, retaining all mandatory checks; exact release/acceptance evidence in BATCH_13_1_VERIFICATION.md and Batch13.1 checkpoint.
-- CERT-ENGLISH: IMPLEMENTED in Batch13.1 through consented original-file chunks and actual isolated FFmpeg decode; metadata alone cannot authorize issuance. No silent audio upload.
-- CERT-DELETE: add certificate subcollection to future deletion cleanup/recovery/retention tests before releasing the deferred deletion feature; deletion remains disabled.
+- CERT-02: CLOSED — RELEASED in 7/7 primary tracks through Batch13.1: server replay/proof, immutable owner-scoped transactions, name/date/ID snapshots and accepted Emulator/security/browser/live issuance/download evidence. No migration/Rules change.
+- CERT-WEB: CLOSED — RELEASED AND LIVE-ACCEPTED in Batch13.1: isolated Chromium replay of both submissions at 360/960, retaining mandatory checks; real issuance, reload persistence and byte-identical PDF pair. See BATCH_13_1_CLOSURE.md.
+- CERT-ENGLISH: CLOSED — RELEASED AND LIVE-ACCEPTED in Batch13.1: explicit consent, original-file chunks and actual isolated FFmpeg decode; live issuance/reload/PDF pair verified with synthetic data. Metadata alone cannot authorize issuance. No identity/pronunciation/CEFR claim or silent upload.
+- CERT-DELETE: DEFERRED — cover certificates, verification receipts/sessions and per-account quota metadata in future deletion cleanup/recovery/retention tests before activation; deletion remains disabled.
 - CERT-03: public verification only after privacy/consent review; no UID/email/answers/private report exposure.
 - BRAND-01: obtain approved editable full/symbol vector masters. Current SVG assets wrap/mask the supplied raster; they are not original vectors.
 - B13-RELEASE: CLOSED — PR#14, successful exact-head PR/main CI, READY Production and approved live certificate acceptance. See BATCH_13_CLOSURE.md.
 
-No Batch14 work is started. Safari/iOS physical-device acceptance and professional certification remain unimplemented/unverified.
+Batch13.1 is closed; see [closure](BATCH_13_1_CLOSURE.md) and [checkpoint](../BATCH_13_1_RESUME.md). No Batch14 work is started. Do not repeat accepted tests or add improvements under this documentation request. Safari/iOS physical-device acceptance, PDF/UA, cryptographic PDF signatures, public certificate verification and external professional certification remain unimplemented/unverified.
